@@ -8,7 +8,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
-import { getSongbookFacets, listSongbookSongs } from "@/lib/songbook";
+import { getSongFacets, listSongs } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Teacher Songbook | Old MacDonald Had a School",
@@ -37,7 +37,7 @@ export default async function SongsPage({ searchParams }: { searchParams: Promis
     q: valueOf(params.q), grade: valueOf(params.grade), topic: valueOf(params.topic), type: valueOf(params.type),
     actions: valueOf(params.actions) === "1", chords: valueOf(params.chords) === "1", verified: valueOf(params.verified) === "1",
   };
-  const [songs, facets] = [listSongbookSongs(filters), getSongbookFacets()];
+  const [songs, facets] = [listSongs(filters), getSongFacets()];
   const visibleSongs = songs.slice(0, resultLimit);
   const nextLimit = Math.min(resultLimit + 30, songs.length);
 

@@ -1,5 +1,5 @@
 import { CurriculumLessonPage } from "../../../components/curriculum/CurriculumLessonPage";
-import { getAllCurriculumLessons } from "../../../lib/curriculum-lesson";
+import { getAllCurriculumLessons } from "@/lib/data";
 
 export async function generateStaticParams() {
   return getAllCurriculumLessons().map((lesson) => ({ slug: lesson.slug }));

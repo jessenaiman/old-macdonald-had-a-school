@@ -10,7 +10,7 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/u
 import { BrandIcon } from "@/components/brand-icon";
 import { cn } from "@/lib/utils";
 import { getAllLessons } from "../../lib/content";
-import { searchCurriculumTopics } from "../../lib/curriculum-db";
+import { searchCurriculumTopics } from "@/lib/data";
 import { GRADE_KEYS, gradeKeysForLabel, lessonHref, lessonIcon, type GradeKey } from "../../lib/grade-routes";
 
 export const metadata: Metadata = {

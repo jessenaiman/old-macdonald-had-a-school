@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import type { CharacterKey } from "../../data/brand/characters-registry";
 import { LessonDocument } from "../LessonDocument";
 import { getLesson } from "../../lib/content";
-import { getCurriculumTopic } from "../../lib/curriculum-db";
-import { getCurriculumLessonByTitleAndGrade, getCurriculumLessonStandIn } from "../../lib/curriculum-lesson";
+import {
+  getCurriculumLessonByTitleAndGrade,
+  getCurriculumLessonStandIn,
+  getCurriculumTopic,
+} from "@/lib/data";
 import { gradeKeysForLabel, type GradeKey } from "../../lib/grade-routes";
 import { DatabaseLessonDocument } from "./DatabaseLessonDocument";
 import { Button } from "@/components/ui/button";

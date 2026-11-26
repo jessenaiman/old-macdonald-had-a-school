@@ -1,5 +1,4 @@
-import { getSongbookSong } from "../../../../../lib/songbook";
-import { renderSongHybridMarkdown } from "../../../../../lib/hybrid-lessons";
+import { getSongById, renderSongMarkdown } from "@/lib/data";
 
 export const runtime = "nodejs";
 
@@ -8,7 +7,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const songId = Number(id);
   if (!Number.isInteger(songId)) return new Response("Not found", { status: 404 });
 
-  const song = getSongbookSong(songId);
+  const song = getSongById(songId);
   if (!song) return new Response("Not found", { status: 404 });
 
   const filename = song.title
@@ -16,7 +15,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  return new Response(renderSongHybridMarkdown(song), {
+  return new Response(renderSongMarkdown(song), {
     headers: {
       "Content-Disposition": `attachment; filename="${filename || `song-${songId}`}.md"`,
       "Content-Type": "text/markdown; charset=utf-8",

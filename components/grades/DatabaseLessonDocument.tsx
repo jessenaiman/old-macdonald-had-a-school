@@ -1,6 +1,5 @@
 import Link from "next/link";
-import type { CurriculumTopic } from "../../lib/lesson-model";
-import type { CurriculumLesson } from "../../lib/curriculum-lesson";
+import type { CurriculumLesson, CurriculumTopic } from "@/lib/data";
 import { LessonPrintButton } from "./LessonPrintButton";
 import { Button } from "@/components/ui/button";
 

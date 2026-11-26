@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import type { LessonMetadata } from "../lib/content";
-import type { CurriculumLesson } from "../lib/curriculum-lesson";
+import type { CurriculumLesson } from "@/lib/data";
 import { LessonPrintActions } from "./planning/LessonPrintActions";
 import { Button } from "./ui/button";
 

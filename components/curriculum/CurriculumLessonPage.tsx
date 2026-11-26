@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { CHARACTERS } from "../../data/brand/characters-registry";
 import { GRADE_INTERACTION_CONFIGS } from "../grades/grade-config";
 import { WorkingWallBoard, WorkingWallNote } from "../working-wall/WorkingWallComponents";
-import { getCurriculumLessonBySlug } from "../../lib/curriculum-lesson";
+import { getCurriculumLessonBySlug } from "@/lib/data";
 
 interface Props {
   slug: string;

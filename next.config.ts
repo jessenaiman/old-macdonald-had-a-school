@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   outputFileTracingIncludes: {
-    "/*": ["./data/omhas.db"],
+    "/*": ["./data/curriculum-snapshot.json", "./data/omhas.db"],
   },
   images: {
     // WebP is the Next.js default; prefer AVIF (20% smaller) with WebP fallback

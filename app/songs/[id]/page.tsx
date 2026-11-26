@@ -5,11 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { getSongbookSong } from "@/lib/songbook";
+import { getSongById } from "@/lib/data";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const song = getSongbookSong(Number(id));
+  const song = getSongById(Number(id));
   return song ? { title: `${song.title} | Teacher Songbook`, description: `Lyrics, actions, chords, sources, and curriculum connections for ${song.title}.` } : { title: "Page not found | Old MacDonald Had a School", description: "Find your way back to songs, grades, and teacher-ready resources." };
 }
 
@@ -24,7 +24,7 @@ export default async function SongPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const songId = Number(id);
   if (!Number.isInteger(songId)) notFound();
-  const song = getSongbookSong(songId);
+  const song = getSongById(songId);
   if (!song) notFound();
   const songChords = song.chords.filter((chord) => chord.scope === "song");
   const songLevelActions = song.actions.filter((action) => action.sectionId === null && action.lineNumber === null);

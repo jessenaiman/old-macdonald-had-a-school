@@ -1,7 +1,9 @@
-import { getCurriculumTopic } from "../../../../../../lib/curriculum-db";
-import { getCurriculumLessonByTitleAndGrade } from "../../../../../../lib/curriculum-lesson";
+import {
+  getCurriculumLessonByTitleAndGrade,
+  getCurriculumTopic,
+  renderTopicMarkdown,
+} from "@/lib/data";
 import { GRADE_KEYS, type GradeKey } from "../../../../../../lib/grade-routes";
-import { renderTopicHybridMarkdown } from "../../../../../../lib/hybrid-lessons";
 
 export const runtime = "nodejs";
 
@@ -30,7 +32,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ gra
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-  return new Response(renderTopicHybridMarkdown(topic, curriculumLesson), {
+  return new Response(renderTopicMarkdown(topic, curriculumLesson), {
     headers: {
       "Content-Disposition": `attachment; filename="${filename || topic.id}.md"`,
       "Content-Type": "text/markdown; charset=utf-8",
