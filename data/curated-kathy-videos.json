@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "channel": {
+    "artist": "Kathy Reid-Naiman",
+    "label": "Merriweather Records",
+    "youtubeChannelId": "UC_THbKUe6o-K64vh7gWCPyQ",
+    "youtubeChannelUrl": "https://www.youtube.com/channel/UC_THbKUe6o-K64vh7gWCPyQ",
+    "websiteUrl": "https://kathyreidnaiman.com"
+  },
+  "videos": [
+    {
+      "youtubeId": "a5ft-VZUNB8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=a5ft-VZUNB8",
+      "title": "I Have Ten Little Fingers",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 36000,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "VJhj9Kez-OU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VJhj9Kez-OU",
+      "title": "The Little Man and The Crumb / Open Shut Them",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 5000,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "umH98Jn31Uk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=umH98Jn31Uk",
+      "title": "Three Little Piggies",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 4300,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "eVxwlLqPWY8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eVxwlLqPWY8",
+      "title": "I Shut The Door",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 4200,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "j5dCpH2-aSM",
+      "youtubeUrl": "https://www.youtube.com/watch?v=j5dCpH2-aSM",
+      "title": "Jack's House",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 3900,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "FFjdH3W732M",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FFjdH3W732M",
+      "title": "The Truck Song",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 3800,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "_ayaH0LY7zo",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_ayaH0LY7zo",
+      "title": "Here is a Nest for a Robin",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 3700,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "jn75m4lG5sg",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jn75m4lG5sg",
+      "title": "Miss Polly Had a Dolly",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 3100,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "6hrGdbv4Mf4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6hrGdbv4Mf4",
+      "title": "Hand Washing Song",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 1600,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "qrMbXZSoSmk",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qrMbXZSoSmk",
+      "title": "Dig a Little Hole",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 1500,
+      "lessonSlug": "dig-a-little-hole"
+    },
+    {
+      "youtubeId": "3pcNSRUXkEc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=3pcNSRUXkEc",
+      "title": "Here's a Bunny",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-one",
+      "leadTeacher": "Miss Hayley",
+      "views": 1900,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "5Ho9aiPIlMI",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5Ho9aiPIlMI",
+      "title": "Ten Little Candles",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "kindergarten",
+      "leadTeacher": "Old MacDonald",
+      "views": 2500,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "FQ6uTMik6us",
+      "youtubeUrl": "https://www.youtube.com/watch?v=FQ6uTMik6us",
+      "title": "The Wise Mother Duck",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "kindergarten",
+      "leadTeacher": "Old MacDonald",
+      "views": 886,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "nSNlARCcY_4",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nSNlARCcY_4",
+      "title": "Minnows In The Georgian Bay",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-two",
+      "leadTeacher": "Mr Maisy",
+      "views": 1300,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "cadY2_t5gAU",
+      "youtubeUrl": "https://www.youtube.com/watch?v=cadY2_t5gAU",
+      "title": "Old MacDonald Had a Band",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "kindergarten",
+      "leadTeacher": "Old MacDonald",
+      "views": 355,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "zuVsgsEaZ94",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zuVsgsEaZ94",
+      "title": "Over in the Meadow",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "preschool",
+      "leadTeacher": "Miss Maisy",
+      "views": 160,
+      "lessonSlug": "over-in-the-meadow"
+    },
+    {
+      "youtubeId": "HIPiJHj6wKw",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HIPiJHj6wKw",
+      "title": "I Went Down into the Barnyard",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "daycare",
+      "leadTeacher": "Miss Puddles",
+      "views": 102,
+      "lessonSlug": "i-went-down-into-the-barnyard"
+    },
+    {
+      "youtubeId": "IpuswcYQiG8",
+      "youtubeUrl": "https://www.youtube.com/watch?v=IpuswcYQiG8",
+      "title": "The Fishing Song",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-one",
+      "leadTeacher": "Miss Hayley",
+      "views": 204,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "7UMthB0gAlc",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7UMthB0gAlc",
+      "title": "There's A Dog in the School",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-one",
+      "leadTeacher": "Miss Hayley",
+      "views": 79,
+      "lessonSlug": null
+    },
+    {
+      "youtubeId": "-gAhTPp4E7w",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-gAhTPp4E7w",
+      "title": "Plant Your Seeds With Care",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-two",
+      "leadTeacher": "Mr Maisy",
+      "views": 38,
+      "lessonSlug": "plant-your-seeds-with-care"
+    },
+    {
+      "youtubeId": "7gvxYIhEOnA",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7gvxYIhEOnA",
+      "title": "Tapping on my Sticks",
+      "artist": "Kathy Reid-Naiman",
+      "label": "Merriweather Records",
+      "gradeSlug": "grade-two",
+      "leadTeacher": "Mr Maisy",
+      "views": 303,
+      "lessonSlug": null
+    }
+  ]
+}

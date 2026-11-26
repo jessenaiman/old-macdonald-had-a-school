@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CharacterKey } from "../../data/brand/characters-registry";
-import { LessonDocument } from "../LessonDocument";
+import { ArrowLeft } from "lucide-react";
 import { getLesson } from "../../lib/content";
 import {
   getCurriculumLessonByTitleAndGrade,
@@ -9,248 +8,13 @@ import {
   getCurriculumTopic,
 } from "@/lib/data";
 import { gradeKeysForLabel, type GradeKey } from "../../lib/grade-routes";
+import { LessonDocument } from "../LessonDocument";
+import {
+  BookEdgeGradeTabs,
+  CharacterMedallion,
+} from "../working-wall/TactileClassroomPrimitives";
 import { DatabaseLessonDocument } from "./DatabaseLessonDocument";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  EARLY_YEARS,
-  type EarlyYearsGradeKey,
-  type EarlyYearsTopic,
-} from "../../lib/early-years";
-import {
-  WorkingWallBoard,
-  WorkingWallNote,
-} from "../working-wall/WorkingWallComponents";
-import {
-  BookOpen,
-  Check,
-  Clock,
-  FileText,
-  Paperclip,
-  Star,
-  Users,
-} from "lucide-react";
-
-const GRADE_LESSON_DETAILS: Record<
-  GradeKey,
-  {
-    label: string;
-    age: string;
-    teacher: CharacterKey;
-    academicLead: string;
-    teacherName: string;
-  }
-> = {
-  daycare: {
-    label: "Daycare",
-    age: "Ages 2-3",
-    teacher: "miss-puddles",
-    academicLead: "Early Learning · Movement · SEL",
-    teacherName: "Miss Puddles",
-  },
-  "pre-school": {
-    label: "Preschool",
-    age: "Ages 3-4",
-    teacher: "miss-maisy",
-    academicLead: "Community · Science · Food & Health",
-    teacherName: "Miss Maisy",
-  },
-  kindergarten: {
-    label: "Kindergarten",
-    age: "Ages 4-6",
-    teacher: "mr-rusty",
-    academicLead: "Music · Rhythm · Counting",
-    teacherName: "Mr Rusty",
-  },
-  "grade-one": {
-    label: "Grade 1",
-    age: "5-6 yrs",
-    teacher: "miss-hayley",
-    academicLead: "Literacy · Music · Drama",
-    teacherName: "Miss Hayley",
-  },
-  "grade-two": {
-    label: "Grade 2",
-    age: "6-7 yrs",
-    teacher: "mr-maisy",
-    academicLead: "Physical Education · Health",
-    teacherName: "Mr Maisy",
-  },
-};
-
-const EARLY_YEARS_BY_GRADE: Partial<Record<GradeKey, EarlyYearsGradeKey>> = {
-  daycare: "daycare",
-  "pre-school": "pre-school",
-  kindergarten: "kindergarten",
-};
-
-function EarlyYearsLessonStructure({ topic }: { topic: EarlyYearsTopic }) {
-  const materials = topic.materials ?? [];
-  const vocabulary = topic.vocabulary ?? [];
-
-  return (
-    <section className="mt-8" aria-label="Lesson structure">
-      <dl className="flex flex-wrap items-start gap-x-8 gap-y-3">
-        <div className="flex items-start gap-2">
-          <FileText
-            className="mt-0.5 size-5 shrink-0 text-primary"
-            aria-hidden="true"
-          />
-          <div className="min-w-0">
-            <dt className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-              Focus
-            </dt>
-            <dd className="text-sm font-bold">{topic.focus}</dd>
-          </div>
-        </div>
-        {typeof topic.estimatedMinutes === "number" ? (
-          <div className="flex items-start gap-2">
-            <Clock
-              className="mt-0.5 size-5 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <div className="min-w-0">
-              <dt className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-                Estimated time
-              </dt>
-              <dd className="text-sm font-bold">
-                {topic.estimatedMinutes} minutes
-              </dd>
-            </div>
-          </div>
-        ) : null}
-        {topic.learners ? (
-          <div className="flex items-start gap-2">
-            <Users
-              className="mt-0.5 size-5 shrink-0 text-primary"
-              aria-hidden="true"
-            />
-            <div className="min-w-0">
-              <dt className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-                Learners
-              </dt>
-              <dd className="text-sm font-bold">{topic.learners}</dd>
-            </div>
-          </div>
-        ) : null}
-      </dl>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Card className="material-surface material-cardboard-paper relative">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
-              <Star className="size-4 text-primary" aria-hidden="true" />
-              Today&rsquo;s goal
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="font-heading text-xl leading-snug">{topic.focus}</p>
-          </CardContent>
-        </Card>
-        {materials.length > 0 ? (
-          <Card className="material-surface material-cardboard-paper relative">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
-                <Paperclip className="size-4 text-primary" aria-hidden="true" />
-                Materials
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="grid gap-2">
-                {materials.map((material) => (
-                  <li key={material} className="flex items-start gap-2">
-                    <Check
-                      className="mt-0.5 size-4 shrink-0 text-primary"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm">{material}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-xs font-black uppercase tracking-widest text-muted-foreground">
-                {materials.length} {materials.length === 1 ? "item" : "items"}
-              </p>
-            </CardContent>
-          </Card>
-        ) : null}
-        {vocabulary.length > 0 ? (
-          <Card className="material-surface material-cardboard-paper relative">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-muted-foreground">
-                <BookOpen className="size-4 text-primary" aria-hidden="true" />
-                Vocabulary
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="flex flex-wrap gap-2">
-                {vocabulary.map((term) => (
-                  <li
-                    className="rounded-full border px-3 py-1 text-sm font-bold"
-                    key={term}
-                  >
-                    {term}
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-        ) : null}
-      </div>
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_15rem]">
-        <div className="min-w-0">
-          <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-            Lesson flow
-          </h3>
-          <ol className="mt-3 grid gap-3">
-            {topic.steps.map((step, index) => (
-              <li key={step}>
-                <Card
-                  className="material-surface material-cardboard-paper relative flex-row items-center gap-4 px-4"
-                  size="sm"
-                >
-                  <span
-                    className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-sm font-black text-primary-foreground"
-                    aria-hidden="true"
-                  >
-                    {index + 1}
-                  </span>
-                  <p className="min-w-0 font-heading text-lg leading-tight">
-                    {step}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <WorkingWallBoard
-          className="self-start"
-          aria-label="Teacher support notes"
-        >
-          {topic.choice && topic.choice.length > 0 ? (
-            <WorkingWallNote fastener="pin" heading="Teacher support">
-              <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-                Ways to join in
-              </p>
-              <ul className="grid gap-1.5 text-sm">
-                {topic.choice.map((option) => (
-                  <li key={option}>{option}</li>
-                ))}
-              </ul>
-            </WorkingWallNote>
-          ) : null}
-          {topic.noticeFor && topic.noticeFor.length > 0 ? (
-            <WorkingWallNote fastener="clip" heading="Look-fors">
-              <ul className="grid gap-1.5 text-sm">
-                {topic.noticeFor.map((notice) => (
-                  <li key={notice}>{notice}</li>
-                ))}
-              </ul>
-            </WorkingWallNote>
-          ) : null}
-        </WorkingWallBoard>
-      </div>
-    </section>
-  );
-}
+import { GRADE_WORKSPACE_CONFIGS } from "./grade-config";
 
 export async function GradeLessonPage({
   slug,
@@ -260,185 +24,136 @@ export async function GradeLessonPage({
   grade: GradeKey;
 }) {
   const lesson = await getLesson(slug);
-  if (lesson && !gradeKeysForLabel(lesson.metadata.grade).includes(grade))
+  if (lesson && !gradeKeysForLabel(lesson.metadata.grade).includes(grade)) {
     notFound();
+  }
+
   const databaseTopic = getCurriculumTopic(slug, grade);
-  const earlyYearsGrade = EARLY_YEARS_BY_GRADE[grade];
-  const earlyYearsTopic = earlyYearsGrade
-    ? EARLY_YEARS[earlyYearsGrade].find((topic) => topic.slug === slug)
-    : undefined;
-  if (!lesson && !databaseTopic && !earlyYearsTopic) notFound();
-  // Markdown files are examples until validated; the database and registry lead.
-  const authoredLesson = lesson?.validated ? lesson : undefined;
-  const details = GRADE_LESSON_DETAILS[grade];
-  const curriculumGradeLabel =
-    grade === "pre-school" ? "Preschool" : details.label;
-  const curriculumLesson = getCurriculumLessonByTitleAndGrade(
-    databaseTopic?.title ?? lesson?.metadata.title ?? "",
-    curriculumGradeLabel,
-  ) ?? (lesson ? getCurriculumLessonStandIn(lesson.metadata.title, curriculumGradeLabel) : null);
-  const subject =
-    databaseTopic?.subject ??
-    lesson?.metadata.subject ??
-    "Curriculum";
-  const title =
-    databaseTopic?.title ??
-    earlyYearsTopic?.title ??
-    lesson?.metadata.title ??
-    "Lesson";
+  if (!lesson && !databaseTopic) {
+    notFound();
+  }
+
+  const config = GRADE_WORKSPACE_CONFIGS[grade];
+  const curriculumGradeLabel = grade === "pre-school" ? "Preschool" : config.gradeLabel;
+  const curriculumLesson =
+    getCurriculumLessonByTitleAndGrade(
+      databaseTopic?.title ?? lesson?.metadata.title ?? "",
+      curriculumGradeLabel,
+    ) ?? (lesson ? getCurriculumLessonStandIn(lesson.metadata.title, curriculumGradeLabel) : null);
+
+  const subject = databaseTopic?.subject ?? lesson?.metadata.subject ?? "Classroom Circle";
+  const title = lesson?.metadata.title ?? databaseTopic?.title ?? "Lesson Guide";
 
   return (
-    <div
-      className="grade-workspace-stage working-wall-stage my-4 grid w-full grid-cols-1 overflow-hidden rounded-2xl border shadow-sm lg:my-8 lg:grid-cols-[14rem_minmax(0,1fr)] print:block print:w-full print:border-0 print:shadow-none"
-      data-grade={grade}
-      data-grade-template={grade}
-      data-style-scope="grade-workspace"
-      data-lesson-template={lesson?.metadata.template ?? "database-draft"}
-    >
-      <aside
-        className="grade-surface flex min-w-0 flex-col gap-4 p-4 lg:min-h-[60rem] print:hidden"
-        aria-label={`${details.label} lesson sections`}
-      >
-        <div className="grade-workspace-rail-header relative flex flex-col items-start gap-1">
-          <span data-character={details.teacher} className="brand-asset character-face-patch icon-medium grade-workspace-rail-character" role="img" aria-label={details.teacherName} />
-          <span
-            className="brand-asset grade-icon icon-medium"
-            data-grade-icon={grade}
-            aria-hidden="true"
-          />
-          <div className="grade-workspace-rail-copy flex min-w-0 max-w-full flex-col pe-13 text-[11px] leading-tight tracking-tight lg:pe-14">
-            <span className="text-xs font-black uppercase tracking-widest">
-              Old MacDonald Had a School
-            </span>
-            <small className="max-w-[10rem] text-xs font-bold leading-tight">{details.academicLead}</small>
+    <div className="surface-studio-linen flex flex-1 flex-col" data-grade={grade}>
+      <div className="print:hidden">
+        <BookEdgeGradeTabs
+          activeGrade={grade}
+          roomLabel={`${config.roomCode} · ${config.teacherName} · ${config.academicLead}`}
+        />
+      </div>
 
-            <strong className="font-heading text-xl leading-none">
-              {details.label}
-            </strong>
-            <small className="text-xs font-bold">{details.age}</small>
-            <small className="text-xs font-semibold">{details.teacherName}</small>
-          </div>
-        </div>
-        <nav
-          className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:mt-4 lg:grid-cols-1"
-          aria-label={`${details.label} lesson navigation`}
-        >
-          <Button asChild variant="ghost" className="min-h-11 justify-start">
-            <Link href="#lesson-overview" aria-current="page">
-              <span>Overview</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" className="min-h-11 justify-start">
-            <Link href="#lesson-plan">
-              <span>Lesson plan</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" className="min-h-11 justify-start">
-            <Link href="#lesson-notes">
-              <span>Teacher notes</span>
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" className="min-h-11 justify-start">
-            <Link href={`/grade/${grade}`}>
-              <span>All {details.label}</span>
-            </Link>
-          </Button>
-        </nav>
-        <Card className="grade-workspace-guide material-surface material-cardboard-paper relative mt-auto hidden overflow-visible lg:block">
-          <CardHeader>
-            <span className="text-xs font-black uppercase tracking-widest">
-              Your {details.label} guide
-            </span>
-            <CardTitle className="font-hand text-2xl">
-              {details.teacherName}
-            </CardTitle>
-          </CardHeader>
-        </Card>
-      </aside>
-      <div className="grade-workspace-stage-content min-w-0 p-4 sm:p-6 lg:p-8 print:p-0">
-        <div className="mb-4 flex flex-wrap gap-2 text-xs font-black uppercase tracking-wider text-muted-foreground">
-          <Link className="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={`/grade/${grade}`}>{details.label}</Link>
-          <span aria-hidden="true">&gt;</span>
+      <div className="mx-auto w-full max-w-[1360px] px-4 pt-5 sm:px-6 lg:px-8 print:hidden">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-secondary">
+          <Link href={`/grade/${grade}`} className="hover:text-primary hover:underline">
+            {config.gradeLabel}
+          </Link>
+          <span aria-hidden>›</span>
           <span>{subject}</span>
-          <span aria-hidden="true">&gt;</span>
-          <span>{title}</span>
-        </div>
-        <div id="lesson-overview">
-          {authoredLesson ? (
-            <LessonDocument
-              Content={authoredLesson.Content}
-              metadata={authoredLesson.metadata}
-              curriculumLesson={curriculumLesson}
-            />
-          ) : databaseTopic || curriculumLesson ? (
-            <DatabaseLessonDocument
-              topic={databaseTopic}
-              curriculumLesson={curriculumLesson}
-            />
-          ) : null}
-        </div>
-        {earlyYearsTopic ? <EarlyYearsLessonStructure topic={earlyYearsTopic} /> : null}
-        <section
-          className="material-surface material-cork mt-8 rounded-xl border p-4 print:break-before-page"
-          id="lesson-notes"
-          aria-label="Teacher planning notes"
+          <span aria-hidden>›</span>
+          <span className="text-primary">{title}</span>
+        </nav>
+      </div>
+
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col items-start gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:px-8 print:block print:p-0">
+        {/* LEFT CHALKBOARD PINE RAIL (Screen 3 v4) */}
+        <aside
+          aria-label={`${config.gradeLabel} classroom rail`}
+          className="chalkboard-rail relative flex w-full shrink-0 flex-col justify-between overflow-hidden rounded-2xl p-5 lg:sticky lg:top-24 lg:w-[250px] print:hidden"
         >
-          <header className="mb-5 text-center">
-            <p className="font-hand text-2xl">
-              Three quiet places to make the lesson your own.
-            </p>
-          </header>
-          <div className="grid gap-5 md:grid-cols-3">
-            {[
-              [
-                "Before learners arrive",
-                "Materials, room setup, or one reassuring reminder.",
-                "fastener-paperclip",
-              ],
-              [
-                "As we learn",
-                "A child idea, an adaptation, or a question worth following.",
-                "fastener-masking-tape",
-              ],
-              [
-                "For next time",
-                "What to repeat, extend, or offer in another way.",
-                "fastener-push-pin",
-              ],
-            ].map(([title, prompt, fastener]) => (
-              <Card
-                className="material-surface material-cardboard-paper relative min-h-48 print:min-h-[5.8in] print:break-inside-avoid"
-                key={title}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-1.5 rounded-xl border border-dashed border-white/25"
+          />
+          <div className="relative z-10 flex flex-col">
+            <div className="flex items-center gap-3 rounded-xl bg-black/20 p-3">
+              <CharacterMedallion
+                character={config.teacherKey}
+                size={52}
+                className="size-13 rounded-full bg-paper-note p-0.5"
+              />
+              <div className="min-w-0">
+                <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-chalk-gold">
+                  {config.gradeLabel}
+                </p>
+                <p className="truncate font-heading text-base font-bold text-ink-on-dark">
+                  {config.teacherName}
+                </p>
+                <p className="truncate text-[11px] text-ink-on-dark/75">{config.academicLead}</p>
+              </div>
+            </div>
+
+            <nav className="mt-4 flex flex-col gap-1" aria-label="Lesson sections">
+              <a
+                href="#lesson-plan"
+                className="flex items-center justify-between rounded-xl bg-white/15 px-3 py-2.5 text-xs font-bold text-ink-on-dark"
               >
-                <span
-                  className={`brand-asset ${fastener} icon-small`}
-                  aria-hidden="true"
-                />
-                <CardHeader className="pt-8">
-                  <CardTitle>{title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{prompt}</p>
-                  <div className="mt-3 grid gap-7">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <span
-                        className="border-b"
-                        aria-hidden="true"
-                        key={index}
-                      />
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-        <div className="mt-6 flex justify-end print:hidden">
-          <Button asChild>
+                <span>01 Classroom Flow</span>
+                <span className="rounded bg-cast-miss-maisy px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
+                  Active
+                </span>
+              </a>
+              <Link
+                href={`/grade/${grade}#learning-paths`}
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold text-ink-on-dark/80 hover:bg-white/10 hover:text-ink-on-dark"
+              >
+                <span>02 Learning Paths</span>
+                <span aria-hidden>→</span>
+              </Link>
+              <Link
+                href="/songs"
+                className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-bold text-ink-on-dark/80 hover:bg-white/10 hover:text-ink-on-dark"
+              >
+                <span>03 Classroom Songs</span>
+                <span aria-hidden>→</span>
+              </Link>
+            </nav>
+
             <Link
               href={`/grade/${grade}`}
-            >{`← Back to ${details.label} lessons`}</Link>
-          </Button>
+              className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-ink-chalk-gold hover:underline"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden />
+              Return to {config.gradeLabel} Room
+            </Link>
+          </div>
+
+          <div className="relative z-10 mt-8 -rotate-1 rounded-lg bg-sticky-yellow p-3.5 text-ink-primary shadow-md">
+            <span
+              aria-hidden
+              className="absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full bg-[#c93e2f] shadow-xs ring-1 ring-black/20"
+            />
+            <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-primary/75">
+              Teacher Reminder
+            </p>
+            <p className="font-hand mt-1 text-lg font-bold leading-snug text-ink-primary">
+              &ldquo;{config.reminderQuote}&rdquo;
+            </p>
+          </div>
+        </aside>
+
+        {/* MAIN LESSON CONTENT */}
+        <div className="min-w-0 flex-1">
+          {lesson ? (
+            <LessonDocument
+              Content={lesson.Content}
+              metadata={lesson.metadata}
+              grade={grade}
+              curriculumLesson={curriculumLesson}
+            />
+          ) : (
+            <DatabaseLessonDocument topic={databaseTopic} curriculumLesson={curriculumLesson} />
+          )}
         </div>
       </div>
     </div>

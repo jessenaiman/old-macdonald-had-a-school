@@ -1,144 +1,295 @@
-import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
-
-import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
+import { WEB_ASSETS, type CastCharacterKey } from "@/lib/assets";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+  CharacterMedallion,
+  InsetCorkPanel,
+  PinnedCottonNote,
+} from "@/components/working-wall/TactileClassroomPrimitives";
 
-const proofPoints: ReadonlyArray<readonly [string, string]> = [
-  [
-    "Grade-first planning",
-    "Lessons are surfaced by grade and subject first, so a teacher finds the right starting point without sorting through unrelated material.",
-  ],
-  [
-    "Curriculum-based search",
-    "Search pulls from the source curriculum records, so results keep standards context instead of flattening it into a list.",
-  ],
-  [
-    "Planning-ready structure",
-    "Lessons carry reusable metadata and teaching notes, making the next planning step concrete instead of starting from a blank page.",
-  ],
-];
+interface StaffMember {
+  readonly key: CastCharacterKey;
+  readonly name: string;
+  readonly role: string;
+  readonly hex: string;
+  readonly pinColor: string;
+}
 
-const valueColumns: ReadonlyArray<{ title: string; bullets: string[] }> = [
+const FARM_SCHOOL_TEACHERS: readonly StaffMember[] = [
   {
-    title: "What teachers get",
-    bullets: [
-      "Clear route: grade, subject, then lesson.",
-      "Readable routines and teaching notes.",
-      "A simple planning flow, not another library to browse.",
-    ],
+    key: "miss-puddles",
+    name: "Miss Puddles",
+    role: "Daycare · Movement & Early SEL",
+    hex: "#F6AF32",
+    pinColor: "#e0981e",
   },
   {
-    title: "What employers should know",
-    bullets: [
-      "Built as a product, not a static page.",
-      "Typographic, asset, and responsive systems held together.",
-      "Designed for fast, decision-first classroom workflows.",
-    ],
+    key: "miss-maisy",
+    name: "Miss Maisy",
+    role: "Preschool · Community & Care",
+    hex: "#6B9A7A",
+    pinColor: "#4b7458",
   },
-];
+  {
+    key: "old-macdonald",
+    name: "Old MacDonald",
+    role: "Kindergarten · Headmaster & Song",
+    hex: "#B87A4A",
+    pinColor: "#a63429",
+  },
+  {
+    key: "mr-rusty",
+    name: "Mr Rusty",
+    role: "Kindergarten Music · Rhythm & Dance",
+    hex: "#3589C4",
+    pinColor: "#286899",
+  },
+  {
+    key: "miss-hayley",
+    name: "Miss Hayley",
+    role: "Grade 1 · Literacy, Music & Drama",
+    hex: "#D95C86",
+    pinColor: "#b8436c",
+  },
+  {
+    key: "mr-maisy",
+    name: "Mr Maisy",
+    role: "Grade 2 · Health & Collaborative Play",
+    hex: "#C45D62",
+    pinColor: "#a63429",
+  },
+  {
+    key: "mr-sam",
+    name: "Mr Sam",
+    role: "Whole School · Math & Building",
+    hex: "#2A9A9A",
+    pinColor: "#1f7878",
+  },
+  {
+    key: "mr-puddles",
+    name: "Mr Puddles",
+    role: "Whole School · Science & Visual Arts",
+    hex: "#5367B5",
+    pinColor: "#3e4f94",
+  },
+] as const;
 
-const summary =
-  "Old MacDonald Had a School demonstrates an approach to educational web products: make the source material editable, keep the interface calm, and organize only the information that helps a teacher make the next decision. It is both a working teacher-resource product and a portfolio of curriculum thinking, content systems, and responsive product design working together.";
+export function AboutProductPage({ story }: { story?: ReactNode }) {
+  const barnScene = WEB_ASSETS["scene-oldmac-school"];
 
-export function AboutProductPage({ story }: { story: ReactNode }) {
   return (
-    <>
-      <section aria-labelledby="about-title" className="flex flex-col gap-4">
-        <p className="text-xs font-black uppercase tracking-widest text-muted-foreground">
-          {story ? "About the project and its creator" : "About"}
-        </p>
-        <h1
-          id="about-title"
-          className="max-w-3xl font-heading text-4xl leading-none text-balance sm:text-6xl"
-        >
-          I make lesson planning quick, practical, and{" "}
-          <em className="font-hand text-primary not-italic">teachable.</em>
-        </h1>
-        <p className="max-w-2xl leading-7 text-muted-foreground">
-          {summary}
-        </p>
+    <div className="surface-studio-linen flex flex-1 flex-col">
+      {/* 1. DEEP WOVEN INDIGO-DENIM HERO BANNER WITH BARN SCHOOLHOUSE DIORAMA (Screen 5 v4) */}
+      <section
+        aria-labelledby="about-hero-heading"
+        className="surface-denim-shelf relative border-b-4 border-cork-frame-wood py-10 sm:py-14"
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-3 inset-y-2.5 rounded-2xl border border-dashed border-ink-chalk-gold/30"
+        />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[1360px] items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+          <div className="flex flex-col gap-4">
+            <p className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-ink-chalk-gold">
+              <span className="size-2 rounded-full bg-ink-chalk-gold" aria-hidden />
+              Creative Direction &amp; Visual Worlds
+            </p>
+
+            <h1
+              id="about-hero-heading"
+              className="font-heading text-4xl font-bold leading-[1.1] text-ink-on-dark sm:text-5xl"
+            >
+              Songs teachers know.
+              <br />
+              Places children can grow.
+            </h1>
+
+            <p className="max-w-xl text-base leading-relaxed text-ink-on-dark/85">
+              A tactile creative studio and songbook project pairing the beloved early-years recordings of Kathy Reid-Naiman with handcrafted needle-felted character dioramas and calm classroom song resources. Visual worlds &amp; web by Jesse Naiman.
+            </p>
+
+            <p className="font-hand pt-1 text-xl text-ink-chalk-gold sm:text-2xl">
+              Handcrafted Felt Characters &nbsp;·&nbsp; Morning Circle Songs &nbsp;·&nbsp; Zero-Distraction Art
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <div className="overflow-hidden rounded-2xl border-[8px] border-cork-frame-wood bg-midnight-studio shadow-2xl">
+              <Image
+                src={barnScene.publicPath}
+                alt={barnScene.alt}
+                width={barnScene.width}
+                height={barnScene.height}
+                className="aspect-[16/10] w-full object-cover"
+                priority
+              />
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl bg-paper-note px-4 py-2 text-ink-primary shadow-md">
+              <span className="font-hand text-lg font-bold">
+                Old MacDonald&apos;s Farm Schoolhouse · Handcrafted Studio Set
+              </span>
+              <span className="size-3 rounded-full bg-cta-barn shadow-xs" aria-hidden />
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* Design proof points — 3 column */}
-        <section aria-labelledby="proof-heading">
-          <h2
-            id="proof-heading"
-            className="font-heading text-2xl text-balance sm:text-3xl"
-          >
-            Design proof points
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {proofPoints.map(([title, body]) => (
-              <Card key={title} className="h-full">
-                <CardHeader className="gap-2">
-                  <CardTitle>{title}</CardTitle>
-                  <CardDescription className="text-xs font-black uppercase tracking-widest">
-                    Design proof point
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="leading-7 text-muted-foreground">
-                  {body}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+      {/* 2. TAPED MATTE-COTTON EDITORIAL FOLIO WITH REAL NEEDLE, RED WOOL THREAD & WOOD BUTTON */}
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <section aria-labelledby="bridge-story-heading" className="mx-auto w-full max-w-4xl">
+          <PinnedCottonNote fastener="tape" className="p-7 sm:p-11">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-secondary">
+              <span>• • • Section Register 02 • • •</span>
+              <span>Portfolio Storybook Folio</span>
+            </div>
+
+            <h2
+              id="bridge-story-heading"
+              className="mt-4 font-heading text-2xl font-bold text-ink-primary sm:text-3xl"
+            >
+              A Bridge from Song to Story
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-secondary">
+              Old MacDonald Had a School pairs the beloved early-childhood recordings of Kathy Reid-Naiman (Merriweather Records) with handcrafted needle-felted character worlds, stop-motion music videos, and calm, ready-to-use classroom song resources created by Jesse Naiman. Every room, song card, and circle routine is built to leave space for young learners and the adults who sing alongside them.
+            </p>
+
+            {/* Real Sewing Needle + Hand-Sewn Crimson Wool Thread + Carved Wooden Button */}
+            <div className="my-9 flex flex-col items-center gap-2" aria-hidden>
+              <div className="flex w-full items-center gap-3">
+                <Image
+                  src="/assets/04-materials/v3/needle-and-red-thread.png"
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="size-10 shrink-0 object-contain"
+                />
+                <div className="relative flex flex-1 items-center">
+                  <div className="w-full border-t-[2.5px] border-dashed border-thread-red" />
+                </div>
+                <Image
+                  src="/assets/04-materials/v3/sewn-wood-button.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="size-9 shrink-0 object-contain drop-shadow-xs"
+                />
+              </div>
+              <span className="font-hand text-base text-thread-red">
+                — unbroken red thread · from song to story —
+              </span>
+            </div>
+
+            {/* Two Balanced Attribution & Inquiry Columns (D-36 & D-39) */}
+            <div id="work-with-jesse" className="grid gap-8 md:grid-cols-2">
+              <div className="flex flex-col justify-between gap-4">
+                <div>
+                  <h3 className="font-heading text-lg font-bold uppercase tracking-wide text-ink-primary">
+                    Jesse Naiman
+                  </h3>
+                  <p className="mt-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink-secondary">
+                    Creative Direction, Visual Worlds &amp; Web
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                    Crafting tactile needle-felted character worlds, stop-motion music video direction, storybook illustration systems, and calm web architecture grounded in handmade studio textures.
+                  </p>
+                </div>
+
+                <div>
+                  <a
+                    href="#contact"
+                    className="inline-flex min-h-10 items-center rounded-full bg-primary px-5 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink-on-dark shadow-xs transition-transform hover:-translate-y-0.5"
+                  >
+                    Studio Inquiries · Coming Soon
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between gap-4">
+                <div>
+                  <h3 className="font-heading text-lg font-bold uppercase tracking-wide text-ink-primary">
+                    Kathy Reid-Naiman
+                  </h3>
+                  <p className="mt-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink-secondary">
+                    Merriweather Records · Early Childhood Music
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+                    Award-winning Canadian children&apos;s recording artist behind the Merriweather Records catalogue of gentle participatory songs, fingerplays, and circle games sung in classrooms, libraries, and homes.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="https://www.youtube.com/channel/UC_THbKUe6o-K64vh7gWCPyQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-cta-barn px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink-on-dark shadow-xs hover:opacity-95"
+                  >
+                    Watch on YouTube <ExternalLink className="size-3" aria-hidden />
+                  </a>
+                  <a
+                    href="https://kathyreidnaiman.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-secondary px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-wider text-ink-on-dark shadow-xs hover:opacity-95"
+                  >
+                    Visit kathyreidnaiman.com <ExternalLink className="size-3" aria-hidden />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </PinnedCottonNote>
         </section>
 
-        {/* Value proposition — 2 column */}
-        <section aria-labelledby="value-heading">
-          <h2
-            id="value-heading"
-            className="font-heading text-2xl text-balance sm:text-3xl"
-          >
-            Why it works
-          </h2>
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {valueColumns.map(({ title, bullets }) => (
-              <Card key={title} className="h-full">
-                <CardHeader>
-                  <CardTitle>{title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="flex flex-col gap-2">
-                    {bullets.map((item) => (
-                      <li key={item} className="leading-6 text-muted-foreground">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+        {/* 3. BOTTOM RECESSED OAK-FRAMED SEAMLESS CORK STRIP: ALL 8 REGISTER 02 TEACHERS */}
+        <InsetCorkPanel
+          title="MEET OUR FARM SCHOOL TEACHERS"
+          subtitle="Eight Hue Families, One School Family · Exact Register 02 Canon"
+        >
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
+            {FARM_SCHOOL_TEACHERS.map((teacher) => (
+              <div
+                key={teacher.key}
+                className="note-cotton relative flex flex-col items-center rounded-xl p-3.5 pt-5 text-center"
+              >
+                <span
+                  aria-hidden
+                  style={{ backgroundColor: teacher.pinColor }}
+                  className="absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full shadow-xs ring-1 ring-black/20"
+                />
+                <span
+                  aria-hidden
+                  style={{ backgroundColor: teacher.hex }}
+                  className="mb-3 h-1.5 w-full rounded-full"
+                />
+                <CharacterMedallion
+                  character={teacher.key}
+                  size={76}
+                  className="size-18"
+                />
+                <h3 className="mt-2.5 font-heading text-xs font-bold text-ink-primary sm:text-[13px]">
+                  {teacher.name}
+                </h3>
+                <p className="mt-1 text-[10px] leading-snug text-ink-secondary">
+                  {teacher.role}
+                </p>
+              </div>
             ))}
           </div>
-        </section>
+        </InsetCorkPanel>
 
-        <div className="flex flex-wrap gap-3">
-          <Button asChild>
-            <Link href="/#browse-by-subject">Explore the product</Link>
-          </Button>
-        </div>
-
-        <Separator />
-
-        {/* Story — rendered natively by Next.js MDX */}
-        <section aria-labelledby="story-title">
-          <h2 id="story-title" className="font-heading text-2xl text-balance sm:text-3xl">
-            The story
-          </h2>
-          <Card className="mt-6">
-            <CardContent className="p-6 sm:p-8 [&_h2]:mt-6 [&_h2]:font-heading [&_h2]:text-2xl [&_li]:leading-7 [&_p]:leading-7 [&_p]:text-muted-foreground sm:p-8">
+        {/* 4. QUIET LEGAL & CONTACT NOTES (MDX) */}
+        {story && (
+          <section aria-label="Site notes and policies" className="mx-auto w-full max-w-4xl">
+            <div className="note-cotton p-6 sm:p-8 prose prose-sm prose-slate max-w-none text-ink-secondary prose-headings:font-heading prose-headings:text-ink-primary">
               {story}
-            </CardContent>
-          </Card>
-        </section>
-    </>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
   );
 }

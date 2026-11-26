@@ -11,7 +11,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync:assets": "node scripts/sync-web-assets.mjs",
+    "sync:assets:check": "node scripts/sync-web-assets.mjs --check"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

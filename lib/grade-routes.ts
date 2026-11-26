@@ -2,34 +2,23 @@ export const GRADE_KEYS = ["daycare", "pre-school", "kindergarten", "grade-one",
 
 export type GradeKey = (typeof GRADE_KEYS)[number];
 
-/** Search-index grade values for the five navigable grade routes. */
-export const GRADE_SEARCH_VALUES: Record<GradeKey, string> = {
-  daycare: "daycare",
-  "pre-school": "preschool",
-  kindergarten: "kindergarten",
-  "grade-one": "grade-1",
-  "grade-two": "grade-2",
-};
-
-export function gradeSearchHref(grade: GradeKey, cue: string) {
-  const params = new URLSearchParams({ grade: GRADE_SEARCH_VALUES[grade], q: cue });
-  return `/search?${params.toString()}`;
-}
-
 export function gradeKeysForLabel(label: string): GradeKey[] {
   const normalized = label.toLowerCase();
-  const keys: GradeKey[] = [];
-  if (/daycare/.test(normalized)) keys.push("daycare");
-  if (/pre[- ]?school/.test(normalized)) keys.push("pre-school");
-  if (/kindergarten/.test(normalized)) keys.push("kindergarten");
-  if (/grade\s*1|grade-one/.test(normalized)) keys.push("grade-one");
-  if (/grade\s*2|grade-two/.test(normalized)) keys.push("grade-two");
-  return keys;
+  const keys = new Set<GradeKey>();
+
+  if (/daycare|ages?\s*1[-–]3/.test(normalized)) keys.add("daycare");
+  if (/pre[- ]?school|ages?\s*1[-–]3|ages?\s*2[-–]4|ages?\s*2[-–]5/.test(normalized)) keys.add("pre-school");
+  if (/kindergarten|ages?\s*2[-–]5/.test(normalized)) keys.add("kindergarten");
+  if (/grade\s*1|grade[- ]one|grade\s*1[-–]2/.test(normalized)) keys.add("grade-one");
+  if (/grade\s*2|grade[- ]two|grade\s*1[-–]2/.test(normalized)) keys.add("grade-two");
+
+  return [...keys];
 }
 
-export function lessonHref(lesson: { slug: string; grade: string }) {
-  const [grade] = gradeKeysForLabel(lesson.grade);
-  return grade ? `/grade/${grade}/${lesson.slug}` : `/lessons/${lesson.slug}`;
+export function lessonHref(lesson: { slug: string; grade: string }, preferredGrade?: GradeKey) {
+  const grades = gradeKeysForLabel(lesson.grade);
+  const target = preferredGrade && grades.includes(preferredGrade) ? preferredGrade : grades[0] ?? "pre-school";
+  return `/grade/${target}/${lesson.slug}`;
 }
 
 export function lessonIcon(...values: string[]) {
@@ -42,7 +31,7 @@ export function lessonIcon(...values: string[]) {
   if (/measure|build|construction|stem|math/i.test(label)) return "math-building-icon";
   if (/curtain|stage|performance/i.test(label)) return "acting-stage-curtains";
   if (/mask|role.?play|character/i.test(label)) return "acting-theatre-masks";
-  if (/puppet|story/i.test(label)) return "acting-pocket-puppets";
+  if (/story|companion/i.test(label)) return "acting-story-companions";
   if (/literacy|phonic|reading|writing|language|vocabulary|letter|vowel/i.test(label)) return "drama-storytelling-icon";
   if (/banjo|string instrument/i.test(label)) return "music-banjo";
   if (/fiddle|violin/i.test(label)) return "music-fiddle";

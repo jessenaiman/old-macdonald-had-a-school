@@ -1,0 +1,416 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About &amp; Creative Studio — Old MacDonald Had a School</title>
+<!-- Google Fonts: Fraunces, Nunito, and Caveat -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#183B63',
+              midnight: '#0D2045',
+              crimson: '#C93E2F',
+              barnred: '#A63429',
+              forest: '#23593F',
+              cream: '#F8F5EE',
+              chalkgold: '#F2C76E',
+              wall: '#F7F3EB',
+              cardbg: '#FDFBF7',
+              cork: '#B98856',
+              wood: '#7E5634'
+            }
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'serif'],
+            sans: ['Nunito', 'sans-serif'],
+            script: ['Caveat', 'cursive']
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Stylesheet Components -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F7F3EB;
+      color: #17202A;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Fraunces', serif;
+    }
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+  </style>
+<style data-purpose="tactile-borders-and-threads">
+    /* Subtle stitched seam border effect */
+    .stitched-perimeter {
+      border: 1px dashed rgba(242, 199, 110, 0.45);
+      outline: 4px solid #0D2045;
+    }
+    
+    /* Cork board tactile inner depth */
+    .cork-recessed {
+      background-color: #b3804d;
+      background-image: 
+        radial-gradient(#9e6a39 12%, transparent 13%),
+        radial-gradient(#caa272 15%, transparent 16%);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+      box-shadow: inset 0 4px 14px rgba(44, 24, 12, 0.45);
+    }
+
+    /* Tactile Red Thread knot graphic rendering */
+    .red-thread-line {
+      position: relative;
+      height: 3px;
+      background-color: #C93E2F;
+      box-shadow: 0 1px 2px rgba(180, 40, 20, 0.4);
+    }
+    
+    .knot-symbol {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      background-color: #C93E2F;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(130, 20, 10, 0.5);
+    }
+    .knot-symbol::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border: 1.5px solid #a82a1d;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    /* Wooden photo & frame shadow */
+    .wood-frame {
+      border: 10px solid #7E5634;
+      box-shadow: 0 12px 28px -6px rgba(13, 32, 69, 0.35), 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* Brass / colored pushpin head */
+    .pushpin {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      box-shadow: inset 0 -2px 3px rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.25);
+    }
+  </style>
+<!-- END: Custom Stylesheet Components -->
+</head>
+<body class="min-h-screen flex flex-col" style="background-color: rgb(247, 243, 235); background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuD3GrNDP5t5AMcxMrH_H_u-Wq3glV-qcLYLuAZt_Iisfp7edKAJpU7oj1p1JVk7VlDt48I6cKc7fCL4fyybkBe-4RWU3QXBVPGq5uKg8Gsnmog9ZZ2i2FBE4SJCxcN5heUGgYAmYbWywTON9SjHCtBASfLHOLlITKwEgAQf6ddzoISllW7gs9TD0pnTDuBiw11ez69OH4Jwih4HnX0peklyWdwaWWnJgzRU6lQRsv9sSzLH52axLzxy&quot;); background-repeat: repeat; background-size: 320px 320px;">
+<!-- BEGIN: TopNavigationBar -->
+<header class="w-full bg-[#F7F3EB] border-b border-[#E5D8C7] sticky top-0 z-50 shadow-sm" data-purpose="top-navigation-bar">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+<!-- Left Brand & Emblem -->
+<a class="flex items-center gap-3.5 group text-decoration-none" href="/">
+<div class="w-11 h-11 rounded-full overflow-hidden shadow-inner border border-[#D5C4AF] bg-[#EFE9DC] flex-shrink-0">
+<img alt="Old MacDonald Oak Emblem" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7RiY2cc1ZmhxXzUT-VtWapD4p_JasVBxfctUNd6uiN_nMHJwQBgZ8obSa7jAIBEYs_kgFalu9CnnBEj7L7zwyc9qKFfALpu3Hx1hm87JO_cUCGSFIeuL42QEjHbIB32dAwM_IK57CVUA1u8gf9hxaxSZ68yWDopUo46RVpsCEukYRdyTR3Jo2C_GdH2JJg2BQMnk3pi__0EO5K12t3_CjxLHRbsT6LpE7ylKhwmU59S6BEiJ5hUJj">
+</div>
+<div class="flex flex-col">
+<span class="font-serif font-bold text-xl text-[#183B63] leading-none tracking-tight">
+            Old MacDonald Had a School
+          </span>
+<span class="font-sans font-extrabold text-[11px] tracking-wider uppercase text-[#475464] mt-1">
+            Teacher Lesson Resources
+          </span>
+</div>
+</a>
+<!-- Center Navigation Links -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-8">
+<a class="font-sans font-bold text-sm text-[#475464] hover:text-[#183B63] transition-colors py-2" href="/">
+          Home
+        </a>
+<a class="font-sans font-bold text-sm text-[#475464] hover:text-[#183B63] transition-colors py-2" href="/grades">
+          Grades
+        </a>
+<a class="font-sans font-bold text-sm text-[#475464] hover:text-[#183B63] transition-colors py-2" href="/songs">
+          Songs
+        </a>
+<!-- Active link with #183B63 indicator -->
+<a aria-current="page" class="font-sans font-bold text-sm text-[#183B63] border-b-2 border-[#183B63] pb-1 py-2" href="/about">
+          About
+        </a>
+</nav>
+<!-- Right Action Button (No search, no dark mode) -->
+<div class="flex items-center">
+<a class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-[#183B63] hover:bg-[#122c4d] text-[#F8F5EE] font-sans font-bold text-xs uppercase tracking-wider transition-colors duration-150 shadow-sm" href="#inquire">
+          Work With Jesse →
+        </a>
+</div>
+</div>
+</header>
+<!-- END: TopNavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow">
+<!-- BEGIN: MidnightStudioBanner -->
+<section class="bg-[#0D2045] text-[#F8F5EE] py-14 px-4 sm:px-6 lg:px-8 border-b-4 border-[#7E5634]" data-purpose="hero-midnight-studio-banner" style="background-color: rgb(13, 32, 69); background-image: radial-gradient(circle at 50% 30%, rgba(24, 59, 99, 0.45), rgba(13, 32, 69, 0.95)), url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDr0i5fnhEW9kLmgaowPCVYZxDI9lBFSchNFvyh-WIErEPMa081UGo_p2wWODW2u7xOHKyMkaNyk9XXwawkBTsln15s2gwHjdJSI-1CkcUl-tugi_KM67ZD4qoVdofiWrd8QVLV8mB9YuG30eQ-mNkhuOnV35WYh05b24eXjJg8MhbUzthSLNvE0pOosBxVFXR1gOc2N1Hh6YHv-joWyUpRxeP_LzTfXZCinMFU2TgHubvsIyRjq5OM&quot;); background-repeat: repeat; background-size: 240px 240px; box-shadow: rgb(13, 32, 69) 0px 0px 0px 6px inset, rgba(242, 199, 110, 0.35) 0px 0px 0px 7px inset;">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Left Content Column -->
+<div class="lg:col-span-7 space-y-5">
+<div class="inline-flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#F2C76E]"></span>
+<span class="font-sans font-extrabold text-xs tracking-widest text-[#F2C76E] uppercase">
+                Creative Direction &amp; Visual Worlds
+              </span>
+</div>
+<h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight text-[#F8F5EE]">
+              Songs teachers know.<br class="hidden sm:inline"> Places children can grow.
+            </h1>
+<p class="font-sans text-base sm:text-lg text-[#E0E7FF] leading-relaxed max-w-2xl font-normal pt-1">
+              A tactile creative studio and songbook project pairing the timeless early-years recordings of Kathy Reid-Naiman with handcrafted felt character dioramas and gentle classroom learning materials. Visual worlds &amp; web by Jesse Naiman.
+            </p>
+<div class="flex flex-wrap items-center gap-4 pt-3 font-script text-xl text-[#F2C76E]">
+<span>Handcrafted Felt Characters</span>
+<span class="text-[#8494ab]">•</span>
+<span>Morning Circle Songs</span>
+<span class="text-[#8494ab]">•</span>
+<span>Zero-Distraction Art</span>
+</div>
+</div>
+<!-- Right Visual Column: Schoolhouse Framed Set -->
+<div class="lg:col-span-5 flex flex-col items-center">
+<div class="relative group w-full max-w-md lg:max-w-none">
+<!-- Wooden Framed Set Photo -->
+<div class="wood-frame rounded-md overflow-hidden bg-[#7E5634] p-1.5">
+<img alt="Old MacDonald's Farm Schoolhouse Handcrafted Studio Set" class="w-full h-auto object-cover rounded shadow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmuGgxpVOCdwjO5Is8bHG7PnKa-fBT3QjZv8JUx5l8NJBc5hIU1bfI-O3NsiFBlLmlyja9_ZPfyj5rTRfkVNvewgoaDr26VzNU4GWlIkMlZmOywBwxFFWem0ulmL7GwRnqzlbs0TGi0WDjQxaoeJ2xbNHr7lws7Pu34GsLxh2cAYX4M9pDaPnplmGsABP_B9rSp0ky4JId5a7niaurJ-jVB07fAgEItBfsbYmRc6mP9cYXnzqTn_OQ">
+</div>
+<!-- Pinned Studio Tag -->
+<div class="mt-3.5 bg-[#FDFBF7] text-[#17202A] px-4 py-2 rounded shadow-md border border-[#E5D8C7] flex items-center justify-between">
+<span class="font-script font-bold text-lg text-[#183B63]">
+                  Old MacDonald's Farm Schoolhouse · Handcrafted Studio Set
+                </span>
+<span class="pushpin bg-[#A63429] flex-shrink-0"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MidnightStudioBanner -->
+<!-- BEGIN: EditorialStitchedSheetSection -->
+<section class="py-14 px-4 sm:px-6 lg:px-8 bg-[#F7F3EB]" data-purpose="editorial-red-thread-container">
+<div class="max-w-5xl mx-auto">
+<!-- Stitched Cream Card Container -->
+<article class="bg-[#FDFBF7] rounded-2xl border border-[#E8DFC8] shadow-xl p-8 sm:p-12 relative overflow-hidden"><div aria-hidden="true" class="absolute -top-3 left-10 w-28 h-7 bg-[#EFE3B8]/85 transform -rotate-2 shadow-sm rounded-sm pointer-events-none border-t border-b border-[#D8CCA0]/60 mix-blend-multiply" style="clip-path: polygon(0% 4%, 4% 0%, 96% 2%, 100% 96%, 95% 100%, 3% 97%); z-index: 20;"></div>
+<!-- Decorative Top Corner Stitches -->
+<div class="flex justify-between items-center text-[#B87A4A] text-xs font-mono mb-4 opacity-75">
+<span>• • • SECTION REGISTER 02 • • •</span>
+<span>PORTFOLIO STORYBOOK FOLIO</span>
+</div>
+<!-- TOP EDITORIAL STORY -->
+<div class="space-y-4 mb-10 max-w-3xl">
+<h2 class="font-serif font-bold text-2xl sm:text-3xl text-[#17202A] tracking-tight">
+              A Bridge from Song to Story
+            </h2>
+<p class="font-sans text-base sm:text-lg text-[#334155] leading-relaxed">Old MacDonald Had a School pairs the beloved early-childhood recordings of Kathy Reid-Naiman (Merriweather Records) with handcrafted needle-felted character worlds, stop-motion music videos, and calm, ready-to-use classroom song resources created by Jesse Naiman. Every room, song card, and circle routine is built to leave space for young learners and the adults who sing alongside them.</p>
+</div>
+<!-- THE RED THREAD DIVIDER (Hand-knotted crimson thread inspired by IMAGE_11) -->
+<div aria-hidden="true" class="py-6 my-4 select-none relative" data-purpose="hand-knotted-red-thread-divider"><div class="flex items-center justify-between gap-3 relative"><div class="flex-shrink-0 relative z-10 transform -rotate-12 hover:rotate-0 transition-transform"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8ZED2tzKKf6Bd5g91FYgxnxFKI8yemfnby0rHqA-2vyD1j0vt31itM2el9yCV5-myeqrFlEoNXgBVSfVhMskNHYl8a0UZjZIPNZA7OxjJcoWkc3PQjuO-_SXkLLfRrV1X3lbDLbAThv0UgpJihOVRUcphkqfHrZJppB8dFkbSNjEj42iHr-EBlxUXFPVjMNsj9hYOYP0OzYb6oV1z5T3k0RNpVwq7T4fSwHQUAax1xwEzI4tpA5QG" alt="Silver sewing needle with red wool thread" class="w-14 sm:w-16 h-auto drop-shadow-md object-contain"></div><div class="flex-grow relative flex items-center mx-2"><div class="w-full h-[3px] bg-[#C93E2F] rounded-full shadow-sm" style="background-image: repeating-linear-gradient(90deg, #C93E2F 0px, #C93E2F 16px, #FDFBF7 16px, #FDFBF7 19px);"></div><div class="absolute inset-0 flex items-center justify-around pointer-events-none"><span class="w-2.5 h-2.5 rounded-full bg-[#A63429] ring-2 ring-[#C93E2F]/60 shadow"></span><span class="w-2 h-2 rounded-full bg-[#A63429] ring-1 ring-[#C93E2F]/60 shadow"></span><span class="w-2.5 h-2.5 rounded-full bg-[#A63429] ring-2 ring-[#C93E2F]/60 shadow"></span><span class="w-2 h-2 rounded-full bg-[#A63429] ring-1 ring-[#C93E2F]/60 shadow"></span><span class="w-2.5 h-2.5 rounded-full bg-[#A63429] ring-2 ring-[#C93E2F]/60 shadow"></span></div></div><div class="flex-shrink-0 relative z-10 transform rotate-6 hover:rotate-12 transition-transform"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPpehFy6Pn0oemRdpnirFksm1c20dEIEesVeV-Y5Y28B_GhU1mJTLnRBrRKJAevYrwkIdLjapW7YgI_aPLA23H2Ens8a0FQGBKg5NiLXlgEvM44jMFtTSHAPfmkPoAQmOQ0acae6crUcCG4kC5VSx56j3nUceNC3_8V_Jm07mdQJr8d5GWCDBpw0WGaSkYfUHiLXnK-uGIqRi58aklQ7E0ZG6itKJrmca5WPrxafEB9z0XaUkvKHQA" alt="Hand-carved sewn wood button" class="w-10 sm:w-12 h-auto drop-shadow-md object-contain"></div></div><div class="text-center mt-2.5"><span class="font-script text-base text-[#C93E2F] font-bold tracking-wider">— unbroken red thread · from song to story —</span></div></div>
+<!-- BOTTOM SECTION: Two Balanced Columns -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-14 pt-4">
+<!-- Left Column: Jesse Naiman -->
+<div class="flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-serif font-bold text-2xl text-[#17202A] tracking-tight">
+                  JESSE NAIMAN
+                </h3>
+<p class="font-sans font-bold text-xs uppercase tracking-wider text-[#64748B] mt-1 mb-3">
+                  Creative Direction, Visual Worlds &amp; Web
+                </p>
+<p class="font-sans text-sm sm:text-base text-[#334155] leading-relaxed">
+                  Crafting tactile visual worlds, handcrafted felt character design, music video direction, stop-motion aesthetics, storybook illustration systems, and calm early-years web architecture. Grounded in handmade craft, organic textures, and respect for young learners.
+                </p>
+</div>
+<!-- Jesse CTA -->
+<div class="pt-2">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#183B63] text-[#F8F5EE] font-sans font-semibold text-xs tracking-wider uppercase opacity-90 cursor-default shadow-sm border border-[#183B63]" disabled="" type="button">
+                  Studio Inquiries · Coming Soon
+                </button>
+</div>
+</div>
+<!-- Right Column: Kathy Reid-Naiman -->
+<div class="flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-serif font-bold text-2xl text-[#17202A] tracking-tight">
+                  KATHY REID-NAIMAN
+                </h3>
+<p class="font-sans font-bold text-xs uppercase tracking-wider text-[#64748B] mt-1 mb-3">
+                  Merriweather Records · Early Childhood Music
+                </p>
+<p class="font-sans text-sm sm:text-base text-[#334155] leading-relaxed">
+                  Award-winning Canadian children's musician, recording artist, and early-childhood music specialist with over four decades of gentle, participatory songs, fingerplays, and circle games for libraries, daycares, and homes across Canada and worldwide.
+                </p>
+</div>
+<!-- Kathy Outbound CTAs -->
+<div class="flex flex-col sm:flex-row gap-3 pt-2">
+<a class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#A63429] hover:bg-[#88281f] text-[#F8F5EE] font-sans font-bold text-xs uppercase tracking-wider transition-colors shadow-sm" href="https://www.youtube.com" rel="noopener noreferrer" target="_blank">
+                  Watch on YouTube ↗
+                </a>
+<a class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-[#23593F] hover:bg-[#19422f] text-[#F8F5EE] font-sans font-bold text-xs uppercase tracking-wider transition-colors shadow-sm" href="https://kathyreidnaiman.com" rel="noopener noreferrer" target="_blank">
+                  Visit kathyreidnaiman.com ↗
+                </a>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- END: EditorialStitchedSheetSection -->
+<!-- BEGIN: RecessedCorkStripTeachers -->
+<section class="py-14 px-4 sm:px-6 lg:px-8 bg-[#EFE9DC]" data-purpose="teachers-corkboard-grid">
+<div class="max-w-7xl mx-auto">
+<!-- Recessed Cork Board Container -->
+<div class="cork-recessed rounded-xl p-6 sm:p-8 border-[8px] border-[#7E5634] shadow-2xl relative" style="background-color: rgb(185, 136, 86); background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAv087Fd7gO_ehWHMuO3bKSNhqDYjXdTAuEVOkP8sIxmOJi8uGh1FuvjdDA3MW1Sw8OjLsdn34-Yr356_dz90setZ_CK4xHEqdxDqzW7NXQ0gRWWvP0mDtMleR4WMhP0v1U3EcXwcO1qeJJx0_7BYCs24mXXIW-Vt9Vf-C6-AZzPTrOqsHYz8LuPES3jGmWgrh-4nQ8bPIaOTEw1odO7_1yI75aoezXtBszWyHq0zJVq4k7OyMoU1uD&quot;); background-repeat: repeat; background-size: 360px 360px; box-shadow: rgba(35, 18, 8, 0.55) 0px 6px 18px inset, rgba(45, 24, 10, 0.35) 0px 0px 40px inset;">
+<!-- Pinned Header Slip -->
+<div class="flex justify-center mb-8">
+<div class="bg-[#FDFBF7] px-6 py-3 rounded shadow-md border border-[#D5C4AF] text-center relative max-w-lg">
+<!-- Pushpin left -->
+<span class="pushpin bg-[#C93E2F] absolute -top-2 left-4"></span>
+<!-- Pushpin right -->
+<span class="pushpin bg-[#183B63] absolute -top-2 right-4"></span>
+<h2 class="font-serif font-bold text-lg sm:text-xl text-[#183B63] tracking-wide uppercase">
+                Meet Our Farm School Teachers
+              </h2>
+<p class="font-script text-base text-[#7E5634] font-bold">
+                Eight Hue Families, One School Family · Exact Register 02 Canon
+              </p>
+</div>
+</div>
+<!-- 8 Pinned Character Cards Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 sm:gap-3.5">
+<!-- 1. Miss Puddles (Daycare) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#F6AF32] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#F6AF32] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Miss Puddles" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYHvCsDqssnOmUaYLsBFaz8_476d0TLdJQ3qlRx6lBs6yr1Y6ZTv_VKXCtoTM55EsNM_fQik70-4xYJ0TqObykoeP2ZK35cVWvE6v0c-rnpMGy23wZZd35woONJ7nNmzJF81IrBWKMPar6vYOZtxt-5RgEFExH3zAcdx971YkhgB3TbUk47wWaAb9JNf4UtPkmeXpL4pyC5QyynDGEdvp6EnEecJwSXX-XZ7BvuMTjny-5ZuZ0_87R">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Miss Puddles</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Daycare · Movement &amp; Early SEL
+              </p>
+</div>
+<!-- 2. Miss Maisy (Preschool) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#6B9A7A] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#6B9A7A] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Miss Maisy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBAt9ymTaO1p1fa5zhm-yWnUtRKUdQhDHKOdPGYe0G_B9ivzhT9O2ZeWxsn7F1zQXXPuD5y93F7Tojxx3ju8wooCf5zVpjJK29Ay4mG1FAmXsjf_R6rQ5JxZPb-o8ey_Lad3-J3HBe1oDki6WAaKcP0IMreHi6_SbmmbifASGat1371jipigjPxpNwWT4AmdZ6nv67fddISEL4sKAbhFjdAeBXW2zRtTzbxd6sEmc70mpIqgAOBere">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Miss Maisy</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Preschool · Community &amp; Science
+              </p>
+</div>
+<!-- 3. Old MacDonald (Kindergarten) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#B87A4A] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#B87A4A] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Old MacDonald" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY9daHxk6tU1Tk6wTJdp4epVB4_LF0sBKgj7qadL5v88gndup850ZHHOkLlFeG25bJ1t-MJTT8gZ25LpUUEdh4erEoq8gup3UMsBqCSc_eWCwGedYs04yKw96J1QQUxQC9y5cIZ8JIFlkw8AqtUGQmfaahhlcrKEeHdiL9YdwAmVV2gNPTxU6tA7mfQRNsac3Ax3-Igf42XNY5udCHYlV02e_5g1jsDQ6S18gRt3F7qDGzPVi9POgF">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Old MacDonald</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Kindergarten · Headmaster &amp; Song
+              </p>
+</div>
+<!-- 4. Mr Rusty (Kindergarten Music) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#3589C4] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#3589C4] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Mr Rusty" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxxLBV_2onrBymC6Ii9_W2nPbF9tCmy4wLW0S8AsLD49IioqN-Rgncuto2BLvbhf51kIay7yBpKgryMU84xvOfYt8_iR8py1958mmb2RnXzTtEV985D1hMwhkei6SwZMOw1nezTi8ir2FeQU9DvlxnwBKPEiwtbKuYHY1VjjkeP2O2fv6jxS34bsD8zj_eO9lATkt-prExXlxLLXVZ3zGXaItAbTaOyJkgwapIbxbiHowCxzX-YZBJ">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Mr Rusty</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Kindergarten Music · Rhythm &amp; Dance
+              </p>
+</div>
+<!-- 5. Miss Hayley (Grade 1) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#D95C86] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#D95C86] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Miss Hayley" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6pY9O3X0Apni5UvYjLUTVrr7cenJwNUhqH2dmdUbxpbyDSVkgnL3SRPhu1OsY6V2w6hBuO9GrGLX5YKI0jJoSr48kcfIpa_mUNz2foYWOlfKnoCGAt376W1e8jx-y_nMulNMVBBVuXQFY9p4K-eJpXhvDFlM8ncY1gxx-RkYGNAY2b3N0DJ5gDh6FR0li-OmfaNYFjUE9_QK_fV3ge73zDIvTNEPdMRh_2-qTXlJlWd00lP--eKHA">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Miss Hayley</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Grade 1 · Literacy, Music &amp; Drama
+              </p>
+</div>
+<!-- 6. Mr Maisy (Grade 2) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#C45D62] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#C45D62] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Mr Maisy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC36gCDN1WGuJwLPybTSCioSh-1DhUGct2gbN0YWWyYfNxu_wo_O7rVzz2A6xCfIuNYkIsnKu8OZOrQZkYFLb2s_ya1EoTbhm8AVa0YT5Jj9RJ4rLohcu6KfUFTdSJw3UbnZ9ujhgcVpCkf9Zb0bEADgX5dMUw-xGnZZ6jwEqFaeZoxsyW1L-UAUaK7xz1ou891EVJSFN8o9lSaDb2ADpzV4GcrDEHZP_cKXBXx5Sx9-96CJFKXIgP7">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Mr Maisy</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Grade 2 · Health &amp; Phys Ed
+              </p>
+</div>
+<!-- 7. Mr Sam (Whole School Math) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#2A9A9A] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#2A9A9A] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Mr Sam" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDALK1HOhTSSJ1SwsXyxx-MB6CP2FTEMMVfXsR7eSiSY21cBqB3Wat2OHVe87bNCmJnuPOV-_bZBnbfh5QoB1b0gFMosB3JsN6Y37EB17P5lyCS_6-KAr90IhvSkEI13-1c1UyVx3Rvi1--7otWPumcTuUawvjGtKYI_QdqOWf2-XF1GvOYljlK4BY7eb4anxDVkU-SQKa2eAJEuT0SFYDS-bm7H9yIMKJOEV10KHK7Ouh17iVN0tTm">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Mr Sam</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Whole School · Math &amp; Building
+              </p>
+</div>
+<!-- 8. Mr Puddles (Whole School Science) -->
+<div class="bg-[#FDFBF7] rounded-lg p-2.5 flex flex-col items-center text-center shadow-md border border-[#E2D8C7] relative">
+<span class="pushpin bg-[#5367B5] absolute -top-2 mx-auto"></span>
+<div class="w-full h-1.5 rounded-full bg-[#5367B5] mt-1 mb-2.5"></div>
+<div class="w-20 h-20 rounded-full overflow-hidden shadow-inner mb-2 border border-[#E5D8C7]">
+<img alt="Mr Puddles" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYxdQU11_AfEwz6YBPzu9UIBljWF3kocYpRW0zSkp9wBtN1Ww4xrkS9XbMPC0doSnxZA1MT55L8-oU8RIeh21_daA9Nh0SSpmh2J5lKoWNbOF8ArkbVlpTMzLrZEWkdvbH4BQEcU5JQ9son_nM0sJPChyPDr68G1fMyYqHtSX-YVBWCVe8313-xbDfvWHP2d3CTwr-FAzUNqOHCVA-ChyMgPyeo8vh1EKda6S_4os20xyefAtqLi45">
+</div>
+<h3 class="font-serif font-bold text-xs text-[#17202A] leading-snug">Mr Puddles</h3>
+<p class="font-sans text-[10px] text-[#475464] font-semibold mt-1 leading-tight">
+                Whole School · Science &amp; Arts
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: RecessedCorkStripTeachers -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: SplitAttributionFooter -->
+<footer class="w-full bg-[#EFE9DC] border-t border-[#DCE3EC] py-6 px-4 sm:px-6 lg:px-8 text-xs font-sans text-[#475464]" data-purpose="split-attribution-footer">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<!-- Left Attribution -->
+<div class="font-medium">
+        Music: <span class="font-bold text-[#17202A]">Kathy Reid-Naiman / Merriweather Records</span> · Creative Direction, Video, Art &amp; Web: <span class="font-bold text-[#17202A]">Jesse Naiman</span>
+</div>
+<!-- Right Copyright -->
+<div class="text-[#64748B]">
+        © 2024 Old MacDonald Had a School · Built with care for early years educators · Zero parchment, strictly tactile.
+      </div>
+</div>
+</footer>
+<!-- END: SplitAttributionFooter -->
+
+
+</body></html>

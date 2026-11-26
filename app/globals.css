@@ -1,162 +1,168 @@
 @import "tailwindcss" source(none);
 @import "./brand-assets.css";
 @plugin "@tailwindcss/typography";
-@custom-variant dark (&:where(.dark, .dark *));
 @source "../app";
 @source "../components";
 @source "../content";
 @source "../mdx-components.tsx";
 
 /*
- * Old MacDonald Had a School — shadcn Theme
+ * Old MacDonald Had a School — Classroom Board v1 (Stitch v4 + DESIGN.md)
  *
- * Canonical shadcn v4 scaffold (@theme inline) with the DESIGN.md palette:
- * - Foundation colors live in :root / .dark (DESIGN.md is the design source of truth;
- *   globals.css is the implementation layer and must not invent colors).
- * - @theme inline maps semantic tokens to Tailwind utilities so component-level
- *   CSS variable overrides (e.g. --card) cascade correctly.
- * - Textures (cork, felt, cardboard, paper notes) come from brand-assets.css.
+ * Exported from /home/jesse/main-vault/Creative/Design/DESIGN.md via:
+ *   npx @google/design.md export --format css-tailwind
+ *
+ * Non-negotiable rules:
+ * - Zero parchment anywhere; sunlit studio linen (#F7F3EB) + crisp matte cotton (#FDFBF7).
+ * - Recessed warm-oak (#7E5634) inset natural cork (#B98856) inside framed boards only.
+ * - Zero hue drift on all 16 Register 02 teacher & paired learner colors.
+ * - Single sunlit classroom visual mode (no next-themes / dark-mode inversion).
  */
+
+@theme {
+  --spacing: 0.25rem;
+  --color-primary: #183b63;
+  --color-secondary: #23593f;
+  --color-studio-wall: #f7f3eb;
+  --color-studio-wall-warm: #efe9dc;
+  --color-paper-note: #fdfbf7;
+  --color-paper-ruled-line: #dce3ec;
+  --color-denim-indigo-deep: #102846;
+  --color-chalkboard-green: #1e3a2f;
+  --color-midnight-studio: #0d2045;
+  --color-cork-inset-base: #b98856;
+  --color-cork-frame-wood: #7e5634;
+  --color-wood-ledge: #a8743e;
+  --color-sticky-yellow: #f6df87;
+  --color-tape-blue: #3b6fa0;
+  --color-thread-red: #c93e2f;
+  --color-ink-primary: #17202a;
+  --color-ink-secondary: #475464;
+  --color-ink-on-dark: #f8f5ee;
+  --color-ink-chalk-gold: #f2c76e;
+  --color-cta-barn: #a63429;
+  --color-cast-old-macdonald: #b87a4a;
+  --color-cast-miss-puddles: #f6af32;
+  --color-cast-mr-rusty: #3589c4;
+  --color-cast-miss-hayley: #d95c86;
+  --color-cast-mr-sam: #2a9a9a;
+  --color-cast-mr-maisy: #c45d62;
+  --color-cast-mr-puddles: #5367b5;
+  --color-cast-miss-maisy: #6b9a7a;
+  --color-cast-maisy-learner: #e8c8a0;
+  --color-cast-penny-learner: #f9cb7a;
+  --color-cast-rusty-learner: #72aad2;
+  --color-cast-whiskers-learner: #e695b0;
+  --color-cast-sam-learner: #6cb1b1;
+  --color-cast-hopper-learner: #e66c71;
+  --color-cast-puddles-learner: #8f9ccf;
+  --color-cast-scout-learner: #8dcaa8;
+  --text-display: 44px;
+  --text-h1: 36px;
+  --text-h2: 26px;
+  --text-h3: 20px;
+  --text-body-lg: 18px;
+  --text-body-md: 16px;
+  --text-label-md: 14px;
+  --text-label-sm: 12px;
+  --text-hand-note: 22px;
+  --tracking-display: -0.02em;
+  --tracking-h1: -0.015em;
+  --tracking-h2: -0.01em;
+  --tracking-label-md: 0.02em;
+  --tracking-label-sm: 0.04em;
+  --font-weight-display: 700;
+  --font-weight-h1: 700;
+  --font-weight-h2: 700;
+  --font-weight-h3: 600;
+  --font-weight-body-lg: 400;
+  --font-weight-body-md: 400;
+  --font-weight-label-md: 700;
+  --font-weight-label-sm: 700;
+  --font-weight-hand-note: 600;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
 
 :root {
   color-scheme: light;
   --brand-repeat-default: repeat;
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
-  /* === FOUNDATION PALETTE (DESIGN.md) === */
-  --paper-cream: #fefce8;
-  --paper-warm: #fdf8e3;
-  --paper-muted: #f0e6d0;
-  --paper-rose: #fdf2f8;
+  /* Core Classroom Surfaces (DESIGN.md) */
+  --background: #f7f3eb;
+  --foreground: #17202a;
+  --card: #fdfbf7;
+  --card-foreground: #17202a;
+  --popover: #fdfbf7;
+  --popover-foreground: #17202a;
+  --primary: #183b63;
+  --primary-foreground: #f8f5ee;
+  --secondary: #23593f;
+  --secondary-foreground: #f8f5ee;
+  --muted: #efe9dc;
+  --muted-foreground: #475464;
+  --accent: #f2c76e;
+  --accent-foreground: #17202a;
+  --destructive: #a63429;
+  --destructive-foreground: #f8f5ee;
+  --border: #d5c7b0;
+  --input: #b98856;
+  --ring: #183b63;
 
-  --navy-deep: #1e2a38;
-  --navy-muted: #3a4a5a;
-  --navy-soft: #4a5a6a;
+  --brand-navy: #102846;
+  --brand-navy-foreground: #f8f5ee;
+  --brand-paper: #fdfbf7;
+  --brand-paper-foreground: #17202a;
+  --brand-paper-muted: #475464;
 
-  /* === BRAND NAVY SURFACE (stable across themes) ===
-   * The header/footer/hero "solid navy" brand surface must stay navy in BOTH
-   * light and dark mode (design ref: solid navy header). --primary inverts in
-   * .dark so buttons/links stay legible; these tokens deliberately do NOT, so
-   * brand surfaces pin to literal navy values instead of var(--navy-deep)
-   * (which the .dark block redefines to cream). */
-  --brand-navy: #1e2a38;
-  --brand-navy-foreground: #fefce8;
-  /* pinned light paper surface — deliberate sibling of --brand-navy: does NOT
-     invert in .dark, so the hero "New this week" card stays cream in both themes */
-  --brand-paper: #fdf8e3;
-  --brand-paper-foreground: #1e2a2e;
-  --brand-paper-muted: #5b5144;
-
-  --wood-warm: #c4a07a;
-  --wood-muted: #d4b896;
-  --wood-soft: #e8d5c0;
-  /* Dark enough for 3:1 control/border contrast on paper surfaces. */
-  --wood-border: #8b6a45;
-
-  --ink-primary: #1a2a2e;
-  --ink-secondary: #3d4d50;
-  --ink-muted: #5b6a6c;
-
-  --gold-bright: #d4a82a;
-  --gold-soft: #e8c55a;
-  --gold-muted: #b89020;
-
-  --rose-warm: #d47a8a;
-  --rose-soft: #e8a5b0;
-  --rose-muted: #b86578;
-
-  --sage-warm: #6b9b8a;
-  --sage-soft: #8dc8b8;
-  --sage-muted: #548070;
-
-  /* === SEMANTIC SHADCN TOKENS === */
-  --background: var(--paper-cream);
-  --foreground: var(--ink-primary);
-
-  --card: var(--paper-warm);
-  --card-foreground: var(--ink-primary);
-
-  --popover: var(--paper-warm);
-  --popover-foreground: var(--ink-primary);
-
-  --primary: var(--navy-deep);
-  --primary-foreground: var(--paper-cream);
-
-  --secondary: var(--paper-muted);
-  --secondary-foreground: var(--ink-primary);
-
-  --muted: var(--paper-muted);
-  --muted-foreground: var(--ink-secondary);
-
-  --accent: var(--gold-bright);
-  --accent-foreground: var(--navy-deep);
-
-  --destructive: var(--rose-warm);
-  --destructive-foreground: var(--ink-primary);
-
-  --border: var(--wood-border);
-  --input: #a7794f;
-  --ring: var(--navy-deep);
-
-  /* Chart palette (derived from character palette) */
-  --chart-1: var(--gold-bright);
-  --chart-2: var(--sage-warm);
-  --chart-3: var(--rose-warm);
-  --chart-4: var(--navy-muted);
-  --chart-5: var(--characters-mr-puddles-color);
-
-  /* Sidebar (nav surfaces) */
-  --sidebar: var(--brand-navy);
-  --sidebar-foreground: var(--brand-navy-foreground);
-  --sidebar-primary: var(--gold-bright);
-  --sidebar-primary-foreground: var(--brand-navy);
-  --sidebar-accent: #e7dcc8;
-  --sidebar-accent-foreground: var(--ink-primary);
-  --sidebar-border: var(--wood-border);
-  --sidebar-ring: var(--gold-bright);
-
-  /* === CHARACTER IDENTITY (DESIGN.md — badges/avatars only) === */
-  --character-foreground-light: #fefce8;
-  --character-foreground-dark: #1e2a38;
-  --character-foreground-maximum: #000000;
-  --characters-old-macdonald-color: #a66a32;
-  --characters-old-macdonald-foreground: var(--character-foreground-maximum);
+  /* Exact Register 02 Cast Colors (Zero Hue Drift — D-28, D-30) */
+  --character-foreground-light: #fdfbf7;
+  --character-foreground-dark: #17202a;
+  --characters-old-macdonald-color: #b87a4a;
+  --characters-old-macdonald-foreground: #17202a;
   --characters-miss-puddles-color: #f6af32;
-  --characters-miss-puddles-foreground: var(--character-foreground-dark);
-  --characters-miss-maisy-color: #5d8164;
-  --characters-miss-maisy-foreground: var(--character-foreground-maximum);
-  --characters-mr-rusty-color: #267cba;
-  --characters-mr-rusty-foreground: var(--character-foreground-maximum);
+  --characters-miss-puddles-foreground: #17202a;
+  --characters-miss-maisy-color: #6b9a7a;
+  --characters-miss-maisy-foreground: #17202a;
+  --characters-mr-rusty-color: #3589c4;
+  --characters-mr-rusty-foreground: #fdfbf7;
   --characters-miss-hayley-color: #d95c86;
-  --characters-miss-hayley-foreground: var(--character-foreground-maximum);
-  --characters-mr-maisy-color: #d81d24;
-  --characters-mr-maisy-foreground: var(--character-foreground-light);
-  --characters-mr-sam-color: #1d8787;
-  --characters-mr-sam-foreground: var(--character-foreground-maximum);
+  --characters-miss-hayley-foreground: #fdfbf7;
+  --characters-mr-maisy-color: #c45d62;
+  --characters-mr-maisy-foreground: #fdfbf7;
+  --characters-mr-sam-color: #2a9a9a;
+  --characters-mr-sam-foreground: #fdfbf7;
   --characters-mr-puddles-color: #5367b5;
-  --characters-mr-puddles-foreground: var(--character-foreground-light);
-  --characters-hopper-color: #e66c71;
-  --characters-hopper-foreground: var(--character-foreground-dark);
-  --characters-whiskers-color: #e695b0;
-  --characters-whiskers-foreground: var(--character-foreground-dark);
-  --characters-scout-color: #c59e7a;
-  --characters-scout-foreground: var(--character-foreground-dark);
-  --characters-penny-color: #f9cb7a;
-  --characters-penny-foreground: var(--character-foreground-dark);
-  --characters-maisy-color: #96ad9a;
-  --characters-maisy-foreground: var(--character-foreground-dark);
-  --characters-puddles-color: #8f9ccf;
-  --characters-puddles-foreground: var(--character-foreground-dark);
-  --characters-sam-color: #6cb1b1;
-  --characters-sam-foreground: var(--character-foreground-dark);
-  --characters-rusty-color: #72aad2;
-  --characters-rusty-foreground: var(--character-foreground-dark);
+  --characters-mr-puddles-foreground: #fdfbf7;
 
-  /* Grade/Subject routing (page-level theming) */
+  /* Exact Register 02 Paired Learner Colors */
+  --characters-hopper-color: #e66c71;
+  --characters-hopper-foreground: #17202a;
+  --characters-whiskers-color: #e695b0;
+  --characters-whiskers-foreground: #17202a;
+  --characters-scout-color: #8dcaa8;
+  --characters-scout-foreground: #17202a;
+  --characters-penny-color: #f9cb7a;
+  --characters-penny-foreground: #17202a;
+  --characters-maisy-color: #e8c8a0;
+  --characters-maisy-foreground: #17202a;
+  --characters-puddles-color: #8f9ccf;
+  --characters-puddles-foreground: #17202a;
+  --characters-sam-color: #6cb1b1;
+  --characters-sam-foreground: #17202a;
+  --characters-rusty-color: #72aad2;
+  --characters-rusty-foreground: #17202a;
+
+  /* Canonical Grade Owners (D-28: Kindergarten = Old MacDonald #B87A4A, Grade 2 = Mr Maisy #C45D62) */
   --grade-early-years-color: var(--characters-miss-maisy-color);
   --grade-daycare-color: var(--characters-miss-puddles-color);
   --grade-pre-school-color: var(--characters-miss-maisy-color);
-  --grade-kindergarten-color: var(--characters-mr-rusty-color);
+  --grade-kindergarten-color: var(--characters-old-macdonald-color);
   --grade-one-color: var(--characters-miss-hayley-color);
   --grade-two-color: var(--characters-mr-maisy-color);
 
@@ -166,71 +172,16 @@
   --subject-music-color: var(--characters-mr-rusty-color);
   --subject-arts-color: var(--characters-mr-puddles-color);
   --subject-health-color: var(--characters-mr-maisy-color);
-
-  /* Material surface tokens (physical materials — paper/ink/navy/wood are REAL
-   * objects and must NOT invert in .dark; per dark-mode-token-overload rule:
-   * pin to literal hex, never to a var() the .dark block redefines) */
-  --brand-cork-color: #bd8f58;
-  --theme-paper: #fdf8e3;
-  --theme-paper-muted: #f0e6d0;
-  --theme-ink: #1a2a2e;
-  --theme-copy: var(--brand-paper-muted);
-  --theme-navy: #1e2a38;
-  --theme-white: #fefce8;
-  --theme-wood: #c4a07a;
-  --theme-wood-light: #e8d5c0;
-  --curriculum-yellow: #d4a82a;
-  --curriculum-red: #d47a8a;
-  --curriculum-blue: var(--characters-mr-rusty-color);
-  --curriculum-green: var(--characters-miss-maisy-color);
-  --curriculum-purple: var(--characters-mr-puddles-color);
 }
 
-.dark {
-  color-scheme: dark;
-  --paper-cream: #1a1f24;
-  --paper-warm: #1f262d;
-  --paper-muted: #2a3138;
-  --paper-rose: #2d1f25;
-  --navy-deep: #fefce8;
-  --navy-muted: #e8dcc8;
-  --navy-soft: #d4c4b0;
-  --wood-warm: #8b7a60;
-  --wood-muted: #7a6a50;
-  --wood-soft: #6b5c48;
-  --wood-border: #80694f;
-  --ink-primary: #fefce8;
-  --ink-secondary: #e8dcc8;
-  --ink-muted: #a89c88;
-  --gold-bright: #e8c55a;
-  --gold-soft: #f0d88a;
-  --gold-muted: #d4b02a;
-  --rose-warm: #e8a5b0;
-  --rose-soft: #f0c5d0;
-  --rose-muted: #d08598;
-  --sage-warm: #8dc8b8;
-  --sage-soft: #a8e0d0;
-  --sage-muted: #70b0a0;
-
-  /* Root semantic aliases follow the primitives above. Only roles whose dark
-   * relationship changes need an override here. */
-  --primary: var(--gold-bright);
-  --primary-foreground: var(--brand-navy);
-  --accent-foreground: var(--brand-navy);
-  --destructive-foreground: var(--brand-navy);
-  --ring: var(--gold-bright);
-  --sidebar-accent: #34414a;
-  --sidebar-accent-foreground: var(--brand-navy-foreground);
-}
-/* === TAILWIND V4 THEME MAPPING (@theme inline per shadcn docs) === */
 @theme inline {
-  --font-display: var(--font-farm-display);
-  --font-heading: var(--font-farm-display);
-  --font-section: var(--font-farm-section);
-  --font-brand: var(--font-farm-brand);
-  --font-body: var(--font-farm-body);
-  --font-hand: var(--font-farm-hand);
-  --font-sans: var(--font-farm-body);
+  --font-display: var(--font-farm-display), Georgia, serif;
+  --font-heading: var(--font-farm-display), Georgia, serif;
+  --font-section: var(--font-farm-display), Georgia, serif;
+  --font-brand: var(--font-farm-display), Georgia, serif;
+  --font-body: var(--font-farm-body), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-farm-body), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-farm-hand), cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -252,54 +203,12 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  /* Brand navy surface (stable — does not invert in dark mode) */
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-foreground: var(--brand-navy-foreground);
   --color-brand-paper: var(--brand-paper);
   --color-brand-paper-foreground: var(--brand-paper-foreground);
   --color-brand-paper-muted: var(--brand-paper-muted);
-  --color-gold-bright: var(--gold-bright);
-  --color-gold-soft: var(--gold-soft);
-  --color-gold-muted: var(--gold-muted);
-  --color-rose-warm: var(--rose-warm);
-  --color-rose-muted: var(--rose-muted);
-  --color-ink-primary: var(--ink-primary);
-  --color-ink-secondary: var(--ink-secondary);
 
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-
-  /* Custom: paper texture backgrounds (repeating, responsive) */
-  --color-paper-cream: var(--paper-cream);
-  --color-paper-warm: var(--paper-warm);
-  --color-paper-muted: var(--paper-muted);
-
-  /* Custom: wood/earth tones (grade nav shelf, borders) */
-  --color-wood-warm: var(--wood-warm);
-  --color-wood-muted: var(--wood-muted);
-  --color-wood-soft: var(--wood-soft);
-
-  /* Custom: grade identity colors (DESIGN.md — character subject-coded) */
   --color-grade-daycare: var(--grade-daycare-color);
   --color-grade-pre-school: var(--grade-pre-school-color);
   --color-grade-kindergarten: var(--grade-kindergarten-color);
@@ -309,649 +218,184 @@
   --color-grade-foreground: var(--grade-ink);
 }
 
-/* === BASE LAYER === */
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    /* Browser surfaces inherit the same classroom palette. */
     caret-color: var(--primary);
-    scrollbar-color: var(--border) var(--background);
-    scrollbar-width: thin;
   }
 
   body {
-    @apply bg-background font-body text-foreground antialiased;
-    /* Subtle repeating paper texture — responsive, not a hero image */
-    background-image: var(--asset-cardboard-ivory);
+    @apply bg-studio-wall font-body text-ink-primary antialiased;
+    background-image: var(--v3-studio-linen);
     background-repeat: repeat;
-    background-size: 320px;
+    background-size: 384px;
   }
 
-  /* Keep the dark canvas dark; paper textures remain on paper materials. */
-  .dark body {
-    background-image: none;
-  }
-
-  /* Typography hierarchy per design references */
-  :where(h1) {
-    @apply font-display font-normal text-balance text-4xl sm:text-5xl lg:text-6xl tracking-tight;
-  }
-
-  :where(h2) {
-    @apply font-section font-normal text-balance text-3xl sm:text-4xl tracking-tight;
-  }
-
-  :where(h3) {
-    @apply font-section font-normal text-balance text-2xl sm:text-3xl tracking-tight;
-  }
-
-  :where(h4, h5, h6) {
-    @apply font-section font-medium text-balance text-xl sm:text-2xl;
+  :where(h1, h2, h3, h4) {
+    @apply font-heading font-bold tracking-tight text-balance;
   }
 
   :where(p, li) {
     @apply font-body leading-relaxed;
   }
 
-  :where(button, input, select, textarea, option) {
-    @apply font-body;
-  }
-
   ::selection {
-    color: var(--primary-foreground);
-    background: var(--primary);
+    color: #f8f5ee;
+    background: #183b63;
   }
 
   :is(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid var(--ring);
+    outline: 3px solid #183b63;
     outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
+      animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
+      transition-duration: 0.01ms !important;
     }
   }
 }
 
 @layer components {
-/* === REPEATING BACKGROUND UTILITIES === */
-.bg-paper-ivory {
-  background-color: var(--paper-warm);
-  background-image: var(--asset-cardboard-ivory);
-  background-repeat: repeat;
-  background-size: 320px;
-}
+  /* === STITCH V4 STUDIO SURFACES === */
+  .surface-studio-linen {
+    background-color: #f7f3eb;
+    background-image: var(--v3-studio-linen);
+    background-repeat: repeat;
+    background-size: 384px;
+    color: #17202a;
+  }
 
-.bg-paper-kraft {
-  background-color: var(--paper-muted);
-  background-image: var(--asset-cardboard-kraft);
-  background-repeat: repeat;
-  background-size: 320px;
-}
+  .surface-denim-wall {
+    background-color: #183b63;
+    background-image:
+      linear-gradient(180deg, rgba(16, 40, 70, 0.35) 0%, rgba(24, 59, 99, 0.15) 100%),
+      var(--v3-denim-twill);
+    background-repeat: repeat;
+    background-size: auto, 320px;
+    color: #f8f5ee;
+  }
 
-.bg-paper-ruled {
-  background-color: var(--paper-warm);
-  background-image: var(--asset-paper-ruled-repeat);
-  background-repeat: repeat;
-  background-size: 336px;
-  background-position: 0 1.3rem;
-  background-blend-mode: multiply;
-}
+  .surface-denim-shelf {
+    background-color: #102846;
+    background-image:
+      linear-gradient(180deg, rgba(13, 32, 69, 0.48) 0%, rgba(16, 40, 70, 0.28) 100%),
+      var(--v3-denim-twill);
+    background-repeat: repeat;
+    background-size: auto, 280px;
+    color: #f8f5ee;
+  }
 
-.bg-paper-grid {
-  background-color: var(--paper-warm);
-  background-image: var(--asset-paper-grid-repeat);
-  background-repeat: repeat;
-  background-size: 512px;
-  background-blend-mode: multiply;
-}
+  .surface-oak-cork {
+    position: relative;
+    border: 8px solid #7e5634;
+    border-radius: 18px;
+    background-color: #b98856;
+    background-image: var(--v3-natural-cork);
+    background-repeat: repeat;
+    background-size: 360px;
+    color: #17202a;
+    box-shadow:
+      inset 0 3px 10px rgba(34, 20, 8, 0.34),
+      0 12px 28px -8px rgba(16, 28, 44, 0.26);
+  }
 
-.bg-cork {
-  background-color: var(--brand-cork-color);
-  background-image: var(--asset-cork-repeat-web);
-  background-repeat: repeat;
-  background-size: 300px;
-}
+  .note-cotton {
+    position: relative;
+    background-color: #fdfbf7;
+    color: #17202a;
+    border: 1px solid rgba(126, 86, 52, 0.16);
+    border-radius: 10px 10px 18px 10px;
+    box-shadow:
+      0 10px 24px -6px rgba(16, 32, 54, 0.18),
+      0 3px 7px -2px rgba(16, 32, 54, 0.1);
+  }
 
-.bg-woven {
-  background-color: var(--wood-warm);
-  background-image: var(--asset-woven-old-macdonald);
-  background-repeat: repeat;
-  background-size: 190px;
-}
+  .note-cotton-curl::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, transparent 50%, rgba(220, 212, 196, 0.75) 52%, #efe9dc 60%, #dfd6c3 100%);
+    border-bottom-right-radius: 14px;
+    box-shadow: -2px -2px 4px rgba(23, 32, 42, 0.1);
+    pointer-events: none;
+  }
 
-.bg-denim {
-  background-color: var(--navy-deep);
-  background-image: var(--asset-denim-indigo);
-  background-repeat: repeat;
-  background-size: 256px;
-}
+  .felt-stitch-card {
+    position: relative;
+    background-image: var(--v3-wool-felt);
+    background-repeat: repeat;
+    background-size: 260px;
+    background-blend-mode: soft-light;
+    box-shadow:
+      0 8px 20px -6px rgba(13, 28, 48, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
 
-/* === CARD SURFACE RECIPES === */
-.card-paper,
-.card-paper-ruled,
-.material-surface.material-cardboard-paper,
-.material-surface.material-paper-ruled,
-.material-surface.material-paper-grid {
-  --background: var(--theme-paper);
-  --foreground: var(--theme-ink);
-  --card: var(--theme-paper);
-  --card-foreground: var(--theme-ink);
-  --muted: var(--theme-paper-muted);
-  --muted-foreground: var(--theme-copy);
-  --primary: var(--theme-ink);
-  --primary-foreground: var(--theme-paper);
-}
+  .felt-stitch-inner {
+    pointer-events: none;
+    position: absolute;
+    inset: 6px;
+    border: 1.5px dashed rgba(253, 251, 247, 0.65);
+    border-radius: inherit;
+  }
 
-.card-paper {
-  @apply border-border shadow-sm;
-  background-color: var(--brand-paper);
-  color: var(--brand-paper-foreground);
-  background-image: var(--asset-cardboard-ivory);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 320px;
-}
+  .chalkboard-rail {
+    background-color: #1e3a2f;
+    color: #f8f5ee;
+    box-shadow:
+      0 14px 30px -8px rgba(16, 32, 26, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
 
-.card-paper-ruled {
-  @apply border-border shadow-sm;
-  background-color: var(--brand-paper);
-  color: var(--brand-paper-foreground);
-  background-image: var(--asset-paper-ruled-repeat);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 336px;
-  background-position: 0 1.3rem;
-  background-blend-mode: multiply;
-}
+  /* Live 3-shape CSS character geometry (D-29) */
+  [data-patch-shape="circle"] {
+    border-radius: 9999px;
+  }
+  [data-patch-shape="square"] {
+    border-radius: 14px;
+  }
+  [data-patch-shape="rectangle"] {
+    border-radius: 16px;
+  }
 
-.card-cork {
-  @apply bg-card border-border shadow-sm text-foreground;
-  background-image: var(--asset-cork-repeat-web);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 300px;
-}
+  /* Grade routing tokens */
+  [data-grade="daycare"] {
+    --grade-color: #f6af32;
+    --grade-edge: #c98a18;
+    --grade-ink: #17202a;
+  }
+  [data-grade="pre-school"] {
+    --grade-color: #6b9a7a;
+    --grade-edge: #4b7458;
+    --grade-ink: #17202a;
+  }
+  [data-grade="kindergarten"] {
+    --grade-color: #b87a4a;
+    --grade-edge: #8e5930;
+    --grade-ink: #fdfbf7;
+  }
+  [data-grade="grade-one"] {
+    --grade-color: #d95c86;
+    --grade-edge: #ad3f65;
+    --grade-ink: #fdfbf7;
+  }
+  [data-grade="grade-two"] {
+    --grade-color: #c45d62;
+    --grade-edge: #9b4045;
+    --grade-ink: #fdfbf7;
+  }
 
-.card-felt {
-  @apply bg-card border-border shadow-sm;
-  background-image: var(--character-texture);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 180px;
-  background-blend-mode: multiply;
-}
-
-.card-construction {
-  @apply bg-card border-border shadow-sm;
-  background-image: var(--asset-construction-mr-sam);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 190px;
-}
-
-/* === MATERIAL SURFACE SYSTEM (restored from the purged theme) ===
- * Components consume material-surface + a named material; tokens own the texture. */
-.material-surface {
-  background-color: var(--material-color);
-  background-image: var(--material-image);
-  background-position: var(--material-position, 0 0);
-  background-repeat: var(--material-repeat, var(--brand-repeat-default));
-  background-size: var(--material-size, 220px);
-}
-.material-cardboard-paper {
-  --material-repeat: repeat;
-  --material-color: var(--theme-paper);
-  --material-image: var(--asset-cardboard-ivory);
-  --material-size: 320px;
-  color: var(--theme-ink);
-}
-.material-cardboard-kraft {
-  --material-repeat: repeat;
-  --material-color: var(--theme-paper-muted);
-  --material-image: var(--asset-cardboard-kraft);
-  --material-size: 320px;
-}
-.material-felt {
-  --material-repeat: repeat;
-  --material-color: var(--character-color);
-  --material-image: var(--character-texture);
-  --material-size: 180px;
-  color: var(--character-foreground);
-}
-.material-felt [data-slot="card-description"] {
-  color: color-mix(in srgb, currentColor 78%, transparent);
-}
-.material-woven-fabric {
-  --material-repeat: repeat;
-  --material-color: var(--theme-wood-light);
-  --material-image: var(--asset-woven-old-macdonald);
-  --material-size: 190px;
-  color: var(--theme-ink);
-}
-.material-woven-fabric [data-slot="card-description"],
-.material-construction-paper [data-slot="card-description"],
-.material-leather [data-slot="card-description"] {
-  color: currentColor;
-  opacity: .78;
-}
-.material-denim-indigo {
-  --material-repeat: repeat;
-  --material-color: var(--theme-navy);
-  --material-image: var(--asset-denim-indigo);
-  --material-size: 256px;
-  color: var(--theme-white);
-}
-.material-paper-ruled {
-  --material-repeat: repeat;
-  --material-color: var(--theme-paper);
-  --material-image: var(--asset-paper-ruled-repeat);
-  --material-position: 0 1.3rem;
-  --material-size: 336px;
-  color: var(--theme-ink);
-  background-blend-mode: multiply;
-}
-.material-paper-grid {
-  --material-repeat: repeat;
-  --material-color: var(--theme-paper);
-  --material-image: var(--asset-paper-grid-repeat);
-  --material-size: 512px;
-  color: var(--theme-ink);
-  background-blend-mode: multiply;
-}
-.material-construction-paper {
-  --material-repeat: repeat;
-  --material-color: var(--curriculum-green);
-  --material-image: var(--asset-construction-mr-sam);
-  --material-size: 190px;
-  color: var(--theme-navy);
-}
-.material-cork {
-  --material-repeat: repeat;
-  --material-color: var(--brand-cork-color);
-  --material-image: var(--brand-cork-texture);
-  --material-size: 300px;
-  color: var(--theme-ink);
-}
-.material-leather {
-  --material-repeat: repeat;
-  --material-color: var(--theme-wood);
-  --material-image: var(--asset-leather-old-macdonald);
-  --material-size: 240px;
-  color: var(--theme-ink);
-}
-.material-leather-blue {
-  --material-repeat: repeat;
-  --material-color: var(--theme-navy);
-  --material-image: var(--asset-leather-blue);
-  --material-size: 240px;
-  color: var(--theme-white);
-}
-.material-leather-indigo {
-  --material-repeat: repeat;
-  --material-color: var(--curriculum-purple);
-  --material-image: linear-gradient(var(--curriculum-purple), var(--curriculum-purple)), var(--asset-leather-indigo);
-  --material-size: auto, 240px;
-  color: var(--theme-white);
-  background-blend-mode: color, normal;
-}
-.material-thread-overlay::after {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background-image: var(--asset-thread-old-macdonald);
-  background-repeat: repeat;
-  background-size: 190px;
-  content: "";
-}
-
-/* === WORKING-WALL COMPOSITION (restored) ===
- * Recipes decorate semantic shadcn primitives; components own layout/content/state. */
-.working-wall-stage {
-  position: relative;
-  border: .18rem solid color-mix(in srgb, var(--theme-wood) 68%, var(--border));
-  border-radius: 1rem;
-  color: var(--theme-ink);
-  background-color: var(--theme-paper);
-  background-image: var(--asset-cardboard-ivory);
-  --wall-repeat: repeat;
-  background-repeat: var(--wall-repeat, var(--brand-repeat-default));
-  background-size: 320px;
-  box-shadow: inset 0 0 0 .35rem color-mix(in srgb, var(--theme-paper) 72%, transparent), 0 .65rem 1.25rem color-mix(in srgb, var(--theme-ink) 18%, transparent);
-}
-.working-wall-board {
-  position: relative;
-  border: .22rem solid color-mix(in srgb, var(--theme-wood) 78%, var(--border));
-  border-radius: .9rem;
-  color: var(--theme-ink);
-  background-color: var(--brand-cork-color);
-  background-image: var(--brand-cork-texture);
-  --wall-repeat: repeat;
-  background-repeat: var(--wall-repeat, var(--brand-repeat-default));
-  background-size: 300px;
-  box-shadow: inset 0 0 0 .28rem color-mix(in srgb, var(--theme-wood-light) 62%, transparent), 0 .45rem .8rem color-mix(in srgb, var(--theme-ink) 18%, transparent);
-}
-.working-wall-patch {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: .14rem solid color-mix(in srgb, currentColor 42%, transparent);
-  box-shadow: 0 .28rem 0 var(--grade-edge, color-mix(in srgb, var(--theme-ink) 36%, transparent)), 0 .55rem .8rem color-mix(in srgb, var(--theme-ink) 15%, transparent);
-}
-.working-wall-patch::after {
-  pointer-events: none;
-  position: absolute;
-  inset: .42rem;
-  z-index: 0;
-  border: .08rem dashed color-mix(in srgb, currentColor 55%, transparent);
-  border-radius: calc(var(--radius) - .1rem);
-  content: "";
-}
-.working-wall-patch > * { position: relative; z-index: 1; }
-.working-wall-note {
-  --card: var(--theme-paper);
-  --card-foreground: var(--theme-ink);
-  --muted-foreground: var(--theme-copy);
-  --border: color-mix(in srgb, var(--theme-wood-light) 74%, var(--theme-ink));
-  background-color: var(--theme-paper);
-  background-image: var(--subject-note-paper, var(--asset-paper-note-standard));
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  box-shadow: 0 .3rem 0 color-mix(in srgb, var(--theme-wood) 32%, transparent), 0 .65rem 1rem color-mix(in srgb, var(--theme-ink) 13%, transparent);
-}
-
-/* === BRAND PATCH CARD (restored) === */
-.brand-patch-card {
-  --background: var(--theme-navy);
-  --foreground: var(--theme-white);
-  --card: var(--theme-navy);
-  --card-foreground: var(--theme-white);
-  --popover: var(--theme-navy);
-  --popover-foreground: var(--theme-white);
-  --primary: var(--curriculum-yellow);
-  --primary-foreground: var(--theme-navy);
-  --secondary: color-mix(in srgb, var(--theme-white) 14%, var(--theme-navy));
-  --secondary-foreground: var(--theme-white);
-  --muted-foreground: color-mix(in srgb, var(--theme-white) 74%, transparent);
-  --accent: var(--curriculum-yellow);
-  --accent-foreground: var(--theme-navy);
-  --border: color-mix(in srgb, var(--theme-white) 58%, transparent);
-  --input: color-mix(in srgb, var(--theme-white) 58%, transparent);
-  --ring: var(--curriculum-yellow);
-  position: relative;
-  isolation: isolate;
-  overflow: visible;
-  border: .125rem solid var(--border);
-  color: var(--card-foreground);
-  background-color: var(--theme-navy);
-  background-image: var(--asset-denim-indigo);
-  background-repeat: var(--card-repeat, var(--brand-repeat-default));
-  background-size: 16rem;
-  box-shadow: 0 .35rem 0 color-mix(in srgb, var(--theme-navy) 72%, transparent), 0 1rem 1.5rem color-mix(in srgb, var(--theme-ink) 16%, transparent);
-}
-.brand-patch-card::before {
-  pointer-events: none;
-  position: absolute;
-  inset: .55rem;
-  z-index: 0;
-  border: .1rem dashed color-mix(in srgb, var(--theme-white) 62%, transparent);
-  border-radius: calc(var(--radius) - .15rem);
-  content: "";
-}
-.brand-patch-card[data-brand-card="pinned"] {
-  --background: var(--theme-paper);
-  --foreground: var(--theme-ink);
-  --card: var(--theme-paper);
-  --card-foreground: var(--theme-ink);
-  --popover: var(--theme-paper);
-  --popover-foreground: var(--theme-ink);
-  --primary: var(--theme-navy);
-  --primary-foreground: var(--theme-white);
-  --secondary: var(--theme-paper-muted);
-  --secondary-foreground: var(--theme-navy);
-  --muted-foreground: var(--theme-copy);
-  --accent: var(--curriculum-yellow);
-  --accent-foreground: var(--theme-navy);
-  --border: var(--theme-wood-light);
-  --input: var(--theme-wood-light);
-  --ring: var(--curriculum-blue);
-  color: var(--card-foreground);
-  background-color: var(--theme-paper);
-  background-image: none;
-  box-shadow: 0 .35rem 0 color-mix(in srgb, var(--theme-wood) 44%, transparent), 0 1rem 1.5rem color-mix(in srgb, var(--theme-ink) 13%, transparent);
-}
-.brand-patch-card[data-brand-card="pinned"]::before {
-  inset: .45rem;
-  border-style: solid;
-  border-color: color-mix(in srgb, var(--theme-wood-light) 62%, transparent);
-}
-.brand-patch-card > :not(.brand-patch-fastener) {
-  position: relative;
-  z-index: 1;
-}
-.brand-patch-fastener {
-  pointer-events: none;
-  position: absolute;
-  top: -1.5rem;
-  left: 50%;
-  z-index: 2;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 .15rem .15rem color-mix(in srgb, var(--theme-ink) 28%, transparent));
-}
-
-/* === CHARACTER SURFACE HELPERS === */
-.character-surface,
-.characters-surface {
-  --card: var(--character-color);
-  --card-foreground: var(--character-foreground);
-  --muted-foreground: var(--character-foreground);
-  color: var(--character-foreground);
-  background-color: var(--character-color);
-  background-image: linear-gradient(var(--character-color), var(--character-color)), var(--character-texture);
-  background-blend-mode: color, normal;
-  --character-repeat: repeat;
-  --character-contrast-halo: var(--character-color);
-  background-repeat: var(--character-repeat, var(--brand-repeat-default));
-  background-size: auto, 180px;
-  text-shadow: 0 0 0.04em var(--character-contrast-halo);
-}
-.character-surface [data-slot="button"] {
-  text-shadow: none;
-}
-
-/* Characters class -> character-surface variable bridge. Colors: DESIGN.md via :root tokens above; felt tiles: brand-assets.css --characters-<key>-texture. */
-.characters-old-macdonald { --character-color: var(--characters-old-macdonald-color); --character-foreground: var(--characters-old-macdonald-foreground); --character-texture: var(--characters-old-macdonald-texture); }
-.characters-miss-puddles { --character-color: var(--characters-miss-puddles-color); --character-foreground: var(--characters-miss-puddles-foreground); --character-texture: var(--characters-miss-puddles-texture); }
-.characters-mr-rusty { --character-color: var(--characters-mr-rusty-color); --character-foreground: var(--characters-mr-rusty-foreground); --character-texture: var(--characters-mr-rusty-texture); }
-.characters-miss-hayley { --character-color: var(--characters-miss-hayley-color); --character-foreground: var(--characters-miss-hayley-foreground); --character-texture: var(--characters-miss-hayley-texture); }
-.characters-mr-sam { --character-color: var(--characters-mr-sam-color); --character-foreground: var(--characters-mr-sam-foreground); --character-texture: var(--characters-mr-sam-texture); }
-.characters-mr-maisy { --character-color: var(--characters-mr-maisy-color); --character-foreground: var(--characters-mr-maisy-foreground); --character-texture: var(--characters-mr-maisy-texture); }
-.characters-mr-puddles { --character-color: var(--characters-mr-puddles-color); --character-foreground: var(--characters-mr-puddles-foreground); --character-texture: var(--characters-mr-puddles-texture); }
-.characters-miss-maisy { --character-color: var(--characters-miss-maisy-color); --character-foreground: var(--characters-miss-maisy-foreground); --character-texture: var(--characters-miss-maisy-texture); }
-.characters-hopper { --character-color: var(--characters-hopper-color); --character-foreground: var(--characters-hopper-foreground); --character-texture: var(--characters-hopper-texture); }
-.characters-whiskers { --character-color: var(--characters-whiskers-color); --character-foreground: var(--characters-whiskers-foreground); --character-texture: var(--characters-whiskers-texture); }
-.characters-scout { --character-color: var(--characters-scout-color); --character-foreground: var(--characters-scout-foreground); --character-texture: var(--characters-scout-texture); }
-.characters-penny { --character-color: var(--characters-penny-color); --character-foreground: var(--characters-penny-foreground); --character-texture: var(--characters-penny-texture); }
-.characters-maisy { --character-color: var(--characters-maisy-color); --character-foreground: var(--characters-maisy-foreground); --character-texture: var(--characters-maisy-texture); }
-.characters-puddles { --character-color: var(--characters-puddles-color); --character-foreground: var(--characters-puddles-foreground); --character-texture: var(--characters-puddles-texture); }
-.characters-sam { --character-color: var(--characters-sam-color); --character-foreground: var(--characters-sam-foreground); --character-texture: var(--characters-sam-texture); }
-.characters-rusty { --character-color: var(--characters-rusty-color); --character-foreground: var(--characters-rusty-foreground); --character-texture: var(--characters-rusty-texture); }
-
-/* === GRADE/SUBJECT PAGE THEMING === */
-[data-grade] {
-  --grade-accent: var(--grade-color);
-  --grade-dark: var(--grade-edge);
-}
-
-[data-grade-group='early-years'] { --grade-color: var(--grade-early-years-color); --grade-edge: color-mix(in srgb, var(--grade-early-years-color) 72%, black); --grade-ink: var(--characters-mr-sam-foreground); }
-[data-grade='daycare'] { --grade-color: var(--grade-daycare-color); --grade-edge: color-mix(in srgb, var(--grade-daycare-color) 72%, black); --grade-ink: var(--characters-miss-puddles-foreground); }
-[data-grade='pre-school'] { --grade-color: var(--grade-pre-school-color); --grade-edge: color-mix(in srgb, var(--grade-pre-school-color) 72%, black); --grade-ink: var(--characters-miss-maisy-foreground); }
-[data-grade='kindergarten'] { --grade-color: var(--grade-kindergarten-color); --grade-edge: color-mix(in srgb, var(--grade-kindergarten-color) 72%, black); --grade-ink: var(--characters-mr-rusty-foreground); }
-[data-grade='grade-one'] { --grade-color: var(--grade-one-color); --grade-edge: color-mix(in srgb, var(--grade-one-color) 72%, black); --grade-ink: var(--characters-miss-hayley-foreground); }
-[data-grade='grade-two'] { --grade-color: var(--grade-two-color); --grade-edge: color-mix(in srgb, var(--grade-two-color) 72%, black); --grade-ink: var(--characters-mr-maisy-foreground); }
-
-[data-subject='language'] { --subject-color: var(--subject-language-color); }
-[data-subject='math'] { --subject-color: var(--subject-math-color); }
-[data-subject='science'] { --subject-color: var(--subject-science-color); }
-[data-subject='music'] { --subject-color: var(--subject-music-color); }
-[data-subject='arts'] { --subject-color: var(--subject-arts-color); }
-[data-subject='health'] { --subject-color: var(--subject-health-color); }
-
-/* Grade surface for page sections */
-.grade-surface {
-  --card: var(--grade-color);
-  --card-foreground: var(--grade-ink);
-  --foreground: var(--grade-ink);
-  --muted-foreground: var(--grade-ink);
-  color: var(--grade-ink);
-  background-color: var(--grade-color);
-  background-image: linear-gradient(var(--grade-color), var(--grade-color)), var(--grade-texture);
-  background-blend-mode: color, normal;
-  --grade-repeat: repeat;
-  background-repeat: var(--grade-repeat, var(--brand-repeat-default));
-  background-size: auto, 180px;
-  box-shadow: 0 0.25rem 0 var(--grade-edge);
-}
-
-
-/* === GRADE WORKSPACE: physical paper/sticky-note grammar === */
-.grade-workspace-stage {
-  color: var(--theme-ink);
-  background-color: var(--theme-navy);
-  background-image: var(--asset-denim-indigo);
-  background-repeat: repeat;
-  background-size: 16rem;
-}
-
-.grade-workspace-stage .grade-surface { color: var(--grade-ink); }
-.grade-workspace-stage .working-wall-board { background-color: var(--theme-navy); background-image: var(--asset-denim-indigo); background-repeat: repeat; background-size: 16rem; color: var(--theme-white); }
-.grade-workspace-stage .working-wall-note { background-color: var(--theme-paper); background-image: var(--asset-paper-ruled-repeat); background-repeat: repeat; background-size: 336px; color: var(--theme-ink); }
-.grade-workspace-stage .text-muted-foreground { color: color-mix(in srgb, var(--theme-white) 78%, var(--grade-color)); }
-
-.grade-workspace-stage [role="tab"],
-.grade-workspace-stage nav a {
-  min-height: 2.75rem;
-  color: var(--grade-ink);
-  background-color: var(--theme-paper);
-  background-image: var(--asset-paper-ruled-repeat);
-  background-repeat: repeat;
-  background-size: 336px;
-  border: 1px solid color-mix(in srgb, var(--grade-color) 55%, var(--theme-wood-light));
-  border-inline-start: .35rem solid var(--grade-color);
-  border-radius: .75rem;
-  box-shadow: 0 .2rem .35rem color-mix(in srgb, var(--theme-ink) 14%, transparent);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out;
-}
-
-.grade-workspace-stage [role="tab"]:hover,
-.grade-workspace-stage [role="tab"]:focus-visible,
-.grade-workspace-stage nav a:hover,
-.grade-workspace-stage nav a:focus-visible {
-  transform: translateY(-2px) rotate(-1deg);
-  box-shadow: 0 .35rem .55rem color-mix(in srgb, var(--theme-ink) 20%, transparent);
-}
-
-.grade-workspace-stage [role="tab"][data-state="active"],
-.grade-workspace-stage nav a[aria-current="page"] {
-  background-color: color-mix(in srgb, var(--theme-paper) 88%, var(--grade-color));
-  box-shadow: inset 0 -.2rem 0 var(--grade-color), 0 .2rem .35rem color-mix(in srgb, var(--theme-ink) 16%, transparent);
-  transform: rotate(1deg);
-}
-
-.grade-workspace-metadata { margin-top: 1.25rem; }
-.grade-workspace-artifact {
-  position: relative;
-  min-height: 5.5rem;
-  color: var(--theme-ink);
-  background-color: var(--theme-paper);
-  background-image: var(--asset-paper-ruled-repeat);
-  background-repeat: repeat;
-  background-size: 336px;
-  border-color: color-mix(in srgb, var(--grade-color) 42%, var(--theme-wood-light));
-  box-shadow: .22rem .28rem 0 color-mix(in srgb, var(--grade-color) 22%, transparent), .35rem .65rem .9rem color-mix(in srgb, var(--theme-ink) 14%, transparent);
-  transform: rotate(var(--artifact-rotation, -.8deg));
-}
-.grade-workspace-artifact:nth-child(2n) { --artifact-rotation: .8deg; }
-.grade-workspace-artifact:nth-child(3n) { --artifact-rotation: -.4deg; }
-.grade-workspace-artifact dt {
-  color: color-mix(in srgb, var(--grade-color) 64%, var(--theme-ink));
-  font-size: .72rem;
-  font-weight: 900;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.grade-workspace-artifact dd { margin-top: .3rem; color: var(--theme-ink); font-weight: 700; }
-.grade-workspace-fastener {
-  pointer-events: none;
-  position: absolute;
-  top: -1.1rem;
-  left: 50%;
-  z-index: 2;
-  width: 2.35rem;
-  height: 2.35rem;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 .15rem .15rem color-mix(in srgb, var(--theme-ink) 28%, transparent));
-}
-.grade-workspace-rail-header { min-height: 8rem; }
-.grade-workspace-rail-header [data-character] { align-self: start; width: 3.5rem; height: 3.5rem; }
-.grade-workspace-guide {
-  color: var(--theme-ink);
-  border-color: color-mix(in srgb, var(--grade-color) 45%, var(--theme-wood-light));
-  transform: rotate(-.8deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grade-workspace-stage [role="tab"], .grade-workspace-stage nav a { transition: none; }
-}
-
-
-/* Paper artifacts keep ink-toned secondary copy against their light surface. */
-.grade-workspace-stage .material-cardboard-paper .text-muted-foreground,
-.grade-workspace-stage .grade-workspace-artifact .text-muted-foreground,
-.grade-workspace-stage .working-wall-note .text-muted-foreground {
-  color: color-mix(in srgb, var(--theme-ink) 72%, var(--grade-color));
-}
-
-.grade-workspace-rail-character {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-}
-
-/* Denim support needs light ink; paper chips and artifacts keep dark ink. */
-.grade-workspace-stage nav a,
-.grade-workspace-stage [role="tab"] {
-  color: var(--theme-ink);
-}
-.grade-workspace-stage-content {
-  color: var(--theme-white);
-}
-.grade-workspace-stage-content .material-cardboard-paper,
-.grade-workspace-stage-content .grade-workspace-artifact,
-.grade-workspace-stage-content .working-wall-note {
-  color: var(--theme-ink);
-}
-.grade-workspace-stage-content > article > header button,
-.grade-workspace-stage-content > article > header a {
-  color: var(--theme-white);
-}
-
-.grade-workspace-stage-content {
-  --tw-prose-body: var(--theme-white);
-  --tw-prose-headings: var(--theme-white);
-  --tw-prose-links: var(--gold-soft);
-  --tw-prose-bold: var(--theme-white);
-  --tw-prose-counters: color-mix(in srgb, var(--theme-white) 82%, var(--grade-color));
-}
-
-.grade-workspace-stage-content .prose {
-  --tw-prose-body: var(--theme-white);
-  --tw-prose-headings: var(--theme-white);
-  --tw-prose-lead: var(--theme-white);
-  --tw-prose-links: var(--gold-soft);
-  --tw-prose-bold: var(--theme-white);
-  --tw-prose-counters: color-mix(in srgb, var(--theme-white) 82%, var(--grade-color));
-  --tw-prose-bullets: color-mix(in srgb, var(--theme-white) 82%, var(--grade-color));
-}
+  /* Backward-compatible aliases mapped cleanly onto Stitch v4 studio materials */
+  .card-paper,
+  .card-paper-ruled,
+  .material-surface.material-paper-ruled {
+    @apply bg-paper-note text-ink-primary border border-border shadow-sm;
+  }
 }

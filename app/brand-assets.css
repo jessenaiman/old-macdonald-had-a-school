@@ -105,6 +105,19 @@
   --asset-working-wall-corner-bottom-left: url('/design-assets/homepage-working-wall-v1/individual-parts/06-wood-frame-corner-bottom-left.webp');
   --asset-working-wall-corner-bottom-right: url('/design-assets/homepage-working-wall-v1/individual-parts/07-wood-frame-corner-bottom-right.webp');
   --asset-working-wall-chalkboard: url('/design-assets/homepage-working-wall-v1/individual-parts/08-chalkboard-panel.webp');
+
+  /* Stitch v4 verified seamless studio fabrics & RGBA classroom fasteners */
+  --v3-denim-twill: url('/assets/04-materials/v3/tile-indigo-denim-twill-seamless.webp');
+  --v3-studio-linen: url('/assets/04-materials/v3/tile-studio-linen-cotton-seamless.webp');
+  --v3-natural-cork: url('/assets/04-materials/v3/tile-natural-cork-seamless.webp');
+  --v3-wool-felt: url('/assets/04-materials/v3/tile-wool-felt-heathered-seamless.webp');
+  --v3-fastener-pushpin-red: url('/assets/04-materials/v3/push-pin-red.png');
+  --v3-fastener-masking-tape: url('/assets/04-materials/v3/masking-tape-strip.png');
+  --v3-fastener-paperclip: url('/assets/04-materials/v3/paperclip-double-loop.png');
+  --v3-fastener-brass-brad: url('/assets/04-materials/v3/brass-brad-pin.png');
+  --v3-fastener-clothespin: url('/assets/04-materials/v3/wooden-clothespin.png');
+  --v3-fastener-needle-thread: url('/assets/04-materials/v3/needle-and-red-thread.png');
+  --v3-fastener-wood-button: url('/assets/04-materials/v3/sewn-wood-button.png');
 }
 
 /* Homepage scenes. Carousel markup selects meaning; this registry owns files. */
@@ -179,12 +192,12 @@
 .icon-large { --brand-asset-size: 7rem; }
 
 /* Grade textures only. Theme routing for grade colour and ink lives in globals.css. */
-[data-grade-group='early-years'] { --grade-texture:url('/design-assets/web-material-library-v1/felt/felt-05-mr-sam-tile.webp'); }
-[data-grade='daycare'] { --grade-texture:url('/design-assets/web-material-library-v1/felt/felt-02-miss-puddles-tile.webp'); }
-[data-grade='pre-school'] { --grade-texture:url('/design-assets/web-material-library-v1/felt/felt-08-miss-maisy-tile.webp'); }
-[data-grade='kindergarten'] { --grade-texture:url('/design-assets/web-material-library-v1/felt/felt-03-mr-rusty-tile.webp'); }
-[data-grade='grade-one'] { --grade-texture:url('/design-assets/web-material-library-v1/felt/felt-04-miss-hayley-tile.webp'); }
-[data-grade='grade-two'] { --grade-texture:var(--characters-mr-maisy-texture); }
+[data-grade-group='early-years'] { --grade-texture:var(--web-asset-material-felt-mr-sam); }
+[data-grade='daycare'] { --grade-texture:var(--web-asset-material-felt-miss-puddles); }
+[data-grade='pre-school'] { --grade-texture:var(--web-asset-material-felt-miss-maisy); }
+[data-grade='kindergarten'] { --grade-texture:var(--web-asset-material-felt-old-macdonald); }
+[data-grade='grade-one'] { --grade-texture:var(--web-asset-material-felt-miss-hayley); }
+[data-grade='grade-two'] { --grade-texture:var(--web-asset-material-felt-mr-maisy); }
 
 /* Grade signals: asset selection is separate from grade colour. */
 .grade-icon[data-grade-icon='daycare'] { --brand-asset-image:url('/brand-kit-icon-sheets/individual-icons/grade-daycare.webp'); }
@@ -241,7 +254,7 @@
 .music-banjo { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/11-instrument-banjo-strap.webp'); }
 .dance-tap-shoes { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/12-dance-tap-shoes.webp'); }
 .music-notes-ascending { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/13-music-notes-ascending.webp'); }
-.acting-pocket-puppets { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/14-acting-pocket-puppets.webp'); }
+.acting-story-companions { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/04-acting-theatre-masks.webp'); }
 .painting-crayon-swatches { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/15-painting-crayon-swatches.webp'); }
 .music-handbells { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/16-instrument-handbells-ribbon.webp'); }
 .dance-spiralling-scarves { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-felt-v2/individual-icons/17-dance-spiralling-scarves.webp'); }
@@ -263,7 +276,7 @@
 .music-banjo-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/11-instrument-banjo-strap.webp'); }
 .dance-tap-shoes-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/12-dance-tap-shoes.webp'); }
 .music-notes-ascending-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/13-music-notes-ascending.webp'); }
-.acting-pocket-puppets-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/14-acting-pocket-puppets.webp'); }
+.acting-story-companions-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/04-acting-theatre-masks.webp'); }
 .painting-crayon-swatches-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/15-painting-crayon-swatches.webp'); }
 .music-handbells-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/16-instrument-handbells-ribbon.webp'); }
 .dance-spiralling-scarves-flat { --brand-asset-image: url('/brand-kit-icon-sheets/music-arts-flat-v3-small-review/individual-icons/17-dance-spiralling-scarves.webp'); }
@@ -283,3 +296,94 @@
 .fastener-quilted-tab { --brand-asset-image: url('/design-assets/classroom-fasteners-v2/individual-icons/14-quilted-corner-tab.webp'); }
 .fastener-washi-tape { --brand-asset-image: url('/design-assets/classroom-fasteners-v1/individual-icons/06-washi-tape.webp'); }
 
+/* BEGIN MANAGED WEB-ASSET TOKENS (generated by scripts/sync-web-assets.mjs) */
+:root {
+  --web-asset-brand-emblem-detail-512: url('/assets/01-brand/brand-emblem-detail-512.webp');
+  --web-asset-brand-emblem-nav-48: url('/assets/01-brand/brand-emblem-nav-48.webp');
+  --web-asset-brand-emblem-nav-44: url('/assets/01-brand/brand-emblem-nav-44.png');
+  --web-asset-brand-emblem-card-128: url('/assets/01-brand/brand-emblem-card-128.webp');
+  --web-asset-brand-emblem-favicon-32: url('/assets/01-brand/brand-emblem-favicon-32.png');
+  --web-asset-cast-old-macdonald-cloth-badge: url('/assets/02-cast/cloth-badges/01-old-macdonald-badge.webp');
+  --web-asset-cast-old-macdonald-face-patch: url('/assets/02-cast/face-patches/old-macdonald.webp');
+  --web-asset-cast-old-macdonald-full-body: url('/assets/02-cast/full-body/old-macdonald-fullbody.webp');
+  --web-asset-cast-miss-puddles-cloth-badge: url('/assets/02-cast/cloth-badges/02-miss-puddles-badge.webp');
+  --web-asset-cast-miss-puddles-face-patch: url('/assets/02-cast/face-patches/miss-puddles.webp');
+  --web-asset-cast-miss-puddles-full-body: url('/assets/02-cast/full-body/miss-puddles-fullbody.webp');
+  --web-asset-cast-mr-rusty-cloth-badge: url('/assets/02-cast/cloth-badges/03-mr-rusty-badge.webp');
+  --web-asset-cast-mr-rusty-face-patch: url('/assets/02-cast/face-patches/mr-rusty.webp');
+  --web-asset-cast-mr-rusty-full-body: url('/assets/02-cast/full-body/mr-rusty-fullbody.webp');
+  --web-asset-cast-miss-hayley-cloth-badge: url('/assets/02-cast/cloth-badges/04-miss-hayley-badge.webp');
+  --web-asset-cast-miss-hayley-face-patch: url('/assets/02-cast/face-patches/miss-hayley.webp');
+  --web-asset-cast-miss-hayley-full-body: url('/assets/02-cast/full-body/miss-hayley-fullbody.webp');
+  --web-asset-cast-mr-sam-cloth-badge: url('/assets/02-cast/cloth-badges/05-mr-sam-badge.webp');
+  --web-asset-cast-mr-sam-face-patch: url('/assets/02-cast/face-patches/mr-sam.webp');
+  --web-asset-cast-mr-sam-full-body: url('/assets/02-cast/full-body/mr-sam-fullbody.webp');
+  --web-asset-cast-mr-maisy-cloth-badge: url('/assets/02-cast/cloth-badges/06-mr-maisy-badge.webp');
+  --web-asset-cast-mr-maisy-face-patch: url('/assets/02-cast/face-patches/mr-maisy.webp');
+  --web-asset-cast-mr-maisy-full-body: url('/assets/02-cast/full-body/mr-maisy-fullbody.webp');
+  --web-asset-cast-mr-puddles-cloth-badge: url('/assets/02-cast/cloth-badges/07-mr-puddles-badge.webp');
+  --web-asset-cast-mr-puddles-face-patch: url('/assets/02-cast/face-patches/mr-puddles.webp');
+  --web-asset-cast-mr-puddles-full-body: url('/assets/02-cast/full-body/mr-puddles-fullbody.webp');
+  --web-asset-cast-miss-maisy-cloth-badge: url('/assets/02-cast/cloth-badges/08-miss-maisy-badge.webp');
+  --web-asset-cast-miss-maisy-face-patch: url('/assets/02-cast/face-patches/miss-maisy.webp');
+  --web-asset-cast-miss-maisy-full-body: url('/assets/02-cast/full-body/miss-maisy-fullbody.webp');
+  --web-asset-cast-hopper-cloth-badge: url('/assets/02-cast/cloth-badges/09-hopper-badge.webp');
+  --web-asset-cast-hopper-face-patch: url('/assets/02-cast/face-patches/hopper.webp');
+  --web-asset-cast-hopper-full-body: url('/assets/02-cast/full-body/hopper-fullbody.webp');
+  --web-asset-cast-whiskers-cloth-badge: url('/assets/02-cast/cloth-badges/10-whiskers-badge.webp');
+  --web-asset-cast-whiskers-face-patch: url('/assets/02-cast/face-patches/whiskers.webp');
+  --web-asset-cast-whiskers-full-body: url('/assets/02-cast/full-body/whiskers-fullbody.webp');
+  --web-asset-cast-scout-cloth-badge: url('/assets/02-cast/cloth-badges/11-scout-badge.webp');
+  --web-asset-cast-scout-face-patch: url('/assets/02-cast/face-patches/scout.webp');
+  --web-asset-cast-scout-full-body: url('/assets/02-cast/full-body/scout-fullbody.webp');
+  --web-asset-cast-penny-cloth-badge: url('/assets/02-cast/cloth-badges/12-penny-badge.webp');
+  --web-asset-cast-penny-face-patch: url('/assets/02-cast/face-patches/penny.webp');
+  --web-asset-cast-penny-full-body: url('/assets/02-cast/full-body/penny-fullbody.webp');
+  --web-asset-cast-maisy-cloth-badge: url('/assets/02-cast/cloth-badges/13-maisy-badge.webp');
+  --web-asset-cast-maisy-face-patch: url('/assets/02-cast/face-patches/maisy.webp');
+  --web-asset-cast-maisy-full-body: url('/assets/02-cast/full-body/maisy-fullbody.webp');
+  --web-asset-cast-puddles-cloth-badge: url('/assets/02-cast/cloth-badges/14-puddles-badge.webp');
+  --web-asset-cast-puddles-face-patch: url('/assets/02-cast/face-patches/puddles.webp');
+  --web-asset-cast-puddles-full-body: url('/assets/02-cast/full-body/puddles-fullbody.webp');
+  --web-asset-cast-sam-cloth-badge: url('/assets/02-cast/cloth-badges/15-sam-badge.webp');
+  --web-asset-cast-sam-face-patch: url('/assets/02-cast/face-patches/sam.webp');
+  --web-asset-cast-sam-full-body: url('/assets/02-cast/full-body/sam-fullbody.webp');
+  --web-asset-cast-rusty-cloth-badge: url('/assets/02-cast/cloth-badges/16-rusty-badge.webp');
+  --web-asset-cast-rusty-face-patch: url('/assets/02-cast/face-patches/rusty.webp');
+  --web-asset-cast-rusty-full-body: url('/assets/02-cast/full-body/rusty-fullbody.webp');
+  --web-asset-scene-home-open-circle-canon: url('/assets/03-scenes/home-open-circle-canon.png');
+  --web-asset-scene-oldmac-school: url('/assets/03-scenes/oldmac-school.webp');
+  --web-asset-material-denim-dark-indigo: url('/assets/04-materials/denim-dark-indigo-tile-v01.webp');
+  --web-asset-material-cork-seamless-tile: url('/assets/04-materials/seamless-cork-tile.webp');
+  --web-asset-material-cork-medium-board: url('/assets/04-materials/medium-board.webp');
+  --web-asset-material-paper-ruled-neutral: url('/assets/04-materials/paper-ruled-neutral-repeat-v01.webp');
+  --web-asset-material-felt-old-macdonald: url('/assets/04-materials/felt-01-old-macdonald-tile.webp');
+  --web-asset-material-felt-miss-puddles: url('/assets/04-materials/felt-02-miss-puddles-tile.webp');
+  --web-asset-material-felt-mr-rusty: url('/assets/04-materials/felt-03-mr-rusty-tile.webp');
+  --web-asset-material-felt-miss-hayley: url('/assets/04-materials/felt-04-miss-hayley-tile.webp');
+  --web-asset-material-felt-mr-sam: url('/assets/04-materials/felt-05-mr-sam-tile.webp');
+  --web-asset-material-felt-mr-maisy: url('/assets/04-materials/felt-06-mr-maisy-tile.webp');
+  --web-asset-material-felt-mr-puddles: url('/assets/04-materials/felt-07-mr-puddles-tile.webp');
+  --web-asset-material-felt-miss-maisy: url('/assets/04-materials/felt-08-miss-maisy-tile.webp');
+  --web-asset-material-felt-hopper: url('/assets/04-materials/felt-09-hopper-tile.webp');
+  --web-asset-material-felt-whiskers: url('/assets/04-materials/felt-10-whiskers-tile.webp');
+  --web-asset-material-felt-scout: url('/assets/04-materials/felt-11-scout-tile.webp');
+  --web-asset-material-felt-penny: url('/assets/04-materials/felt-12-penny-tile.webp');
+  --web-asset-material-felt-maisy: url('/assets/04-materials/felt-13-maisy-tile.webp');
+  --web-asset-material-felt-puddles: url('/assets/04-materials/felt-14-puddles-tile.webp');
+  --web-asset-material-felt-sam: url('/assets/04-materials/felt-15-sam-tile.webp');
+  --web-asset-material-felt-rusty: url('/assets/04-materials/felt-16-rusty-tile.webp');
+  --web-asset-icon-grade-1: url('/assets/05-icons/grade-1.webp');
+  --web-asset-icon-grade-2: url('/assets/05-icons/grade-2.webp');
+  --web-asset-icon-grade-daycare: url('/assets/05-icons/grade-daycare.webp');
+  --web-asset-icon-grade-kindergarten: url('/assets/05-icons/grade-kindergarten.webp');
+  --web-asset-icon-subject-art-photography: url('/assets/05-icons/subject-art-photography.webp');
+  --web-asset-icon-subject-community-leadership: url('/assets/05-icons/subject-community-leadership.webp');
+  --web-asset-icon-subject-drama-storytelling: url('/assets/05-icons/subject-drama-storytelling.webp');
+  --web-asset-icon-subject-early-learning: url('/assets/05-icons/subject-early-learning.webp');
+  --web-asset-icon-subject-gardening-health: url('/assets/05-icons/subject-gardening-health.webp');
+  --web-asset-icon-subject-math-building: url('/assets/05-icons/subject-math-building.webp');
+  --web-asset-icon-subject-music-dance: url('/assets/05-icons/subject-music-dance.webp');
+  --web-asset-icon-subject-physical-education: url('/assets/05-icons/subject-physical-education.webp');
+}
+/* END MANAGED WEB-ASSET TOKENS */

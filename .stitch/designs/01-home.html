@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Homepage v2 — Indigo Denim Working Wall (/)</title>
+<!-- Google Fonts: Fraunces & Nunito -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Nunito', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            denim: {
+              wall: '#183B63',
+              deep: '#102846',
+              dark: '#0D2045',
+            },
+            cream: {
+              paper: '#FDFBF7',
+              text: '#F8F5EE',
+              muted: '#DCE3EC',
+            },
+            cork: '#B98856',
+            oak: '#7E5634',
+            charcoal: '#17202A',
+            slateMuted: '#475464',
+            forest: '#23593F',
+            goldStitch: '#E7BD68',
+          }
+        }
+      }
+    };
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="denim-and-cork-textures">/* Denim backdrop with subtle weave and dashed stitch seam lines */
+.bg-denim-texture {
+    background-color: #183B63;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0), linear-gradient(to right, rgba(0, 0, 0, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px, 4px 4px, 4px 4px
+    }
+/* Natural cork texture simulation */
+.bg-cork-board {
+    background-color: #B98856;
+    background-image: radial-gradient(#9b6e3f 15%, transparent 16%), radial-gradient(#cba06f 15%, transparent 16%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px
+    }
+/* Needle felted cloth badge image crop helper */
+.badge-icon {
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDoxd5tO9rYZSIkMy7yJqT_KNSnL69C4VbC9c0FMo6cZscF6sviCHXZD5EtSkd12AfjERbz_oSMfucf9-ZxXGfk6ZvBhDb_x-hIxBFFH7dbX94SmmGWHnFchTOmRmyi9XL89e0iHf-1wa8pdImSGvmGLNS_LMZe9YI230fjihTlE0fvlYVquuJX7MkfX9IByPnhLayDrTiYXnKhBwX21JNtlzvTKf1jEUQkxrWO1wk);
+    background-repeat: no-repeat;
+    background-size: 500% auto
+    }</style>
+<style data-purpose="paper-note-effects">
+    /* Crisp matte paper note with realistic curled bottom-right corner */
+    .paper-note {
+      position: relative;
+      background: #FDFBF7;
+      border-radius: 8px 8px 18px 8px;
+      box-shadow: 
+        0 10px 25px -5px rgba(10, 25, 45, 0.45),
+        0 4px 8px -2px rgba(10, 25, 45, 0.25);
+    }
+    
+    /* Subtle paper curl shadow on bottom-right edge */
+    .paper-note::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, transparent 50%, rgba(220, 215, 200, 0.7) 52%, #EDE7D8 58%, #DCD4C0 100%);
+      border-bottom-right-radius: 12px;
+      box-shadow: -2px -2px 5px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+    }
+
+    /* Dashed stitch border styling */
+    .dashed-seam {
+      border-style: dashed;
+      border-width: 1.5px;
+      border-color: rgba(231, 189, 104, 0.55);
+    }
+
+    .dashed-white-seam {
+      border-style: dashed;
+      border-width: 1.5px;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+  </style>
+<style data-purpose="pushpin-elements">
+    /* Realistic 3D pushpin anchors */
+    .pushpin {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      box-shadow: 
+        inset -2px -2px 3px rgba(0, 0, 0, 0.4),
+        inset 2px 2px 3px rgba(255, 255, 255, 0.7),
+        0 4px 6px rgba(0, 0, 0, 0.4);
+    }
+    .pushpin::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .pushpin-red { background: radial-gradient(circle at 35% 35%, #EF4444, #B91C1C 75%); }
+    .pushpin-blue { background: radial-gradient(circle at 35% 35%, #3B82F6, #1D4ED8 75%); }
+    .pushpin-green { background: radial-gradient(circle at 35% 35%, #22C55E, #15803D 75%); }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="bg-denim-texture font-sans text-charcoal min-h-screen antialiased flex flex-col justify-between selection:bg-goldStitch selection:text-denim-deep" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB8-WgI_EsTlpsJVO_GoYhcQ2jsjZ6ezC_i5JqY-MEuWP58y4N1RhN-Xt7-na19mbWG4XF05S9F_NVudQ_dwOotozsov0uxEfKzwasUrrZO2phGDJh7q0DAC5UsnpQjMX-7iu3S6JyUXDDcmACzwQYlIt34vPlln_5aCPp-QU9ZLBKpG9DNqp6mjVUx46hNnuVQk_idrM7p7E1gHTXm8hj3LGR2p7yxNpcHgoUmxK9jOmDVDFAKVQ6D&quot;); background-repeat: repeat; background-size: 320px 320px;">
+<!-- BEGIN: TopNavigationBar -->
+<header class="h-[72px] bg-denim-deep border-b border-dashed border-white/20 px-8 flex items-center justify-between sticky top-0 z-50 shadow-md">
+<!-- Left: Brand Emblem and School Title -->
+<a class="flex items-center gap-3.5 group text-decoration-none" href="#">
+<img alt="Embroidered Oak Tree Emblem" class="w-[44px] h-[44px] rounded-full object-cover shadow-sm ring-1 ring-goldStitch/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkjcgRib0oYD5W6IIolJPYhvkus8sMKrdMhbt76AIVpfiGAgQtrhV0tbiiZgDsfAyHjc0ARnpOCb2dSWC-AyUDKBoBVMPtEN74G7O7EsDQmGTOMLnONIkcVKOF8-uuQcK_gqFYB88KyzJ4GEYFmimQvDr-keW-CDxw33NlbnUQ9IXPmByzeGZsXnl3-TdVMdE3sozSy_6F-hC0560qS-P5tIMhjNwhz6-xEkWIFM9FTSh9xJw1C7Zm">
+<span class="font-serif font-bold text-[20px] text-cream-text tracking-normal group-hover:text-amber-200 transition-colors">
+        Old MacDonald Had a School
+      </span>
+</a>
+<!-- Right: Quiet Navigation Links & Studio Pill Action -->
+<nav class="flex items-center gap-7">
+<div class="relative group cursor-pointer">
+<button class="font-sans font-semibold text-[15px] text-cream-text flex items-center gap-1.5 hover:text-amber-100 transition-colors focus:outline-none">
+          Grades <span class="text-xs text-cream-text/70">▾</span>
+</button>
+</div>
+<a class="font-sans font-semibold text-[15px] text-cream-text hover:text-amber-100 transition-colors" href="#songs">
+        Songs
+      </a>
+<a class="font-sans font-semibold text-[15px] text-cream-text hover:text-amber-100 transition-colors" href="#about">
+        About
+      </a>
+<a class="inline-flex items-center font-sans font-semibold text-[14px] text-cream-text border-[1.5px] border-cream-text rounded-full px-5 py-2 hover:bg-white/10 active:scale-95 transition-all" href="#studio">
+        Work With Jesse →
+      </a>
+</nav>
+</header>
+<!-- END: TopNavigationBar -->
+<!-- BEGIN: MainContent -->
+<main class="w-full max-w-[1340px] mx-auto px-6 py-9 space-y-12">
+<!-- BEGIN: HeroSection (2-Column Asymmetric on Indigo Denim) -->
+<section class="grid grid-cols-12 gap-8 items-stretch" data-purpose="hero-overview">
+<!-- Left Column (~43%): Crisp Classroom Note -->
+<div class="col-span-12 lg:col-span-5 relative flex flex-col">
+<div class="paper-note p-8 pt-9 h-full flex flex-col justify-between"><!-- Realistic Red Pushpin -->
+<div aria-hidden="true" class="pushpin pushpin-red"></div>
+<!-- Masking tape accent at top corner -->
+<div aria-hidden="true" class="absolute -top-3 right-8 w-24 h-6 bg-[#f3ebd7]/85 border-l border-r border-[#ded3ba]/60 rotate-2 shadow-sm pointer-events-none rounded-sm"></div>
+
+<div class="space-y-4">
+  <!-- Section Tracker -->
+  <span class="font-sans font-bold text-[12px] tracking-widest text-slateMuted uppercase block mb-1">
+    TEACHER RESOURCES
+  </span>
+  <!-- Main Display Headline -->
+  <h1 class="font-serif font-bold text-[34px] lg:text-[36px] text-charcoal leading-[1.15] tracking-tight">
+    Where familiar songs become new places to learn.
+  </h1>
+  <!-- Calm Subcopy -->
+  <p class="font-sans text-[15px] text-slateMuted leading-relaxed">
+    Practical, playful lessons built around familiar songs.
+  </p>
+  <!-- Crisp Forest Green Seam Divider -->
+  <hr class="border-t-[1.5px] border-forest opacity-80 my-3">
+  <!-- Inside Every Grade Room Feature List -->
+  <div class="space-y-2 py-1">
+    <span class="font-serif font-bold text-[13px] tracking-wide text-forest uppercase block mb-1.5">Inside Every Grade Room:</span>
+    <ul class="space-y-2 font-sans text-[14px] text-charcoal font-medium">
+      <li class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-forest flex-shrink-0"></span>
+        <span>Song-first circle steps</span>
+      </li>
+      <li class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-forest flex-shrink-0"></span>
+        <span>Side-by-side movement cues</span>
+      </li>
+      <li class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-forest flex-shrink-0"></span>
+        <span>Direct Merriweather audio links</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Grounded Principle Line at bottom -->
+<div class="pt-4 mt-2 border-t border-dashed border-[#7E5634]/20">
+  <p class="font-sans font-bold text-[14px] text-charcoal tracking-normal flex items-center gap-2">
+    <span class="text-forest">✦</span> Plan from the lesson, not a catalogue.
+  </p>
+</div></div>
+</div>
+<!-- Right Column (~57%): Recessed Oak-Framed Classroom Path -->
+<div class="col-span-12 lg:col-span-7">
+<div class="bg-[#6B4627] p-2.5 rounded-2xl shadow-2xl border-[8px] border-oak">
+<div class="bg-cream-paper p-5 rounded-xl border border-dashed border-[#7E5634]/30 shadow-inner">
+<!-- Mat Header with Felt Leaves Accents -->
+<div class="flex items-center justify-center gap-3 mb-4">
+<span aria-hidden="true" class="text-forest text-lg select-none">🌿</span>
+<h2 class="font-serif font-bold text-[22px] text-charcoal">
+                Choose a classroom path
+              </h2>
+<span aria-hidden="true" class="text-forest text-lg select-none">🌿</span>
+</div>
+<!-- Needle-Felted Canonical Hero Image -->
+<div class="relative overflow-hidden rounded-xl aspect-[16/9] border border-black/10 shadow-sm bg-denim-deep">
+<img alt="Old MacDonald's Farm School outdoor sunlit open-circle gathering with red barn, felt sun, and character teachers" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG9dS2_nXfdsJ41755laahVC94NkBZgGN80vx-Vp7uXRCFaQ37jWpAR90IRmwxAD9mvleZTZudVeD_ZtD2YWo3b9IqODqVJz7DQCHxNaT22QGbLu8AH7iYYUARlfszGFOw7gLeZ9CgH46f3FqpKcRCpQFUN7b0Fte65vlAdoiotWHOmNbcVvz5FnuEkY6U_-mw4AM4zPsPa1aZB7XeWXyhwxQPF_kpOYgbwg6dZcqSarCUbOlo9hGC">
+</div>
+<!-- Footer Controls Inside Mat -->
+<div class="flex items-center justify-between mt-4.5 pt-2">
+<!-- Carousel Indicator Dots -->
+<div class="flex items-center gap-2 text-slateMuted text-[13px] font-semibold pl-1">
+<span class="inline-flex gap-1.5 text-xs text-charcoal">
+<span class="text-charcoal font-black">●</span>
+<span class="text-slate-400">○</span>
+<span class="text-slate-400">○</span>
+<span class="text-slate-400">○</span>
+</span>
+<span class="ml-2 font-mono">1 of 4</span>
+</div>
+<!-- Action Button in Stitched Indigo Denim -->
+<a class="inline-flex items-center gap-2 bg-denim-wall hover:bg-denim-deep text-cream-text font-sans font-bold text-[14px] px-5 py-2.5 rounded-lg border border-dashed border-white/40 shadow-md hover:shadow-lg transition-all" href="#grade-tabs">
+<span>Browse Grade Resources</span>
+<span aria-hidden="true">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: InsetCorkPinboard (Plan from the lesson, not a catalogue) -->
+<section class="w-full" data-purpose="cork-board-principles">
+<div class="relative bg-cork-board rounded-2xl border-[10px] border-oak shadow-[inset_0_4px_16px_rgba(0,0,0,0.55),0_12px_30px_rgba(0,0,0,0.4)] p-8 pt-10" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCkIb3xyiJXbyX9DID45ERBRUEH8TUMe3x2ZSgFMrqrVJ6isLrsKIp7-Q1mqANk-ObsUcLAHDdK8LTfTLklBBBErWQpeNYWtGWpaSi8BJkDY_nSfmjGH2GhhvYMoQYtWjYrVU0c11rPlFFPSXPQu2HLiPavcXK7V_JWZz6gHBm6dCouVRVbXdSRQsZ9V_jYOIJ17BDP1OEmH6_Yu_AqoTZmbHEnt-Lr6rZKDNshIGATlL3JF9xSNbrx&quot;); background-repeat: repeat; background-size: 400px 400px;">
+<!-- Centered High-Contrast Cream Title Plaque -->
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 z-20">
+<div class="bg-cream-paper text-charcoal font-serif font-bold text-[18px] px-8 py-2 rounded-md shadow-lg border border-dashed border-oak/50 tracking-tight flex items-center gap-2">
+<span>Plan from the lesson, not a catalogue</span>
+</div>
+</div>
+<!-- Three Pinned Paper Notes Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-3">
+<!-- Note 1: Know what to use (Green Pushpin) -->
+<article class="paper-note p-6 pt-8 relative flex flex-col justify-between">
+<div aria-hidden="true" class="pushpin pushpin-green"></div>
+<div>
+<h3 class="font-serif font-bold text-[18px] text-charcoal leading-snug">
+                Know what to use
+              </h3>
+<p class="font-sans text-[14px] text-slateMuted mt-2.5 leading-relaxed">
+                Each grade path starts with one familiar song and shows you exactly where it fits.
+              </p>
+</div>
+</article>
+<!-- Note 2: Know how to use it (Blue Pushpin) -->
+<article class="paper-note p-6 pt-8 relative flex flex-col justify-between">
+<div aria-hidden="true" class="pushpin pushpin-blue"></div>
+<div>
+<h3 class="font-serif font-bold text-[18px] text-charcoal leading-snug">
+                Know how to use it
+              </h3>
+<p class="font-sans text-[14px] text-slateMuted mt-2.5 leading-relaxed">
+                Clear classroom steps and music links so any teacher can run the lesson right away.
+              </p>
+</div>
+</article>
+<!-- Note 3: Know where to look next (Red Pushpin) -->
+<article class="paper-note p-6 pt-8 relative flex flex-col justify-between">
+<div aria-hidden="true" class="pushpin pushpin-red"></div>
+<div>
+<h3 class="font-serif font-bold text-[18px] text-charcoal leading-snug">
+                Know where to look next
+              </h3>
+<p class="font-sans text-[14px] text-slateMuted mt-2.5 leading-relaxed">
+                Move cleanly from songbook to grade path without digging through a crowded catalogue.
+              </p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: InsetCorkPinboard -->
+<!-- BEGIN: ChooseClassroomGradeBand -->
+<section class="pt-2" data-purpose="grade-selection" id="grade-tabs">
+<!-- Section Header -->
+<div class="mb-6">
+<h2 class="font-serif font-bold text-[26px] text-cream-text leading-tight">
+          Choose a Classroom Grade
+        </h2>
+<p class="font-sans text-[15px] mt-1 text-cream-text">
+          Start with the teacher leading your age group.
+        </p>
+</div>
+<!-- 5 Wool-Felt Classroom Grade Folders -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+<!-- Tab 1: Daycare (Miss Puddles - #F6AF32) -->
+<a class="group block relative rounded-2xl p-3 pb-3 bg-[#F6AF32] border-2 border-dashed border-white/60 shadow-lg hover:-translate-y-1.5 transition-all" href="#"><div class="w-full aspect-square rounded-xl overflow-hidden bg-amber-50/20 p-2 flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0QMMvS2vxbKn2jb8EMXK_lnd7yxcZI3LF78lti1B2gRki2oNcufP-F65iwb-hs8KGAvB67121gxB-p9zF8PhheKsO4m61tH5Tr7KV9t2d9EpOfT754Q2WcXDaJgfSkugAO6SU3gx0msT3LIzY3h0mAgSD3KBt7K5t_e77qYSTJJHpxn_GTt814cweEL-lITj6MtqNBJNEg6veUhR443e6TbrtORVY90IUyhbdrdnY33cX02BjVAWP" alt="Miss Puddles Daycare Badge" class="w-[104px] h-[104px] rounded-full shadow-md border-2 border-white/80 object-cover"></div><div class="mt-2.5 bg-cream-paper py-2 px-2.5 rounded-lg border border-dashed border-[#7E5634]/30 text-center shadow-sm"><span class="font-bold text-[14px] text-charcoal leading-tight block">Daycare</span><span class="font-semibold text-[12px] text-slateMuted leading-tight block mt-0.5">Miss Puddles</span></div></a>
+<!-- Tab 2: Preschool (Miss Maisy - #6B9A7A) -->
+<a class="group block relative rounded-2xl p-3 pb-3 bg-[#6B9A7A] border-2 border-dashed border-white/60 shadow-lg hover:-translate-y-1.5 transition-all" href="#"><div class="w-full aspect-square rounded-xl overflow-hidden bg-emerald-50/20 p-2 flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuASG6flPyh3vhL8zVrheg4cXDjUN7VXFWyWvup2VcNeww70MJsQ7jOcHVixlEhd-gRdsX19ps_FBDVDUsVXZX5bIdPjluem1SGnFqK1M3JyO4djCqFdsP69301BzHwy-AMz-9SANq4LiHEhDNRe5sj7t_8fFg9JeGntZcfQzLs4AiXuP-0K2Bg2At8P-fdHE6DZ61WO3JdCOpAtYno6EZ4mZOkH_XZf3kZgkS3SGnWm9JKpv5CfGQkh" alt="Miss Maisy Preschool Badge" class="w-[104px] h-[104px] rounded-full shadow-md border-2 border-white/80 object-cover"></div><div class="mt-2.5 bg-cream-paper py-2 px-2.5 rounded-lg border border-dashed border-[#7E5634]/30 text-center shadow-sm"><span class="font-bold text-[14px] text-charcoal leading-tight block">Preschool</span><span class="font-semibold text-[12px] text-slateMuted leading-tight block mt-0.5">Miss Maisy</span></div></a>
+<!-- Tab 3: Kindergarten (Old MacDonald - #B87A4A) -->
+<a class="group block relative rounded-2xl p-3 pb-3 bg-[#B87A4A] border-2 border-dashed border-white/60 shadow-lg hover:-translate-y-1.5 transition-all" href="#"><div class="w-full aspect-square rounded-xl overflow-hidden bg-amber-900/10 p-2 flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhWstbkjBvgqkXBb9Vi0QRsY4TGCT27pi9JTv_0FtOgKBiMt1y989iprhEMGxSpBgXi4BBhkn8qEi9tJFLejGPIPEe-RGj1G2oWy1myw_2J-uVNH8nQwNW0fWsv3HAM2TlFbR9VK1IBUqroF3UX0YZjmCe_mrq5-_fDsFUe3i9qOuGZzMU9fZTou5YoQjoLrkbzOjPP4dWtvvqDw2mwKdDOBse8ULNSboIZQk3hOr_Y_pjyaG1W9-6" alt="Old MacDonald Kindergarten Badge" class="w-[104px] h-[104px] rounded-full shadow-md border-2 border-white/80 object-cover"></div><div class="mt-2.5 bg-cream-paper py-2 px-2 rounded-lg border border-dashed border-[#7E5634]/30 text-center shadow-sm"><span class="font-bold text-[14px] text-charcoal leading-tight block">Kindergarten</span><span class="font-semibold text-[12px] text-slateMuted leading-tight block mt-0.5">Old MacDonald</span></div></a>
+<!-- Tab 4: Grade 1 (Miss Hayley - #D95C86) -->
+<a class="group block relative rounded-2xl p-3 pb-3 bg-[#D95C86] border-2 border-dashed border-white/60 shadow-lg hover:-translate-y-1.5 transition-all" href="#"><div class="w-full aspect-square rounded-xl overflow-hidden bg-pink-50/20 p-2 flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPiP7xjXQNFQjnHtUx96MzK-uUdaQo8UvYWAY1ozWl8_4-esIdTWoq6QjXp1292qXjTG_gvfO1zIlDRuEkc45Lj9Km7UEKns1RMBWLBzrJEp714vgyj3LWZaf5NZIo9eAxTb3ONATAXOOYlpCmvLmzm5uFQmGkfuk7WH2BncUDEDVyy5b_WqLUrnsI6bHVMm5tOGgQtbenPOmV3z5czIXOIS8JMz1oO1Sgp_znUtTMSeOlSxnHunmo" alt="Miss Hayley Grade 1 Badge" class="w-[104px] h-[104px] rounded-full shadow-md border-2 border-white/80 object-cover"></div><div class="mt-2.5 bg-cream-paper py-2 px-2.5 rounded-lg border border-dashed border-[#7E5634]/30 text-center shadow-sm"><span class="font-bold text-[14px] text-charcoal leading-tight block">Grade 1</span><span class="font-semibold text-[12px] text-slateMuted leading-tight block mt-0.5">Miss Hayley</span></div></a>
+<!-- Tab 5: Grade 2 (Mr Maisy - #C45D62) -->
+<a class="group block relative rounded-2xl p-3 pb-3 bg-[#C45D62] border-2 border-dashed border-white/60 shadow-lg hover:-translate-y-1.5 transition-all" href="#"><div class="w-full aspect-square rounded-xl overflow-hidden bg-rose-50/20 p-2 flex items-center justify-center"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2p53bo5DzMIbQ0nUMBHkWeFFDUCFVDAr4o9baDMPYkjAt1ZyGSiBg4rcu8q0w_DlQ9t8AfaqtI-8Xgs70j5xyqXKakx2J8qDHa8Rbz16Z1WuE0FHXmnwYFgESo_TMhH0evaWF4bSDM6A69WfdzfKeM_PkoiATd7KJhkJ_V3L0NWo0WHOQk1riA91a2Bgx2Zfq5FT9VPZYCYz_eWYg-8CLIZP-dAHooZ7QVmxPWUW2CHWZejnu1gsV" alt="Mr Maisy Grade 2 Badge" class="w-[104px] h-[104px] rounded-full shadow-md border-2 border-white/80 object-cover"></div><div class="mt-2.5 bg-cream-paper py-2 px-2.5 rounded-lg border border-dashed border-[#7E5634]/30 text-center shadow-sm"><span class="font-bold text-[14px] text-charcoal leading-tight block">Grade 2</span><span class="font-semibold text-[12px] text-slateMuted leading-tight block mt-0.5">Mr Maisy</span></div></a>
+</div>
+</section>
+<!-- END: ChooseClassroomGradeBand -->
+<!-- BEGIN: DualOutboundMediaStrip -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2" data-purpose="media-and-studio-partnerships">
+<!-- Left Card: Classroom Songbook Pinned Paper Note -->
+<article class="paper-note p-7 pt-8 relative flex flex-col justify-between">
+<div aria-hidden="true" class="pushpin pushpin-red"></div>
+<div>
+<span class="font-sans font-bold text-[12px] tracking-widest text-forest uppercase block mb-1.5">
+            CLASSROOM SONGBOOK
+          </span>
+<h3 class="font-serif font-bold text-[22px] text-charcoal leading-snug">
+            The Songbook at the Heart of Every Room
+          </h3>
+<p class="font-sans text-[14px] text-slateMuted mt-2.5 leading-relaxed">
+            Every lesson begins with the recorded early-years songs of Kathy Reid-Naiman (Merriweather Records). Stream directly in your classroom.
+          </p>
+</div>
+<div class="flex flex-wrap gap-3 mt-6">
+<a class="bg-forest hover:bg-[#1a4430] text-cream-text font-sans font-bold text-[13px] px-4 py-2.5 rounded-lg shadow transition-colors inline-flex items-center gap-2" href="#spotify">
+<span>Listen on Spotify</span>
+<span aria-hidden="true">↗</span>
+</a>
+<a class="bg-[#A63429] hover:bg-[#8B291F] text-cream-text font-sans font-bold text-[13px] px-4 py-2.5 rounded-lg shadow transition-colors inline-flex items-center gap-2" href="#youtube">
+<span>Watch on YouTube</span>
+<span aria-hidden="true">↗</span>
+</a>
+</div>
+</article>
+<!-- Right Card: Jesse Naiman Studio Midnight Wall Card -->
+<article class="bg-denim-dark rounded-xl p-7 flex flex-col justify-between border border-dashed border-[#F2C76E]/40 shadow-xl relative overflow-hidden" id="studio">
+<div>
+<span class="font-sans font-bold text-[12px] tracking-widest text-[#F2C76E] uppercase block mb-1.5">
+            JESSE NAIMAN STUDIO
+          </span>
+<h3 class="font-serif font-bold text-[22px] text-cream-text leading-snug">
+            Creative Direction, Visual Worlds &amp; Web
+          </h3>
+<p class="font-sans text-[14px] text-cream-muted mt-2.5 leading-relaxed">
+            Hand-crafted felt character worlds, music videos, storybooks, and interactive web experiences by Jesse Naiman.
+          </p>
+</div>
+<div class="mt-6">
+<a class="bg-cream-paper hover:bg-white text-charcoal font-sans font-bold text-[14px] px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all inline-flex items-center gap-2" href="#contact">
+<span>Work With Jesse</span>
+<span aria-hidden="true">→</span>
+</a>
+</div>
+</article>
+</section>
+<!-- END: DualOutboundMediaStrip -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: SplitAttributionFooter -->
+<footer class="bg-denim-deep border-t border-dashed border-white/20 py-6 px-10 mt-16 text-xs text-cream-text">
+<div class="max-w-[1340px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-center md:text-left leading-relaxed">
+        Music: <span class="text-cream-text font-semibold">Kathy Reid-Naiman / Merriweather Records</span>
+<span class="mx-2 text-white/30 hidden sm:inline">·</span> 
+        Creative Direction, Video, Art &amp; Web: <span class="text-cream-text font-semibold">Jesse Naiman</span>
+</p>
+<p class="text-center md:text-right font-medium">
+        © Old MacDonald Had a School
+      </p>
+</div>
+</footer>
+<!-- END: SplitAttributionFooter -->
+
+
+
+
+</body></html>

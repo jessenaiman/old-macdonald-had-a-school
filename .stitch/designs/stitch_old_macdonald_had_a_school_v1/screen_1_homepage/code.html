@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Old MacDonald Had a School — Teacher Lesson Resources</title>
+<!-- Google Fonts: Fraunces, Nunito, and Caveat -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for Specific Palette & Typography -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: '#F7F3EB',
+            crispPaper: '#FDFBF7',
+            cork: '#B98856',
+            oak: '#7E5634',
+            oakDark: '#56381E',
+            denim: '#183B63',
+            shelfIndigo: '#102846',
+            midnight: '#0D2045',
+            forest: '#23593F',
+            barnRed: '#A63429',
+            maskingBlue: '#3B6FA0',
+            stickyYellow: '#F6DF87',
+            ink: '#17202A',
+            ruledLine: '#E2E8F0',
+            tabDaycare: '#F6AF32',
+            tabPreschool: '#6B9A7A',
+            tabKindergarten: '#B87A4A',
+            tabGrade1: '#D95C86',
+            tabGrade2: '#C45D62',
+          },
+          fontFamily: {
+            heading: ['Fraunces', 'serif'],
+            sans: ['Nunito', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          },
+          boxShadow: {
+            'cork-recessed': 'inset 0 4px 12px 2px rgba(45, 25, 10, 0.45)',
+            'paper-contact': '0 3px 12px -2px rgba(23, 32, 42, 0.18), 0 1px 3px 0 rgba(23, 32, 42, 0.08)',
+            'polaroid': '0 8px 24px -4px rgba(35, 20, 10, 0.25), 0 2px 6px -1px rgba(0,0,0,0.1)',
+            'tactile-btn': '0 3px 0 #123022, 0 4px 8px rgba(0,0,0,0.2)',
+            'tactile-indigo-btn': '0 3px 0 #09192D, 0 4px 8px rgba(0,0,0,0.2)',
+            'wood-frame': '0 12px 30px -5px rgba(50, 30, 15, 0.35), inset 0 2px 2px rgba(255,255,255,0.25)',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Tactile & Craft Details CSS -->
+<style data-purpose="craft-materials">
+    /* Subtle ruled lines for authentic notebook paper */
+    .ruled-notebook {
+      background-color: #FDFBF7;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #E5ECF4 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+    }
+
+    /* Tactile cork texture simulated via radial grains */
+    .cork-texture {
+      background-color: #B98856;
+      background-image: 
+        radial-gradient(#9B6F43 15%, transparent 16%), 
+        radial-gradient(#C89865 15%, transparent 16%),
+        radial-gradient(rgba(88, 56, 27, 0.18) 15%, transparent 20%);
+      background-size: 28px 28px, 36px 36px, 18px 18px;
+      background-position: 0 0, 14px 14px, 7px 7px;
+    }
+
+    /* Dashed stitched borders for felt tabs and denim panels */
+    .border-stitched-white {
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+    }
+    .border-stitched-gold {
+      border: 1.5px dashed #D6AB65;
+    }
+    .border-stitched-dark {
+      border: 1.5px dashed rgba(23, 32, 42, 0.3);
+    }
+
+    /* 3D Pushpin styling */
+    .pushpin-red {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F87171, #B91C1C 75%, #7F1D1D);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .pushpin-brass {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FDE047, #CA8A04 70%, #713F12);
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Semi-translucent masking tape strip */
+    .masking-tape-blue {
+      background-color: rgba(59, 111, 160, 0.88);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      clip-path: polygon(2% 0%, 98% 0%, 100% 100%, 0% 100%);
+    }
+
+    /* Realistic deep oak wooden bevel frame */
+    .oak-border {
+      border: 10px solid #7E5634;
+      outline: 2px solid #56381E;
+    }
+  </style>
+</head>
+<body class="bg-studio text-ink font-sans antialiased min-h-screen selection:bg-stickyYellow selection:text-ink">
+<!-- BEGIN: TopNavigationBar -->
+<header class="h-[72px] bg-crispPaper border-b border-[#EFE9DC] sticky top-0 z-40 px-6 sm:px-12 flex items-center justify-between shadow-xs">
+<!-- Left: Oak Tree Embroidered Medallion & Brand Identity -->
+<div class="flex items-center space-x-3.5" data-purpose="site-brand">
+<div class="w-11 h-11 rounded-full bg-forest border-2 border-dashed border-[#F4E3B2] flex items-center justify-center shadow-inner relative overflow-hidden" title="Old MacDonald Had a School Medallion">
+<!-- Stylized Oak Medallion Icon -->
+<svg class="w-6 h-6 text-[#FBF6E9]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.69 2 6 4.69 6 8c0 1.25.38 2.41 1.03 3.38C5.23 12.18 4 13.94 4 16c0 3.31 2.69 6 6 6h4c3.31 0 6-2.69 6-6 0-2.06-1.23-3.82-3.03-4.62.65-.97 1.03-2.13 1.03-3.38 0-3.31-2.69-6-6-6zm0 18H10v-4h4v4h-2zm-1-6.93V11h2v2.07c2.51.46 4 2.21 4 3.93h-1.5c0-1.66-1.57-3-3.5-3s-3.5 1.34-3.5 3H7c0-1.72 1.49-3.47 4-3.93zM12 4c2.21 0 4 1.79 4 4 0 1.3-.62 2.45-1.58 3.19-.74-.6-1.69-.99-2.73-1.07.2-.35.31-.76.31-1.2 0-.3-.06-.59-.16-.86l-1.39.75-.49-.91 1.39-.75C11.13 7.07 11 7.02 11 7c0-1.1.9-2 2-2 .28 0 .53.07.77.18l.89-.92C14.07 4.1 13.08 4 12 4z"></path>
+</svg>
+</div>
+<div>
+<h1 class="font-heading font-bold text-xl leading-tight text-ink tracking-tight">Old MacDonald Had a School</h1>
+<p class="font-sans font-bold text-[10px] tracking-widest text-[#786650] uppercase mt-0.5">Teacher Lesson Resources</p>
+</div>
+</div>
+<!-- Center: Quiet Clean Navigation Links (Strictly 4 links) -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-8" data-purpose="primary-navigation">
+<a class="relative font-bold text-[15px] text-ink py-1 flex items-center group" href="#">
+<span>Home</span>
+<span class="absolute bottom-0 left-0 w-full h-[2.5px] bg-forest rounded-full"></span>
+</a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#grades">
+        Grades
+      </a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#songs">
+        Songs
+      </a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#about">
+        About
+      </a>
+</nav>
+<!-- Right: Studio Pill Button -->
+<div class="flex items-center" data-purpose="header-cta">
+<a class="inline-flex items-center px-4 py-2 bg-midnight text-[#F8F5EE] rounded-full text-sm font-bold tracking-normal shadow-sm hover:bg-[#163066] transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-midnight focus:ring-offset-2" href="#contact">
+        Work With Jesse <span class="ml-1.5 font-normal">→</span>
+</a>
+</div>
+</header>
+<!-- END: TopNavigationBar -->
+<main class="max-w-[1440px] mx-auto px-6 lg:px-12 py-8 space-y-12">
+<!-- BEGIN: HeroPinboard -->
+<!-- Large Recessed Oak-Framed Natural Cork Pinboard -->
+<section class="oak-border rounded-2xl shadow-wood-frame cork-texture p-6 lg:p-8 relative overflow-hidden" data-purpose="hero-corkboard">
+<!-- Inset Shadow overlay to reinforce recession inside the oak frame -->
+<div class="absolute inset-0 shadow-cork-recessed pointer-events-none rounded-[10px]"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left: Crisp Ruled Cream Paper Lesson Note with Blue Masking Tape -->
+<article class="lg:col-span-6 bg-crispPaper rounded-md p-7 sm:p-8 shadow-paper-contact relative transition-transform transform rotate-[-0.3deg] hover:rotate-0 duration-300" data-purpose="welcome-lesson-card">
+<!-- Masking Tape Strip on top center -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 w-32 h-7 masking-tape-blue rounded-xs flex items-center justify-center pointer-events-none z-20">
+<span class="w-full h-[1px] bg-white/20 block"></span>
+</div>
+<div class="pt-2">
+<!-- Headline in Fraunces 700 -->
+<h2 class="font-heading font-bold text-3xl sm:text-[34px] leading-[1.18] text-ink tracking-tight mb-3">
+              Where familiar songs become <span class="text-barnRed underline decoration-[#F6AF32] decoration-2 underline-offset-4">new places</span> to learn.
+            </h2>
+<!-- Subcopy in Nunito -->
+<p class="font-sans text-[15px] sm:text-base text-[#475464] leading-relaxed mb-6 font-normal">
+              Practical, playful lessons built around familiar songs so every child can listen, move, hum, sing, and invent.
+            </p>
+<!-- Compact Ruled Note List: ★ New this week -->
+<div class="border border-[#E7DFCE] rounded-md bg-[#FAF7F0] p-4 mb-6 shadow-2xs">
+<div class="flex items-center space-x-2 pb-2 border-b border-[#E2D8C3] mb-2.5">
+<span class="text-amber-500 text-sm">★</span>
+<span class="font-heading font-semibold text-xs tracking-wider uppercase text-[#735A3E]">New this week in the classroom</span>
+</div>
+<ul class="space-y-2 text-sm">
+<li class="flex items-center justify-between text-[#2D3748] hover:text-denim transition-colors cursor-pointer group">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-forest"></span>
+<span class="font-semibold text-ink group-hover:underline">1. Find the Steady Beat</span>
+</div>
+<span class="text-xs text-[#6B7280] font-sans">Kindergarten · 15 min</span>
+</li>
+<li class="flex items-center justify-between text-[#2D3748] hover:text-denim transition-colors cursor-pointer group">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tabDaycare"></span>
+<span class="font-semibold text-ink group-hover:underline">2. Five Little Ducks Count-Along</span>
+</div>
+<span class="text-xs text-[#6B7280] font-sans">Daycare &amp; Preschool · 10 min</span>
+</li>
+<li class="flex items-center justify-between text-[#2D3748] hover:text-denim transition-colors cursor-pointer group">
+<div class="flex items-center space-x-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tabGrade1"></span>
+<span class="font-semibold text-ink group-hover:underline">3. Sound &amp; Letter Walk</span>
+</div>
+<span class="text-xs text-[#6B7280] font-sans">Grade 1 · 20 min</span>
+</li>
+</ul>
+</div>
+<!-- Two Action Buttons Side-by-Side -->
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<a class="px-5 py-3 bg-forest text-[#F8F5EE] rounded-md font-bold text-sm tracking-wide shadow-tactile-btn hover:bg-[#1C4732] active:translate-y-0.5 transition-all inline-flex items-center" href="#grades">
+                Browse Grade Resources <span class="ml-1.5 font-normal">→</span>
+</a>
+<a class="px-5 py-3 bg-denim text-[#F8F5EE] rounded-md font-bold text-sm tracking-wide shadow-tactile-indigo-btn hover:bg-[#122E4D] active:translate-y-0.5 transition-all inline-flex items-center" href="#songs">
+                Open Songbook Shelf
+              </a>
+</div>
+</div>
+</article>
+<!-- Center Paper Strip: Handwritten Motto Pinned with Brass Thumbtack -->
+<div class="hidden xl:flex lg:col-span-1 justify-center relative pt-8" data-purpose="pinned-handwritten-motto">
+<div class="relative bg-crispPaper py-8 px-3 rounded shadow-paper-contact border border-[#ECE4D5] flex flex-col items-center transform rotate-[-2.5deg]">
+<!-- Brass pushpin at top -->
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 pushpin-brass z-20"></div>
+<p class="font-handwriting font-bold text-2xl text-ink tracking-tight [writing-mode:vertical-rl] select-none text-center py-2">
+              Sing · Play · Learn · Together
+            </p>
+<div class="text-[#8B5E34] text-lg mt-2 select-none">♫</div>
+</div>
+</div>
+<!-- Right: Polaroid-Style Photo Mat with Real Felt Farm School Circle Diorama -->
+<figure class="lg:col-span-6 xl:col-span-5 bg-white p-3.5 pb-5 rounded-sm shadow-polaroid transform rotate-[1.5deg] hover:rotate-0 transition-transform duration-300 border border-[#E9E4DC] relative" data-purpose="felt-polaroid-frame">
+<!-- Top Left & Right Pushpins -->
+<div class="absolute top-2 left-3 pushpin-red z-20"></div>
+<div class="absolute top-2 right-3 pushpin-red z-20"></div>
+<!-- Pinned Diorama Photo Reference: 04-home-open-circle-hero.png -->
+<div class="overflow-hidden rounded-xs border border-[#DFD8CC] bg-[#EDE7DA] aspect-[16/10]">
+<img alt="Old MacDonald in felt overalls with animal student circle in front of the red schoolhouse barn" class="w-full h-full object-cover select-none" loading="eager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu-luqP2BXIK7SnnxL2zKZifjuMNo4mZJkrhpdget8mPatcPMr-YSGPdk7XGThpzH1rMHIUHTp5VTTz_-TP4KBFjXymE2B-rYoZVDpqdlL2TetgrGnTUQ7dMVEC0gHh4ZI-GezPJqbFVSSZ78A2D9k7CxjMecHaM5qkeaVGX5aqSuRn63RO07HX4QzsnM914_NclFDXvy5SRJ7bWYMXueW7W8XUglj71iq4uLM07SO-oyj0q6GM14g"/>
+</div>
+<!-- Handwritten Caption underneath polaroid photo -->
+<figcaption class="pt-3.5 px-2 flex items-center justify-between">
+<span class="font-handwriting font-bold text-xl text-[#3A4553] tracking-wide">
+              morning circle — everyone belongs ♡
+            </span>
+<span class="text-xs font-sans font-bold text-[#8C98A6] uppercase tracking-widest">
+              Merriweather Barn
+            </span>
+</figcaption>
+</figure>
+</div>
+</section>
+<!-- END: HeroPinboard -->
+<!-- BEGIN: ChooseGradeWorkspace -->
+<!-- Choose Your Grade Workspace: 5 Stitched Felt Folder Tabs -->
+<section class="pt-4" data-purpose="grade-workspace-selector" id="grades">
+<!-- Section Header -->
+<div class="flex items-center justify-between mb-5 px-1">
+<div class="flex items-center space-x-3">
+<span class="text-xs font-extrabold uppercase tracking-widest text-[#7C6C58]">Choose a Grade Workspace</span>
+<span class="font-handwriting text-lg text-forest font-semibold">Pick a classroom path →</span>
+</div>
+<span class="text-xs text-[#8C7E6D] font-sans">Aligned to early childhood &amp; early primary stages</span>
+</div>
+<!-- 5 Felt Folder Tabs Row -->
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5">
+<!-- Tab 1: Daycare (Miss Puddles) -->
+<article class="bg-tabDaycare rounded-xl p-4 shadow-sm border-stitched-white relative hover:-translate-y-1 transition-transform cursor-pointer group" data-purpose="grade-tab-daycare">
+<div class="flex items-center justify-between mb-3">
+<!-- Round Embroidered Avatar Badge -->
+<div class="w-12 h-12 rounded-full bg-[#FFF4DC] border-2 border-white/80 shadow-inner flex items-center justify-center overflow-hidden">
+<span aria-label="Duck Teacher Miss Puddles" class="text-2xl" role="img">🦆</span>
+</div>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#63430B] bg-white/40 px-2 py-0.5 rounded-full">Infant &amp; Toddler</span>
+</div>
+<!-- Crisp Stitched Paper Label Plate -->
+<div class="bg-crispPaper rounded-lg p-2.5 border-stitched-dark shadow-2xs">
+<h3 class="font-heading font-bold text-lg text-ink leading-tight">Daycare</h3>
+<p class="font-sans text-xs font-bold text-[#556575]">Miss Puddles</p>
+</div>
+</article>
+<!-- Tab 2: Preschool (Miss Maisy) -->
+<article class="bg-tabPreschool rounded-xl p-4 shadow-sm border-stitched-white relative hover:-translate-y-1 transition-transform cursor-pointer group" data-purpose="grade-tab-preschool">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-[#E5F1E9] border-2 border-white/80 shadow-inner flex items-center justify-center overflow-hidden">
+<span aria-label="Cow Teacher Miss Maisy" class="text-2xl" role="img">🐮</span>
+</div>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#1C4732] bg-white/40 px-2 py-0.5 rounded-full">Ages 3–4</span>
+</div>
+<div class="bg-crispPaper rounded-lg p-2.5 border-stitched-dark shadow-2xs">
+<h3 class="font-heading font-bold text-lg text-ink leading-tight">Preschool</h3>
+<p class="font-sans text-xs font-bold text-[#556575]">Miss Maisy</p>
+</div>
+</article>
+<!-- Tab 3: Kindergarten (Old MacDonald - ACTIVE TAB) -->
+<article class="bg-tabKindergarten rounded-xl p-4 shadow-md border-2 border-dashed border-white relative ring-4 ring-[#B87A4A]/25 transform -translate-y-1 cursor-pointer" data-purpose="grade-tab-kindergarten">
+<!-- Active Pill Badge: YOU ARE HERE -->
+<div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#FFF4DC] border border-[#D9A76A] px-2.5 py-0.5 rounded-full shadow-xs flex items-center space-x-1 z-10">
+<span class="text-xs text-amber-500">★</span>
+<span class="text-[10px] font-extrabold uppercase tracking-wider text-[#633B18]">You are here</span>
+</div>
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-[#FAEDDF] border-2 border-white shadow-inner flex items-center justify-center overflow-hidden">
+<span aria-label="Farmer Old MacDonald" class="text-2xl" role="img">🌾</span>
+</div>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#4E2B0C] bg-white/50 px-2 py-0.5 rounded-full">Core Class</span>
+</div>
+<div class="bg-crispPaper rounded-lg p-2.5 border-stitched-dark shadow-2xs">
+<h3 class="font-heading font-bold text-lg text-ink leading-tight">Kindergarten</h3>
+<p class="font-sans text-xs font-bold text-[#556575]">Old MacDonald</p>
+</div>
+</article>
+<!-- Tab 4: Grade 1 (Miss Hayley) -->
+<article class="bg-tabGrade1 rounded-xl p-4 shadow-sm border-stitched-white relative hover:-translate-y-1 transition-transform cursor-pointer group" data-purpose="grade-tab-grade1">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-[#FCE8F0] border-2 border-white/80 shadow-inner flex items-center justify-center overflow-hidden">
+<span aria-label="Teacher Miss Hayley" class="text-2xl" role="img">👩‍🌾</span>
+</div>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#611634] bg-white/40 px-2 py-0.5 rounded-full">Ages 6–7</span>
+</div>
+<div class="bg-crispPaper rounded-lg p-2.5 border-stitched-dark shadow-2xs">
+<h3 class="font-heading font-bold text-lg text-ink leading-tight">Grade 1</h3>
+<p class="font-sans text-xs font-bold text-[#556575]">Miss Hayley</p>
+</div>
+</article>
+<!-- Tab 5: Grade 2 (Mr Maisy) -->
+<article class="bg-tabGrade2 rounded-xl p-4 shadow-sm border-stitched-white relative hover:-translate-y-1 transition-transform cursor-pointer group" data-purpose="grade-tab-grade2">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-[#FCEAEA] border-2 border-white/80 shadow-inner flex items-center justify-center overflow-hidden">
+<span aria-label="Teacher Mr Maisy" class="text-2xl" role="img">🐮</span>
+</div>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-[#58181B] bg-white/40 px-2 py-0.5 rounded-full">Ages 7–8</span>
+</div>
+<div class="bg-crispPaper rounded-lg p-2.5 border-stitched-dark shadow-2xs">
+<h3 class="font-heading font-bold text-lg text-ink leading-tight">Grade 2</h3>
+<p class="font-sans text-xs font-bold text-[#556575]">Mr Maisy</p>
+</div>
+</article>
+</div>
+</section>
+<!-- END: ChooseGradeWorkspace -->
+<!-- BEGIN: BottomDualStrip -->
+<!-- Dual Tactile Action Cards: Merriweather Music Shelf & Real Classrooms Production -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" data-purpose="bottom-tactile-panels">
+<!-- Card 1: Stitched Dark Indigo Denim Shelf Panel -->
+<article class="bg-shelfIndigo rounded-xl p-7 text-[#F8F5EE] border-2 border-dashed border-[#F4E3B2]/50 shadow-md relative overflow-hidden flex flex-col justify-between" data-purpose="songbook-shelf-card" id="songs">
+<!-- Background subtle stitch line -->
+<div class="absolute inset-2 border border-white/10 rounded-lg pointer-events-none"></div>
+<div class="relative z-10 mb-6">
+<div class="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#E8C28A] mb-2">
+<svg class="w-4 h-4 text-[#F6AF32]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path>
+</svg>
+<span>Classroom Audio Hub</span>
+</div>
+<h3 class="font-heading font-bold text-2xl text-white tracking-tight mb-2.5">
+            The Songbook at the Heart of Every Room
+          </h3>
+<p class="font-sans text-sm text-[#DFE8F3] leading-relaxed">
+            Every lesson begins with the recorded early-years songs of Kathy Reid-Naiman (Merriweather Records). Stream directly in your classroom.
+          </p>
+</div>
+<div class="relative z-10 flex flex-wrap items-center gap-3">
+<a class="px-4 py-2.5 bg-forest hover:bg-[#1A422F] text-[#F8F5EE] rounded-md font-bold text-xs uppercase tracking-wider shadow-sm transition-colors inline-flex items-center space-x-2" href="https://open.spotify.com" rel="noopener noreferrer" target="_blank">
+<span>▶</span>
+<span>Listen on Spotify</span>
+</a>
+<a class="px-4 py-2.5 bg-barnRed hover:bg-[#85271E] text-[#F8F5EE] rounded-md font-bold text-xs uppercase tracking-wider shadow-sm transition-colors inline-flex items-center space-x-2" href="https://youtube.com" rel="noopener noreferrer" target="_blank">
+<span>▶</span>
+<span>Watch on YouTube</span>
+</a>
+</div>
+</article>
+<!-- Card 2: Midnight Studio Indigo Production Panel -->
+<article class="bg-midnight rounded-xl p-7 text-[#F8F5EE] border-2 border-dashed border-white/30 shadow-md relative overflow-hidden flex flex-col justify-between" data-purpose="creative-direction-card" id="about">
+<div class="absolute inset-2 border border-white/10 rounded-lg pointer-events-none"></div>
+<div class="relative z-10 mb-6">
+<div class="flex items-center space-x-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-[#183B63] border border-dashed border-[#F4E3B2] flex items-center justify-center shadow-xs">
+<svg class="w-4 h-4 text-[#F6AF32]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.69 2 6 4.69 6 8c0 1.25.38 2.41 1.03 3.38C5.23 12.18 4 13.94 4 16c0 3.31 2.69 6 6 6h4c3.31 0 6-2.69 6-6 0-2.06-1.23-3.82-3.03-4.62.65-.97 1.03-2.13 1.03-3.38 0-3.31-2.69-6-6-6z"></path>
+</svg>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-[#A7C2E4]">Jesse Naiman Studio</span>
+</div>
+<h3 class="font-heading font-bold text-2xl text-white tracking-tight mb-2.5">
+            Crafted for Real Classrooms
+          </h3>
+<p class="font-sans text-sm text-[#DFE8F3] leading-relaxed">
+            Classroom materials, tactile felt design systems, and custom school workshops by Jesse Naiman. Available for curriculum commissions and creative direction.
+          </p>
+</div>
+<div class="relative z-10">
+<a class="px-5 py-2.5 bg-crispPaper hover:bg-white text-ink rounded-md font-bold text-xs uppercase tracking-wider shadow-sm transition-colors inline-flex items-center space-x-2" href="mailto:jesse@merriweather.ca" id="contact">
+<span>Get in Touch with Jesse</span>
+<span class="text-sm font-normal">→</span>
+</a>
+</div>
+</article>
+</section>
+<!-- END: BottomDualStrip -->
+</main>
+<!-- BEGIN: SiteFooter -->
+<!-- Split attribution on clean warm studio wall band -->
+<footer class="mt-16 bg-[#EDE7DA] border-t border-[#DFD7C7] py-8 px-6 lg:px-12 text-[#5D5344] font-sans text-xs">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<!-- Attribution Credits -->
+<div class="space-y-1">
+<p class="font-bold text-ink">
+          Music: <span class="font-normal text-[#483C2C]">Kathy Reid-Naiman / Merriweather Records</span>
+</p>
+<p class="font-bold text-ink">
+          Creative Direction, Video, Art &amp; Web: <span class="font-normal text-[#483C2C]">Jesse Naiman</span>
+</p>
+</div>
+<!-- Copyright Notice & Tactile Philosophy -->
+<div class="text-center md:text-right">
+<p class="font-semibold text-ink">
+          © 2024 Old MacDonald Had a School
+        </p>
+<p class="text-[#756654] text-[11px] mt-0.5">
+          Built with care for early years educators · Zero parchment, strictly tactile.
+        </p>
+</div>
+</div>
+</footer>
+<!-- END: SiteFooter -->
+</body></html>

@@ -1,0 +1,42 @@
+{
+  "projectId": "3219053475589487543",
+  "title": "Old MacDonald Had a School v1",
+  "projectUrl": "https://stitch.google.com/projects/3219053475589487543",
+  "deviceType": "DESKTOP",
+  "designSystem": "/home/jesse/main-vault/Creative/Design/DESIGN.md",
+  "lastSyncTime": "2026-11-26T22:05:00Z",
+  "imageReplacementRule": "D-37: Replace all AI placeholder images from Stitch screens with canonical artwork created/referenced strictly from /run/media/jesse/Speedy/magic-studio-assets Character Bibles and verified public/assets/ masters.",
+  "copyGuardrail": "D-36 & D-47 & D-51: Never claim educator/teacher credentials for Jesse Naiman (Creative Direction, Visual Worlds, Video, Art & Web only); credit ONLY Kathy Reid-Naiman / Merriweather Records for music; Show, Don't Tell on Open Circle, Side-by-Side Co-Learning, and Living Musical Farm.",
+  "screens": {
+    "home": {
+      "label": "Homepage v2 — Indigo Denim Working Wall (/)",
+      "html": ".stitch/designs/01-home.html",
+      "png": ".stitch/designs/01-home.png",
+      "route": "/"
+    },
+    "gradeWorkspace": {
+      "label": "Screen 2 v2 — Grade Landing: Preschool (/grade/pre-school)",
+      "html": ".stitch/designs/02-grade-workspace.html",
+      "png": ".stitch/designs/02-grade-workspace.png",
+      "route": "/grade/[grade]"
+    },
+    "lessonSheet": {
+      "label": "Screen 3 v2 — Individual Web Lesson: Over in the Meadow (/grade/pre-school/over-in-the-meadow)",
+      "html": ".stitch/designs/03-lesson-sheet.html",
+      "png": ".stitch/designs/03-lesson-sheet.png",
+      "route": "/grade/[grade]/[slug]"
+    },
+    "songbookShelf": {
+      "label": "Screen 4 v2 — Songbook Shelf (/songs)",
+      "html": ".stitch/designs/04-songbook-shelf.html",
+      "png": ".stitch/designs/04-songbook-shelf.png",
+      "route": "/songs"
+    },
+    "about": {
+      "label": "Screen 5 v2 — About & Creative Studio (/about)",
+      "html": ".stitch/designs/05-about.html",
+      "png": ".stitch/designs/05-about.png",
+      "route": "/about"
+    }
+  }
+}

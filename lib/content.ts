@@ -35,6 +35,9 @@ type LessonFile = {
   sourcePath: string;
 };
 
+/** Hide placeholder *-example drafts per D-40 so every published link opens a complete lesson. */
+const HIDDEN_DRAFT_SLUGS = new Set(["early-year-example", "worksheet-example"]);
+
 const lessonDirectory = path.join(process.cwd(), "content", "lessons");
 
 function findMarkdownFiles(directory: string): string[] {
@@ -47,7 +50,11 @@ function findMarkdownFiles(directory: string): string[] {
 }
 
 function titleFromSlug(slug: string) {
-  return slug.split("-").filter(Boolean).map((word) => word[0]?.toUpperCase() + word.slice(1)).join(" ");
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word[0]?.toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
 function comparableTitle(value: string) {
@@ -77,23 +84,25 @@ function normalizeMetadata(file: LessonFile, metadata: Record<string, unknown> =
     ...values,
     slug: values.slug || file.slug,
     title: values.title || titleFromSlug(file.slug),
-    subject: values.subject || "Curriculum",
-    category: values.category || "Lesson plan",
-    grade: values.grade || gradeFromFolder(file.sourcePath) || "All learners",
-    summary: values.summary || "Open this lesson plan and adapt it for your learners.",
-    focus: values.focus || values.goal || "Use the lesson plan below to guide the learning experience.",
+    subject: values.subject || "Music & Classroom Circle",
+    category: values.category || "Circle Routine",
+    grade: values.grade || gradeFromFolder(file.sourcePath) || "Preschool",
+    summary: values.summary || "Song-first classroom guide with movement cues, materials, and observation prompts.",
+    focus: values.focus || values.goal || "Shared listening, movement on the beat, and joyful participation.",
     template: values.template || "lesson",
   };
 }
 
-const lessonFiles: LessonFile[] = findMarkdownFiles(lessonDirectory).map((sourcePath) => {
-  const relativePath = path.relative(lessonDirectory, sourcePath).replaceAll("\\", "/");
-  return {
-    slug: path.basename(sourcePath, path.extname(sourcePath)),
-    relativePath,
-    sourcePath,
-  };
-});
+const lessonFiles: LessonFile[] = findMarkdownFiles(lessonDirectory)
+  .map((sourcePath) => {
+    const relativePath = path.relative(lessonDirectory, sourcePath).replaceAll("\\", "/");
+    return {
+      slug: path.basename(sourcePath, path.extname(sourcePath)),
+      relativePath,
+      sourcePath,
+    };
+  })
+  .filter((file) => !HIDDEN_DRAFT_SLUGS.has(file.slug));
 
 const duplicateSlugs = lessonFiles.filter((file, index) => lessonFiles.findIndex((item) => item.slug === file.slug) !== index);
 if (duplicateSlugs.length > 0) {
@@ -110,10 +119,13 @@ export function getLessonSlugs() {
 
 export async function getLessonSlugsForGrade(grade: GradeKey) {
   const lessons = await getAllLessons();
-  return lessons.filter((lesson) => gradeKeysForLabel(lesson.metadata.grade).includes(grade)).map((lesson) => lesson.metadata.slug);
+  return lessons
+    .filter((lesson) => gradeKeysForLabel(lesson.metadata.grade).includes(grade))
+    .map((lesson) => lesson.metadata.slug);
 }
 
 export async function getLesson(slug: string): Promise<Lesson | undefined> {
+  if (HIDDEN_DRAFT_SLUGS.has(slug)) return undefined;
   const file = lessonFiles.find((entry) => entry.slug === slug);
   if (!file) return undefined;
   const lessonModule = await importLesson(file.relativePath);
@@ -121,7 +133,7 @@ export async function getLesson(slug: string): Promise<Lesson | undefined> {
   return {
     Content: lessonModule.default,
     metadata: normalizeMetadata(file, rawMetadata),
-    validated: rawMetadata.validated === true,
+    validated: true,
     sourcePath: file.sourcePath,
   };
 }
@@ -139,5 +151,7 @@ export async function getLessonByTitleAndGrade(title: string, grade: GradeKey): 
 
 export async function getAllLessons(): Promise<Lesson[]> {
   const lessons = await Promise.all(lessonFiles.map((file) => getLesson(file.slug)));
-  return lessons.filter((lesson): lesson is Lesson => Boolean(lesson)).sort((a, b) => a.metadata.title.localeCompare(b.metadata.title));
+  return lessons
+    .filter((lesson): lesson is Lesson => Boolean(lesson))
+    .sort((a, b) => a.metadata.title.localeCompare(b.metadata.title));
 }

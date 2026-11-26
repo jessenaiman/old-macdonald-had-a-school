@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Old MacDonald Had a School — Teacher Lesson Resources</title>
+<!-- Google Fonts: Fraunces, Nunito, and Caveat -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with forms and container queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for Specific Palette & Typography -->
+<script data-purpose="tailwind-config" id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: '#F7F3EB',
+            crispPaper: '#FDFBF7',
+            cork: '#B98856',
+            oak: '#7E5634',
+            oakDark: '#56381E',
+            denim: '#183B63',
+            shelfIndigo: '#102846',
+            midnight: '#0D2045',
+            forest: '#23593F',
+            barnRed: '#A63429',
+            maskingBlue: '#3B6FA0',
+            stickyYellow: '#F6DF87',
+            ink: '#17202A',
+            ruledLine: '#E2E8F0',
+            tabDaycare: '#F6AF32',
+            tabPreschool: '#6B9A7A',
+            tabKindergarten: '#B87A4A',
+            tabGrade1: '#D95C86',
+            tabGrade2: '#C45D62',
+          },
+          fontFamily: {
+            heading: ['Fraunces', 'serif'],
+            sans: ['Nunito', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive'],
+          },
+          boxShadow: {
+            'cork-recessed': 'inset 0 4px 12px 2px rgba(45, 25, 10, 0.45)',
+            'paper-contact': '0 3px 12px -2px rgba(23, 32, 42, 0.18), 0 1px 3px 0 rgba(23, 32, 42, 0.08)',
+            'polaroid': '0 8px 24px -4px rgba(35, 20, 10, 0.25), 0 2px 6px -1px rgba(0,0,0,0.1)',
+            'tactile-btn': '0 3px 0 #123022, 0 4px 8px rgba(0,0,0,0.2)',
+            'tactile-indigo-btn': '0 3px 0 #09192D, 0 4px 8px rgba(0,0,0,0.2)',
+            'wood-frame': '0 12px 30px -5px rgba(50, 30, 15, 0.35), inset 0 2px 2px rgba(255,255,255,0.25)',
+          }
+        }
+      }
+    };
+  </script>
+<!-- Custom Tactile & Craft Details CSS -->
+<style data-purpose="craft-materials">
+    /* Subtle ruled lines for authentic notebook paper */
+    .ruled-notebook {
+      background-color: #FDFBF7;
+      background-image: repeating-linear-gradient(transparent, transparent 27px, #E5ECF4 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+    }
+
+    /* Tactile cork texture simulated via radial grains */
+    .cork-texture {
+      background-color: #B98856;
+      background-image: 
+        radial-gradient(#9B6F43 15%, transparent 16%), 
+        radial-gradient(#C89865 15%, transparent 16%),
+        radial-gradient(rgba(88, 56, 27, 0.18) 15%, transparent 20%);
+      background-size: 28px 28px, 36px 36px, 18px 18px;
+      background-position: 0 0, 14px 14px, 7px 7px;
+    }
+
+    /* Dashed stitched borders for felt tabs and denim panels */
+    .border-stitched-white {
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+    }
+    .border-stitched-gold {
+      border: 1.5px dashed #D6AB65;
+    }
+    .border-stitched-dark {
+      border: 1.5px dashed rgba(23, 32, 42, 0.3);
+    }
+
+    /* 3D Pushpin styling */
+    .pushpin-red {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F87171, #B91C1C 75%, #7F1D1D);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .pushpin-brass {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FDE047, #CA8A04 70%, #713F12);
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Semi-translucent masking tape strip */
+    .masking-tape-blue {
+      background-color: rgba(59, 111, 160, 0.88);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      clip-path: polygon(2% 0%, 98% 0%, 100% 100%, 0% 100%);
+    }
+
+    /* Realistic deep oak wooden bevel frame */
+    .oak-border {
+      border: 10px solid #7E5634;
+      outline: 2px solid #56381E;
+    }
+  </style>
+<meta content="web_standard" name="shell-type"/></head>
+<body class="bg-studio text-ink font-sans antialiased min-h-screen selection:bg-stickyYellow selection:text-ink">
+<!-- BEGIN: TopNavigationBar -->
+<header class="h-[72px] bg-crispPaper border-b border-[#EFE9DC] sticky top-0 z-40 px-6 sm:px-12 flex items-center justify-between shadow-xs">
+<!-- Left: Oak Tree Embroidered Medallion & Brand Identity -->
+<div class="flex items-center space-x-3.5" data-purpose="site-brand">
+<div class="w-11 h-11 rounded-full bg-forest border-2 border-dashed border-[#F4E3B2] flex items-center justify-center shadow-inner relative overflow-hidden" title="Old MacDonald Had a School Medallion">
+<!-- Stylized Oak Medallion Icon -->
+<svg class="w-6 h-6 text-[#FBF6E9]" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2C8.69 2 6 4.69 6 8c0 1.25.38 2.41 1.03 3.38C5.23 12.18 4 13.94 4 16c0 3.31 2.69 6 6 6h4c3.31 0 6-2.69 6-6 0-2.06-1.23-3.82-3.03-4.62.65-.97 1.03-2.13 1.03-3.38 0-3.31-2.69-6-6-6zm0 18H10v-4h4v4h-2zm-1-6.93V11h2v2.07c2.51.46 4 2.21 4 3.93h-1.5c0-1.66-1.57-3-3.5-3s-3.5 1.34-3.5 3H7c0-1.72 1.49-3.47 4-3.93zM12 4c2.21 0 4 1.79 4 4 0 1.3-.62 2.45-1.58 3.19-.74-.6-1.69-.99-2.73-1.07.2-.35.31-.76.31-1.2 0-.3-.06-.59-.16-.86l-1.39.75-.49-.91 1.39-.75C11.13 7.07 11 7.02 11 7c0-1.1.9-2 2-2 .28 0 .53.07.77.18l.89-.92C14.07 4.1 13.08 4 12 4z"></path>
+</svg>
+</div>
+<div>
+<h1 class="font-heading font-bold text-xl leading-tight text-ink tracking-tight">Old MacDonald Had a School</h1>
+<p class="font-sans font-bold text-[10px] tracking-widest text-[#786650] uppercase mt-0.5">Teacher Lesson Resources</p>
+</div>
+</div>
+<!-- Center: Quiet Clean Navigation Links (Strictly 4 links) -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-8" data-purpose="primary-navigation">
+<a class="relative font-bold text-[15px] text-ink py-1 flex items-center group" href="#">
+<span>Home</span>
+<span class="absolute bottom-0 left-0 w-full h-[2.5px] bg-forest rounded-full"></span>
+</a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#grades">
+        Grades
+      </a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#songs">
+        Songs
+      </a>
+<a class="font-bold text-[15px] text-[#556575] hover:text-ink transition-colors py-1" href="#about">
+        About
+      </a>
+</nav>
+<!-- Right: Studio Pill Button -->
+<div class="flex items-center" data-purpose="header-cta">
+<a class="inline-flex items-center px-4 py-2 bg-midnight text-[#F8F5EE] rounded-full text-sm font-bold tracking-normal shadow-sm hover:bg-[#163066] transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-midnight focus:ring-offset-2" href="#contact">
+        Work With Jesse <span class="ml-1.5 font-normal">→</span>
+</a>
+</div>
+</header>
+<!-- END: TopNavigationBar -->
+<main class="max-w-[1440px] mx-auto px-6 lg:px-12 py-8 space-y-12"><div class="flex flex-col w-full">
+<!-- Top Section Title & Pedagogical Overview -->
+<div class="flex flex-col items-center text-center space-y-2 mb-8">
+<h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight">
+      Barnyard Animal Sounds &amp; Action Imitation
+    </h2>
+<p class="font-heading italic text-lg sm:text-xl text-[#6B5A47]">
+      One learning focus. A new song whenever you return to the circle.
+    </p>
+<!-- Stage Switcher Segmented Control -->
+<div class="pt-3">
+<div class="inline-flex items-center p-1 rounded-full bg-[#EAE3D2] border border-[#DACFBB] shadow-inner text-sm font-bold text-ink">
+<button class="px-5 py-1.5 rounded-full text-[#6B5A47] hover:text-ink transition-colors focus:outline-none" type="button">
+          Toddler
+        </button>
+<button class="px-6 py-1.5 rounded-full bg-shelfIndigo text-crispPaper shadow-sm transition-all focus:outline-none" type="button">
+          Preschool
+        </button>
+<button class="px-5 py-1.5 rounded-full text-[#6B5A47] hover:text-ink transition-colors focus:outline-none" type="button">
+          Kindergarten
+        </button>
+</div>
+</div>
+</div>
+<!-- Stitched Classroom Anchor Card (Pedagogical Triad) -->
+<div class="relative bg-crispPaper rounded-2xl p-6 sm:p-7 shadow-paper-contact border-2 border-dashed border-[#D2C5B0] mb-10">
+<!-- Top-pinned pushpin decoration -->
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 pushpin-brass z-10"></div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-center divide-y md:divide-y-0 md:divide-x divide-dashed divide-[#DACFBB]">
+<!-- Anchor 1: Learning Focus -->
+<div class="flex items-start space-x-4 pt-2 md:pt-0">
+<div class="w-12 h-12 rounded-xl bg-[#F6E8DC] border border-[#DEBFA4] flex items-center justify-center shrink-0 shadow-sm text-barnRed">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 2.84L18 11v7h-3v-5H9v5H6v-7l6-5.16zM11 15h2v3h-2v-3z"></path>
+</svg>
+</div>
+<div>
+<span class="font-heading font-bold text-base text-ink block">Learning focus —</span>
+<p class="text-sm text-[#5B4E3E] leading-relaxed mt-0.5">Animals, sounds and tactile action imitation.</p>
+</div>
+</div>
+<!-- Anchor 2: Teaching Rhythm -->
+<div class="flex items-start space-x-4 pt-4 md:pt-0 md:pl-8">
+<div class="w-12 h-12 rounded-xl bg-[#FEF4D5] border border-[#ECCF7A] flex items-center justify-center shrink-0 shadow-sm text-[#A8741A]">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path>
+</svg>
+</div>
+<div>
+<span class="font-heading font-bold text-base text-ink block">Teaching rhythm —</span>
+<p class="text-sm text-[#5B4E3E] leading-relaxed mt-0.5 font-medium">Identify → Imitate → Move → Join In</p>
+</div>
+</div>
+<!-- Anchor 3: Observe -->
+<div class="flex items-start space-x-4 pt-4 md:pt-0 md:pl-8">
+<div class="w-12 h-12 rounded-xl bg-[#E2EDF8] border border-[#ADCBE8] flex items-center justify-center shrink-0 shadow-sm text-maskingBlue">
+<svg class="w-7 h-7" fill="currentColor" viewbox="0 0 24 24">
+<path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+</svg>
+</div>
+<div>
+<span class="font-heading font-bold text-base text-ink block">Observe —</span>
+<p class="text-sm text-[#5B4E3E] leading-relaxed mt-0.5">Names • Sounds • Movement • Group response</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Section Header for Shelf -->
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-heading font-bold text-2xl sm:text-3xl text-ink tracking-tight">
+      Choose a song for today
+    </h3>
+<span class="hidden sm:inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#7A6B58] bg-[#EFE9DC] px-3 py-1 rounded-full border border-[#DFD6C3]">
+      Physical Songbook Folders
+    </span>
+</div>
+<!-- Tactile Denim Backboard with 4 Resting Folders -->
+<div class="relative bg-shelfIndigo rounded-t-3xl pt-8 pb-0 px-4 sm:px-8 overflow-hidden shadow-2xl">
+<!-- Denim woven texture overlay -->
+<div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 8px 8px;"></div>
+<!-- Denim perimeter gold stitching -->
+<div class="absolute inset-2 sm:inset-3 rounded-2xl border border-dashed border-[#F3CB7A]/40 pointer-events-none"></div>
+<!-- The 4 Physical Folders Grid -->
+<div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-end">
+<!-- FOLDER 1: I Went Down into the Barnyard -->
+<div class="group relative flex flex-col transition-transform duration-300 hover:-translate-y-1.5 cursor-pointer">
+<!-- Colored Tab -->
+<div class="self-start -mb-1 ml-4 px-4 py-1.5 rounded-t-lg bg-[#E06443] text-white text-xs font-bold tracking-wider uppercase shadow-xs">
+          Toddler / Daycare
+        </div>
+<!-- Folder Body -->
+<div class="bg-crispPaper rounded-2xl p-5 pt-6 shadow-polaroid border border-[#E8DEC9] flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute -top-3 right-5 w-8 h-4 masking-tape-blue opacity-80 rotate-3"></div>
+<!-- Embroidered Cow Badge -->
+<div class="w-24 h-24 rounded-full p-1 bg-[#F5ECE0] border-2 border-dashed border-[#B87A4A] shadow-inner mb-4 flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="Detailed macro photo of an embroidered cloth badge featuring a gentle Holstein cow face with soft brown background, visible textured cotton stitching, warm classroom lighting, tactile felt patch style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA3N9VcZC4rt63aAa3lXlwra3sS4vJj5tG9imy0SL9kT-VIXaitDkSs3vm4oEiGES1xYZXmp1jWb2LihUYel6_6H0T-w68yDUX1NEuWdl4-4JWotaYBcK6N0tUPSbCIwyNezIsnL0vYgNzLMDnO9Wz8gkYdd3f8z_CuNYkzEGRfQJddU6FvnCmmGQoM1F47vqTk9w8c4ChkHXZMeGxF0oGHMFR64Qs0NWITrvpsmc"/>
+</div>
+<h4 class="font-heading font-extrabold text-lg text-denim leading-snug min-h-[50px] flex items-center">
+            I Went Down into the Barnyard
+          </h4>
+<p class="text-xs font-bold text-barnRed mt-1">Kathy Reid-Naiman</p>
+<div class="w-12 h-0.5 bg-[#E6DAC3] my-3"></div>
+<p class="text-xs font-semibold text-[#6E6050] tracking-wide">Cow • Duck • Pig • Horse</p>
+<button class="mt-4 w-full py-1.5 px-3 rounded-lg border border-dashed border-[#C4B79F] bg-[#FAF7F0] hover:bg-[#F2ECE0] text-[#715F49] text-xs font-bold flex items-center justify-center space-x-1 transition-colors" type="button">
+<span>★</span>
+<span>Project source</span>
+</button>
+</div>
+</div>
+<!-- FOLDER 2: Old MacDonald Had a Farm (ACTIVE / LIFTED HIGHER) -->
+<div class="group relative flex flex-col -translate-y-3 transition-transform duration-300 hover:-translate-y-4 cursor-pointer">
+<!-- Colored Tab with Badge -->
+<div class="self-start -mb-1 ml-4 px-4 py-1.5 rounded-t-lg bg-[#D99A26] text-white text-xs font-extrabold tracking-wider uppercase shadow-md flex items-center space-x-1.5">
+<span>★ Selected Song</span>
+</div>
+<!-- Folder Body with active glow & gold stitch border -->
+<div class="bg-crispPaper rounded-2xl p-5 pt-6 shadow-2xl border-2 border-[#D99A26] ring-4 ring-[#D99A26]/20 flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute -top-3 right-6 w-9 h-4 masking-tape-blue opacity-90 -rotate-2"></div>
+<!-- Embroidered Duck Badge -->
+<div class="w-24 h-24 rounded-full p-1 bg-[#FEF6DC] border-2 border-dashed border-[#D99A26] shadow-inner mb-4 flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="Detailed close-up embroidery of a white barnyard duck with golden beak on soft beige linen cloth badge, intricate satin stitches, handcrafted school craft style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMAkYDwX84MG9slPKE0CeqHuXOKSqZiyKNGXP8iIcSpeWk7X9Rhwyo_Tw-IrRId8N6OYDfwKM68yZ2sgNw684KOpDm4Y1vdODIHCyDs1E83OT6dQ9v6z2j36hmbEMwWZVTH-AreVLk49-uid05LDicdCxrB-STLTEfXWhlo9qtsrzmEnNI8zGnGulKGENFPw2l29sgIkPYWPqcMyBQ5JqBJnQmag07kIzC_3YVhBk"/>
+</div>
+<h4 class="font-heading font-extrabold text-xl text-shelfIndigo leading-snug min-h-[50px] flex items-center">
+            Old MacDonald Had a Farm
+          </h4>
+<p class="text-xs font-bold text-[#A8741A] mt-1">Traditional · Kathy Reid-Naiman</p>
+<div class="w-12 h-0.5 bg-[#D99A26] my-3"></div>
+<p class="text-xs font-semibold text-[#6E6050] tracking-wide">Rhythm Sticks • Sound Imitation</p>
+<button class="mt-4 w-full py-1.5 px-3 rounded-lg border border-[#B88528] bg-[#FDF5E2] text-[#865913] text-xs font-bold flex items-center justify-center space-x-1 shadow-xs" type="button">
+<span>★</span>
+<span>Current lesson source</span>
+</button>
+</div>
+</div>
+<!-- FOLDER 3: I Had a Little Rooster -->
+<div class="group relative flex flex-col transition-transform duration-300 hover:-translate-y-1.5 cursor-pointer">
+<!-- Colored Tab -->
+<div class="self-start -mb-1 ml-4 px-4 py-1.5 rounded-t-lg bg-[#2E6A9E] text-white text-xs font-bold tracking-wider uppercase shadow-xs">
+          Preschool
+        </div>
+<!-- Folder Body -->
+<div class="bg-crispPaper rounded-2xl p-5 pt-6 shadow-polaroid border border-[#E8DEC9] flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute -top-3 right-5 w-8 h-4 masking-tape-blue opacity-80 rotate-6"></div>
+<!-- Embroidered Rooster Badge -->
+<div class="w-24 h-24 rounded-full p-1 bg-[#F9EFE4] border-2 border-dashed border-[#A63429] shadow-inner mb-4 flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="Detailed macro photo of an embroidered rooster badge with vibrant red comb and emerald green tail feathers on natural canvas background, textured yarn stitches" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNEC8LtKpfMv-L9aX5-g7ht--YHtALlJ--iyzFD4bk94C0x2Q7rihmTulEqy6BGvYWZ6KA9SAEjVfFsvExUvOVXZ21tHxRaYRf6Qki4Py78ylyyHU8QRtpEC8ZfBQQDOUj3hiGX5rFclHOkQn3pNhxo_tDpxjTZhhvQUQZIOTQxQ6J41jsULlnJmkAyxweJCJeMghtFprZx7oI0616FxkdM62E8Y7L90TJjCQBCXs"/>
+</div>
+<h4 class="font-heading font-extrabold text-lg text-denim leading-snug min-h-[50px] flex items-center">
+            I Had a Little Rooster
+          </h4>
+<p class="text-xs font-bold text-barnRed mt-1">Traditional</p>
+<div class="w-12 h-0.5 bg-[#E6DAC3] my-3"></div>
+<p class="text-xs font-semibold text-[#6E6050] tracking-wide">Pitch Match • Call &amp; Response</p>
+<button class="mt-4 w-full py-1.5 px-3 rounded-lg border border-dashed border-[#C4B79F] bg-[#FAF7F0] hover:bg-[#F2ECE0] text-[#715F49] text-xs font-bold flex items-center justify-center space-x-1 transition-colors" type="button">
+<span>★</span>
+<span>Verify exact version</span>
+</button>
+</div>
+</div>
+<!-- FOLDER 4: Over in the Meadow -->
+<div class="group relative flex flex-col transition-transform duration-300 hover:-translate-y-1.5 cursor-pointer">
+<!-- Colored Tab -->
+<div class="self-start -mb-1 ml-4 px-4 py-1.5 rounded-t-lg bg-[#537A59] text-white text-xs font-bold tracking-wider uppercase shadow-xs">
+          Kindergarten
+        </div>
+<!-- Folder Body -->
+<div class="bg-crispPaper rounded-2xl p-5 pt-6 shadow-polaroid border border-[#E8DEC9] flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute -top-3 right-5 w-8 h-4 masking-tape-blue opacity-80 -rotate-3"></div>
+<!-- Embroidered Bunny Badge -->
+<div class="w-24 h-24 rounded-full p-1 bg-[#EEF4EC] border-2 border-dashed border-[#537A59] shadow-inner mb-4 flex items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="Embroidered cloth badge of a cute brown field rabbit nestled in meadow flowers, needlecraft texture, detailed thread work, neutral warm classroom lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoLwDPishO-SwoXh6aNXtlT5qkOt752xuGhdRsWayfbB5hYJ53jFWwhvaUwIxQFolcgK22kaKlkmMCLHDEqn9s2Z9LdrCWLKaxvwb3WWtCYGPszmL5Qa_pDkRXCefYP1agWASFHBworpph_ATW5YaIgqcdX534fESl2W__mrDVKCmAczrQYyWY1wKxvk_2jFgKMZ1r8EOYPImQIejr2WqiKfbdLCTgv1pk7PfMAi4"/>
+</div>
+<h4 class="font-heading font-extrabold text-lg text-denim leading-snug min-h-[50px] flex items-center">
+            Over in the Meadow
+          </h4>
+<p class="text-xs font-bold text-barnRed mt-1">Kathy Reid-Naiman</p>
+<div class="w-12 h-0.5 bg-[#E6DAC3] my-3"></div>
+<p class="text-xs font-semibold text-[#6E6050] tracking-wide">Counting • Habitat Stories</p>
+<button class="mt-4 w-full py-1.5 px-3 rounded-lg border border-dashed border-[#C4B79F] bg-[#FAF7F0] hover:bg-[#F2ECE0] text-[#715F49] text-xs font-bold flex items-center justify-center space-x-1 transition-colors" type="button">
+<span>★</span>
+<span>Verify text and tune</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Solid Turned-Wood Ledge (The Bookshelf base) -->
+<div class="relative -mx-4 sm:-mx-8 mt-5 h-7 bg-gradient-to-r from-[#694220] via-[#946132] to-[#694220] border-t-2 border-[#B8854E] shadow-2xl flex items-center px-6">
+<div class="w-full h-1 bg-[#D6A062]/30 rounded-full"></div>
+</div>
+</div>
+<!-- Featured Song Activity Card (Resting directly below the wooden shelf) -->
+<div class="mt-6 relative bg-crispPaper rounded-2xl p-6 sm:p-8 shadow-polaroid border-2 border-dashed border-[#D2C5B0]">
+<!-- Decorative Corner Ribbon -->
+<div class="absolute -top-1 left-8 w-8 h-10 bg-barnRed rounded-b shadow-md flex items-center justify-center text-[#FDFBF7] font-bold text-xs pb-1">
+      ★
+    </div>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pl-0 sm:pl-10">
+<!-- Left side: Activity detail -->
+<div class="flex items-start space-x-5 max-w-3xl">
+<!-- Small circular badge -->
+<div class="hidden sm:flex w-16 h-16 rounded-full bg-[#FEF6DC] border-2 border-dashed border-[#D99A26] p-0.5 shrink-0 shadow-sm items-center justify-center">
+<img class="w-full h-full object-cover rounded-full" data-alt="Embroidered cloth portrait patch of a friendly Holstein cow face, textured textile weave, handcrafted studio lighting, warm soft tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRdSrCQvLYJ8MqUMnxtiQ24eOXcJkYxFZAC18bPjMMVW9azV_akDkkh4zHLQpYvW2xwjxLsIknQ4W8RBb9_nsXHIQncj8Hyn9A8ogQegNwZdGqRWZcjkvLDQMTEUNdlbpiJD4n71LWCtg4b_MuQTeVpmCVH72l5cm077uruscUfw35AsK3z43IGoxOwBuWG_27c2iIJCQR-k_kQlaZYV0rh1fPcPxOhHeFtw-dBmg"/>
+</div>
+<div class="space-y-2">
+<h4 class="font-heading font-extrabold text-xl sm:text-2xl text-ink">
+            Today’s activity
+          </h4>
+<p class="text-base text-[#473B2E] font-medium leading-relaxed">
+            Listen for the animal. Name it together. Copy its sound. Add its movement.
+          </p>
+<div class="pt-1 flex flex-wrap items-center gap-x-2 text-sm">
+<span class="font-extrabold text-barnRed">Movement choices:</span>
+<span class="text-[#5B4E3E]">standing</span>
+<span class="text-[#C4B79F]">•</span>
+<span class="text-[#5B4E3E]">seated</span>
+<span class="text-[#C4B79F]">•</span>
+<span class="text-[#5B4E3E]">gesture only</span>
+<span class="text-[#C4B79F]">•</span>
+<span class="text-[#5B4E3E]">watch and listen</span>
+</div>
+</div>
+</div>
+<!-- Right side: Clean outbound resources (Zero fake mock LMS players) -->
+<div class="flex flex-row lg:flex-col items-center lg:items-end gap-3 w-full lg:w-auto shrink-0 border-t lg:border-t-0 lg:border-l border-dashed border-[#DACFBB] pt-4 lg:pt-0 lg:pl-8">
+<a class="flex-1 lg:flex-none inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-full bg-[#F4EDE0] hover:bg-[#EAE0CF] text-ink font-bold text-sm border border-[#DACFBB] shadow-xs transition-all" href="https://open.spotify.com" rel="noopener noreferrer" target="_blank">
+<span class="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center text-xs">♪</span>
+<span>Lyrics &amp; chords</span>
+</a>
+<a class="flex-1 lg:flex-none inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-full bg-shelfIndigo hover:bg-midnight text-crispPaper font-bold text-sm shadow-tactile-indigo-btn transition-all" href="#activity-guide">
+<svg class="w-4 h-4 text-[#F3CB7A]" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Activity guide</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Verification Note Ribbon -->
+<div class="mt-4 flex items-center justify-center space-x-2 text-xs font-semibold text-[#73634F]">
+<svg class="w-4 h-4 text-forest" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" fill-rule="evenodd"></path>
+</svg>
+<span>Lyrics and chords are shown only after the exact version and recording source are confirmed.</span>
+</div>
+<!-- Compact Classroom Catalog Grid (Additional Kathy Reid-Naiman Recordings) -->
+<div class="mt-14 space-y-6">
+<div class="flex items-center justify-between border-b border-[#E8DEC9] pb-3">
+<div>
+<h3 class="font-heading font-bold text-2xl text-ink">More Songs from Kathy Reid-Naiman</h3>
+<p class="text-xs text-[#7A6B58] mt-0.5">Physical song cards for circle time, morning greeting, and transitions</p>
+</div>
+<span class="text-xs font-bold text-denim bg-crispPaper px-3 py-1.5 rounded-lg border border-[#DACFBB] shadow-xs">
+        Merriweather Records Archive
+      </span>
+</div>
+<!-- 3-Column Note Card Mosaic -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card A -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FEF4D5] text-[#865913] border border-[#ECCF7A]">
+            Daycare &amp; Preschool
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-04</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">Five Little Ducks</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Fingerplay, counting countdown &amp; mama duck call.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Math &amp; Rhyme</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+<!-- Card B -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#E6F3EA] text-forest border border-[#BBDBC4]">
+            Kindergarten
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-12</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">The Wheels on the Bus</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Whole-body movement, gross-motor circle imitation.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Gross Motor</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+<!-- Card C -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FCE8ED] text-[#A63429] border border-[#F3BDC9]">
+            Grade 1 &amp; Circle
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-09</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">Tickles and Tunes</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Steady pulse, rhythmic lap tapping, partner clapping.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Steady Beat</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+<!-- Card D -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#E6F3EA] text-forest border border-[#BBDBC4]">
+            Kindergarten
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-17</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">Tideo Steady-Beat</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Simple traditional folk step, pass-the-ring rhythm.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Folk Dance</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+<!-- Card E -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#FEF4D5] text-[#865913] border border-[#ECCF7A]">
+            Daycare Infant
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-02</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">Toe Tittley</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Gentle caregiver sensory rhyme, baby foot tickle.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Tactile Bond</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+<!-- Card F -->
+<div class="ruled-notebook rounded-xl p-5 shadow-paper-contact border border-[#E2D8C3] relative">
+<div class="flex items-start justify-between">
+<span class="px-2.5 py-0.5 rounded text-[11px] font-bold bg-[#F4EBE2] text-[#7E5634] border border-[#DFC9B5]">
+            Grade 2 PE
+          </span>
+<span class="text-xs font-mono font-bold text-[#A89882]">#KRN-21</span>
+</div>
+<h4 class="font-heading font-bold text-lg text-ink mt-3">Rhythm in the Shoes</h4>
+<p class="text-xs text-[#6B5B49] mt-1 font-medium">Syncopated stamping, tempo shifts &amp; balance freeze.</p>
+<div class="mt-4 pt-3 border-t border-dashed border-[#DACFBB] flex items-center justify-between">
+<span class="text-xs font-bold text-forest">Focus: Tempo Shift</span>
+<a class="text-xs font-bold text-denim hover:underline flex items-center" href="#">
+            Open Sheet <span class="ml-1">→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Jesse's Studio Chalkboard Note -->
+<div class="mt-12 bg-[#F2EDE2] rounded-2xl p-6 border border-dashed border-[#DACFBB] flex flex-col sm:flex-row items-center justify-between gap-4">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-full bg-forest text-white flex items-center justify-center font-bold text-sm shrink-0">
+        JN
+      </div>
+<div>
+<p class="text-sm font-bold text-ink">Need a custom arrangement or specific classroom key?</p>
+<p class="text-xs text-[#6F604E]">Jesse Naiman crafts audio arrangements and physical printables tailored for school boards.</p>
+</div>
+</div>
+<a class="shrink-0 inline-flex items-center px-4 py-2 bg-midnight text-[#F8F5EE] rounded-full text-xs font-bold tracking-normal shadow-sm hover:bg-[#163066] transition-colors" href="#contact">
+      Inquire for Resources →
+    </a>
+</div>
+</div></main>
+<!-- BEGIN: SiteFooter -->
+<!-- Split attribution on clean warm studio wall band -->
+<footer class="mt-16 bg-[#EDE7DA] border-t border-[#DFD7C7] py-8 px-6 lg:px-12 text-[#5D5344] font-sans text-xs">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+<!-- Attribution Credits -->
+<div class="space-y-1">
+<p class="font-bold text-ink">
+          Music: <span class="font-normal text-[#483C2C]">Kathy Reid-Naiman / Merriweather Records</span>
+</p>
+<p class="font-bold text-ink">
+          Creative Direction, Video, Art &amp; Web: <span class="font-normal text-[#483C2C]">Jesse Naiman</span>
+</p>
+</div>
+<!-- Copyright Notice & Tactile Philosophy -->
+<div class="text-center md:text-right">
+<p class="font-semibold text-ink">
+          © 2024 Old MacDonald Had a School
+        </p>
+<p class="text-[#756654] text-[11px] mt-0.5">
+          Built with care for early years educators · Zero parchment, strictly tactile.
+        </p>
+</div>
+</div>
+</footer>
+<!-- END: SiteFooter -->
+</body></html>
