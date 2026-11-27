@@ -346,16 +346,19 @@ export default async function SongsPage({
                 </span>
               </div>
               <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {kathyDbSheets.map((sheet) => (
-                  <Link
-                    key={sheet.id}
-                    href={`/songs/${sheet.id}`}
-                    className="flex items-center justify-between rounded-xl border border-border bg-studio-wall/60 px-3.5 py-2.5 text-xs font-bold text-ink-primary transition-colors hover:bg-studio-wall-warm"
-                  >
-                    <span className="truncate pr-2">{sheet.title}</span>
-                    <span className="shrink-0 text-primary">Sheet →</span>
-                  </Link>
-                ))}
+                {kathyDbSheets.map((sheet) => {
+                  const cleanTitle = sheet.title.replace(/^[-–•\s]+/, "").trim();
+                  return (
+                    <Link
+                      key={sheet.id}
+                      href={`/songs/${sheet.id}`}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-studio-wall/60 px-3.5 py-2.5 text-xs font-bold text-ink-primary transition-colors hover:bg-studio-wall-warm"
+                    >
+                      <span className="line-clamp-2 leading-snug">{cleanTitle}</span>
+                      <span className="shrink-0 text-primary">Sheet →</span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}

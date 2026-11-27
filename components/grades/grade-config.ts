@@ -72,7 +72,7 @@ export const GRADE_WORKSPACE_CONFIGS: Record<GradeKey, GradeWorkspaceConfig> = {
     teacherName: "Miss Maisy",
     learnerKey: "scout",
     learnerName: "Scout",
-    peekCompanions: ["scout", "puddles", "hopper"],
+    peekCompanions: ["scout", "maisy", "penny"],
     hex: "#6B9A7A",
     darkInk: false,
     headline: "Grow confidence through story, song, and sensation.",

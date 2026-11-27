@@ -236,17 +236,15 @@ export async function GradeHub({
                       <Image
                         src={CAST_ASSETS[companionKey].fullBody}
                         alt=""
-                        width={84}
-                        height={84}
+                        width={76}
+                        height={76}
                         aria-hidden
-                        className={`pointer-events-none absolute z-20 h-20 w-auto object-contain drop-shadow-lg transition-transform group-hover:scale-105 ${
-                          idx === 3 ? "bottom-2 right-2" : "top-2 right-2"
-                        }`}
+                        className="pointer-events-none absolute right-3 top-3 z-20 h-18 w-auto object-contain drop-shadow-lg transition-transform group-hover:scale-105"
                       />
                     )}
 
                     <div className="relative z-10">
-                      <div className="flex items-center justify-between gap-2 pr-14">
+                      <div className="flex flex-wrap items-center gap-2 pr-20">
                         <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-on-dark/80">
                           Path 0{idx + 1} · {item.subject}
                         </span>
@@ -255,7 +253,7 @@ export async function GradeHub({
                         </span>
                       </div>
 
-                      <h3 className="mt-3 pr-10 font-heading text-xl font-bold leading-snug text-ink-on-dark sm:text-2xl">
+                      <h3 className="mt-3 pr-18 font-heading text-xl font-bold leading-snug text-ink-on-dark sm:text-2xl">
                         {item.title}
                       </h3>
 
@@ -271,8 +269,8 @@ export async function GradeHub({
                       </p>
                     </div>
 
-                    <div className="relative z-10 mt-5 flex items-center justify-between border-t border-white/15 pt-3 text-xs font-bold">
-                      <span className="truncate pr-3 text-ink-on-dark/80">{item.focus}</span>
+                    <div className="relative z-10 mt-5 flex items-end justify-between gap-4 border-t border-white/15 pt-3 text-xs font-bold">
+                      <span className="line-clamp-2 leading-snug text-ink-on-dark/85">{item.focus}</span>
                       <span className="shrink-0 uppercase tracking-wider text-ink-on-dark group-hover:underline">
                         View Path →
                       </span>
