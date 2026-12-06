@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "old_macdonald_had_a_school",
+  "project_id": "80a1e40f-77d0-4c65-90cc-ba0aba3e03e2"
+}
