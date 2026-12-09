@@ -94,14 +94,16 @@ export default async function SongsPage({
                   href={`/songs?grade=${g.key}&folder=${activeFolder.id}`}
                   aria-current={isSelected ? "page" : undefined}
                   style={{ backgroundColor: g.hex }}
-                  className={`felt-stitch-card relative flex items-center gap-2 rounded-xl border border-black/20 px-4 py-2 text-xs font-extrabold tracking-wide transition-transform ${
-                    g.darkInk ? "text-ink-primary" : "text-paper-note"
-                  } ${isSelected ? "-translate-y-1 ring-2 ring-paper-note shadow-lg py-2.5" : "opacity-95 hover:-translate-y-0.5"}`}
+                  className={`felt-stitch-card relative flex items-center gap-2 rounded-xl border border-[#0b1117]/25 px-4 py-2 text-xs font-extrabold tracking-wide text-[#0b1117] transition-transform ${
+                    isSelected
+                      ? "-translate-y-1 ring-2 ring-paper-note shadow-lg py-2.5"
+                      : "opacity-95 hover:-translate-y-0.5"
+                  }`}
                 >
-                  <span className="felt-stitch-inner" aria-hidden />
+                  <span className="felt-stitch-inner-dark" aria-hidden />
                   <span className="relative z-10">{g.label}</span>
                   {isSelected && (
-                    <span className="relative z-10 rounded bg-paper-note px-1.5 py-0.5 text-[9px] font-black uppercase text-ink-primary">
+                    <span className="relative z-10 rounded-full bg-[#102846] px-2 py-0.5 text-[9px] font-black uppercase text-paper-note">
                       Active
                     </span>
                   )}
@@ -119,8 +121,8 @@ export default async function SongsPage({
                 Choose a song for today
               </h1>
             </div>
-            <p className="text-xs text-ink-on-dark/75">
-              Standing linen song folders resting on the classroom oak ledge
+            <p className="text-xs font-semibold text-[#dbe6f7]">
+              Select a folder for circle actions, audio links, and the matching guide
             </p>
           </div>
 
@@ -209,12 +211,12 @@ export default async function SongsPage({
                 />
                 <div>
                   <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary">
-                    Classroom Companion
+                    Classroom Focus
                   </p>
                   <p className="font-heading text-sm font-bold text-ink-primary">
-                    {activeFolder.learnerName} ({activeFolder.gradeLabel})
+                    {activeFolder.gradeLabel}
                   </p>
-                  <p className="text-xs text-ink-secondary">Active circle partner</p>
+                  <p className="text-xs text-ink-secondary">{activeFolder.album}</p>
                 </div>
               </div>
             </div>
@@ -266,10 +268,11 @@ export default async function SongsPage({
           </PinnedCottonNote>
         </section>
 
-        {/* SEAMLESS OAK-FRAMED CORK REPERTOIRE BOARD */}
+        {/* DARK PINE CHALKBOARD FELT REPERTOIRE BOARD */}
         <InsetCorkPanel
-          title="• More Songs from the Farm School Repertoire •"
-          subtitle="Curated early-years recordings and classroom song activities by Kathy Reid-Naiman (Merriweather Records)"
+          title="Classroom Song Repertoire"
+          subtitle="Curated early-years recordings and circle activities by Kathy Reid-Naiman (Merriweather Records)"
+          badgeText={`${curatedSongs.length} Songs`}
         >
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {curatedSongs.map((song, index) => (
@@ -282,9 +285,7 @@ export default async function SongsPage({
                   <div className="flex items-center justify-between gap-2">
                     <span
                       style={{ backgroundColor: song.hex }}
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                        song.darkInk ? "text-ink-primary" : "text-paper-note"
-                      }`}
+                      className="rounded-full border border-[#0b1117]/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0b1117]"
                     >
                       • {song.gradeLabel} · {song.durationLabel}
                     </span>
@@ -293,12 +294,22 @@ export default async function SongsPage({
                     </span>
                   </div>
 
-                  <p className="mt-3 text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary">
-                    Track {String(index + 1).padStart(2, "0")} · {song.leadTeacher}
-                  </p>
-                  <h3 className="mt-1 font-heading text-lg font-bold leading-snug text-ink-primary">
-                    {song.title}
-                  </h3>
+                  <div className="mt-3 flex items-center gap-2.5">
+                    <CharacterFacePatch
+                      character={song.teacherKey}
+                      shape="circle"
+                      size={32}
+                      className="size-8 shrink-0"
+                    />
+                    <div>
+                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary">
+                        Track {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="font-heading text-lg font-bold leading-snug text-ink-primary">
+                        {song.title}
+                      </h3>
+                    </div>
+                  </div>
                   <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                     {song.cueSummary}
                   </p>
@@ -336,26 +347,28 @@ export default async function SongsPage({
           </div>
 
           {kathyDbSheets.length > 0 && (
-            <div className="mt-7 rounded-2xl bg-paper-note/95 p-5 shadow-md">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
+            <div className="mt-7 rounded-2xl border border-[#bcae96] bg-[#ece3d3] p-5 shadow-md">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#c5b69d] pb-3">
                 <h3 className="font-heading text-lg font-bold text-ink-primary">
                   On-Site Lyric &amp; Chord Teaching Sheets
                 </h3>
-                <span className="text-xs font-semibold text-ink-secondary">
+                <span className="text-xs font-bold text-ink-secondary">
                   Documented Merriweather classroom sheets
                 </span>
               </div>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {kathyDbSheets.map((sheet) => {
                   const cleanTitle = sheet.title.replace(/^[-–•\s]+/, "").trim();
                   return (
                     <Link
                       key={sheet.id}
                       href={`/songs/${sheet.id}`}
-                      className="flex items-center justify-between gap-2 rounded-xl border border-border bg-studio-wall/60 px-3.5 py-2.5 text-xs font-bold text-ink-primary transition-colors hover:bg-studio-wall-warm"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-ink-primary/25 bg-paper-note px-3.5 py-3 text-xs font-bold text-ink-primary shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-sm"
                     >
-                      <span className="line-clamp-2 leading-snug">{cleanTitle}</span>
-                      <span className="shrink-0 text-primary">Sheet →</span>
+                      <span className="line-clamp-2 leading-snug text-ink-primary">{cleanTitle}</span>
+                      <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-extrabold text-primary">
+                        Sheet →
+                      </span>
                     </Link>
                   );
                 })}

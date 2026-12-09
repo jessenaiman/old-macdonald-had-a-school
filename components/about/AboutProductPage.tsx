@@ -8,68 +8,68 @@ import {
   PinnedCottonNote,
 } from "@/components/working-wall/TactileClassroomPrimitives";
 
-interface StaffMember {
+interface GuideRoomEntry {
   readonly key: CastCharacterKey;
-  readonly name: string;
-  readonly role: string;
+  readonly heading: string;
+  readonly subtitle: string;
   readonly hex: string;
   readonly pinColor: string;
 }
 
-const FARM_SCHOOL_TEACHERS: readonly StaffMember[] = [
+const FARM_SCHOOL_ROOMS: readonly GuideRoomEntry[] = [
   {
     key: "miss-puddles",
-    name: "Miss Puddles",
-    role: "Daycare · Movement & Early SEL",
+    heading: "Daycare",
+    subtitle: "Movement & Early SEL",
     hex: "#F6AF32",
     pinColor: "#e0981e",
   },
   {
     key: "miss-maisy",
-    name: "Miss Maisy",
-    role: "Preschool · Community & Care",
+    heading: "Preschool",
+    subtitle: "Community & Care",
     hex: "#6B9A7A",
     pinColor: "#4b7458",
   },
   {
     key: "old-macdonald",
-    name: "Old MacDonald",
-    role: "Kindergarten · Headmaster & Song",
+    heading: "Kindergarten",
+    subtitle: "Circle Song & Community",
     hex: "#B87A4A",
     pinColor: "#a63429",
   },
   {
     key: "mr-rusty",
-    name: "Mr Rusty",
-    role: "Kindergarten Music · Rhythm & Dance",
+    heading: "Kindergarten Music",
+    subtitle: "Rhythm & Dance",
     hex: "#3589C4",
     pinColor: "#286899",
   },
   {
     key: "miss-hayley",
-    name: "Miss Hayley",
-    role: "Grade 1 · Literacy, Music & Drama",
+    heading: "Grade 1",
+    subtitle: "Literacy, Music & Drama",
     hex: "#D95C86",
     pinColor: "#b8436c",
   },
   {
     key: "mr-maisy",
-    name: "Mr Maisy",
-    role: "Grade 2 · Health & Collaborative Play",
+    heading: "Grade 2",
+    subtitle: "Health & Collaborative Play",
     hex: "#C45D62",
     pinColor: "#a63429",
   },
   {
     key: "mr-sam",
-    name: "Mr Sam",
-    role: "Whole School · Math & Building",
+    heading: "Math & Building",
+    subtitle: "Whole School",
     hex: "#2A9A9A",
     pinColor: "#1f7878",
   },
   {
     key: "mr-puddles",
-    name: "Mr Puddles",
-    role: "Whole School · Science & Visual Arts",
+    heading: "Science & Arts",
+    subtitle: "Whole School",
     hex: "#5367B5",
     pinColor: "#3e4f94",
   },
@@ -80,10 +80,10 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
 
   return (
     <div className="surface-studio-linen flex flex-1 flex-col">
-      {/* 1. DEEP WOVEN INDIGO-DENIM HERO BANNER WITH BARN SCHOOLHOUSE DIORAMA (Screen 5 v4) */}
+      {/* 1. DEEP WOVEN INDIGO-DENIM HERO BANNER WITH BARN SCHOOLHOUSE DIORAMA */}
       <section
         aria-labelledby="about-hero-heading"
-        className="surface-denim-shelf relative border-b-4 border-cork-frame-wood py-10 sm:py-14"
+        className="surface-denim-shelf relative border-b-4 border-primary py-10 sm:py-14"
       >
         <span
           aria-hidden
@@ -111,12 +111,12 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
             </p>
 
             <p className="font-hand pt-1 text-xl text-ink-chalk-gold sm:text-2xl">
-              Handcrafted Felt Characters &nbsp;·&nbsp; Morning Circle Songs &nbsp;·&nbsp; Zero-Distraction Art
+              Familiar Songs &nbsp;·&nbsp; Circle Time Guides &nbsp;·&nbsp; Printable Classroom Sheets
             </p>
           </div>
 
           <div className="flex flex-col gap-2.5">
-            <div className="overflow-hidden rounded-2xl border-[8px] border-cork-frame-wood bg-midnight-studio shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border-4 border-paper-note bg-midnight-studio shadow-2xl">
               <Image
                 src={barnScene.publicPath}
                 alt={barnScene.alt}
@@ -129,7 +129,7 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
 
             <div className="flex items-center justify-between rounded-xl bg-paper-note px-4 py-2 text-ink-primary shadow-md">
               <span className="font-hand text-lg font-bold">
-                Old MacDonald&apos;s Farm Schoolhouse · Handcrafted Studio Set
+                Old MacDonald&apos;s Farm Schoolhouse
               </span>
               <span className="size-3 rounded-full bg-cta-barn shadow-xs" aria-hidden />
             </div>
@@ -142,8 +142,8 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
         <section aria-labelledby="bridge-story-heading" className="mx-auto w-full max-w-4xl">
           <PinnedCottonNote fastener="tape" className="p-7 sm:p-11">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-secondary">
-              <span>• • • Section Register 02 • • •</span>
-              <span>Portfolio Storybook Folio</span>
+              <span>About the Project</span>
+              <span>Music &amp; Visual Storytelling</span>
             </div>
 
             <h2
@@ -179,7 +179,7 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
                 />
               </div>
               <span className="font-hand text-base text-thread-red">
-                — unbroken red thread · from song to story —
+                — songs carried from circle time into classroom play —
               </span>
             </div>
 
@@ -244,42 +244,45 @@ export function AboutProductPage({ story }: { story?: ReactNode }) {
           </PinnedCottonNote>
         </section>
 
-        {/* 3. BOTTOM RECESSED OAK-FRAMED SEAMLESS CORK STRIP: ALL 8 REGISTER 02 TEACHERS */}
-        <InsetCorkPanel
-          title="MEET OUR FARM SCHOOL TEACHERS"
-          subtitle="Eight Hue Families, One School Family · Exact Register 02 Canon"
-        >
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
-            {FARM_SCHOOL_TEACHERS.map((teacher) => (
-              <div
-                key={teacher.key}
-                className="note-cotton relative flex flex-col items-center rounded-xl p-3.5 pt-5 text-center"
-              >
-                <span
-                  aria-hidden
-                  style={{ backgroundColor: teacher.pinColor }}
-                  className="absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full shadow-xs ring-1 ring-black/20"
-                />
-                <span
-                  aria-hidden
-                  style={{ backgroundColor: teacher.hex }}
-                  className="mb-3 h-1.5 w-full rounded-full"
-                />
-                <CharacterMedallion
-                  character={teacher.key}
-                  size={76}
-                  className="size-18"
-                />
-                <h3 className="mt-2.5 font-heading text-xs font-bold text-ink-primary sm:text-[13px]">
-                  {teacher.name}
-                </h3>
-                <p className="mt-1 text-[10px] leading-snug text-ink-secondary">
-                  {teacher.role}
-                </p>
-              </div>
-            ))}
-          </div>
-        </InsetCorkPanel>
+        {/* 3. DARK PINE PINBOARD: 8 VISUAL CLASSROOM GUIDES */}
+        <section id="farm-school-teachers" aria-label="Visual classroom guides">
+          <InsetCorkPanel
+            title="Visual Guides Across Every Room"
+            subtitle="Every age room and subject area carries its own illustrated companion and felt color"
+            badgeText="8 Classroom Rooms"
+          >
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
+              {FARM_SCHOOL_ROOMS.map((room) => (
+                <div
+                  key={room.key}
+                  className="note-cotton relative flex flex-col items-center rounded-xl p-3.5 pt-5 text-center"
+                >
+                  <span
+                    aria-hidden
+                    style={{ backgroundColor: room.pinColor }}
+                    className="absolute -top-2 left-1/2 size-3.5 -translate-x-1/2 rounded-full shadow-xs ring-1 ring-black/20"
+                  />
+                  <span
+                    aria-hidden
+                    style={{ backgroundColor: room.hex }}
+                    className="mb-3 h-1.5 w-full rounded-full"
+                  />
+                  <CharacterMedallion
+                    character={room.key}
+                    size={76}
+                    className="size-18"
+                  />
+                  <h3 className="mt-2.5 font-heading text-xs font-bold text-ink-primary sm:text-[13px]">
+                    {room.heading}
+                  </h3>
+                  <p className="mt-1 text-[10px] leading-snug text-ink-secondary">
+                    {room.subtitle}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </InsetCorkPanel>
+        </section>
 
         {/* 4. QUIET LEGAL & CONTACT NOTES (MDX) */}
         {story && (

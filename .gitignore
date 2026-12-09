@@ -18,6 +18,7 @@ __pycache__/
 *.py[cod]
 .tmp-*
 .spill.json
+.spill-archive/
 
 # Windows reserved device names that appear as phantom untracked files
 NUL
@@ -33,3 +34,4 @@ $null
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+.agents/mcp_config.json

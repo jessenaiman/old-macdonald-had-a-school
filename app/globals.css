@@ -7,40 +7,37 @@
 @source "../mdx-components.tsx";
 
 /*
- * Old MacDonald Had a School — Classroom Board v1 (Stitch v4 + DESIGN.md)
+ * Old MacDonald Had a School — Classroom Board v2 (Stitch Mashup + DESIGN.md)
  *
- * Exported from /home/jesse/main-vault/Creative/Design/DESIGN.md via:
- *   npx @google/design.md export --format css-tailwind
- *
- * Non-negotiable rules:
- * - Zero parchment anywhere; sunlit studio linen (#F7F3EB) + crisp matte cotton (#FDFBF7).
- * - Recessed warm-oak (#7E5634) inset natural cork (#B98856) inside framed boards only.
- * - Zero hue drift on all 16 Register 02 teacher & paired learner colors.
- * - Single sunlit classroom visual mode (no next-themes / dark-mode inversion).
+ * Aesthetic rules:
+ * - Sunlit studio linen (#F7F3EB), heathered oatmeal felt (#EAE3D5), crisp cream paper (#FDFBF7).
+ * - Dark pine chalkboard felt (#1E3A2F) for recessed working wall boards (zero yellowish cork, zero parchment).
+ * - Preserves all 16 exact Register 02 staff & paired student colors.
+ * - Single sunlit classroom visual mode across every page.
  */
 
 @theme {
   --spacing: 0.25rem;
   --color-primary: #183b63;
-  --color-secondary: #23593f;
+  --color-secondary: #1e3a2f;
   --color-studio-wall: #f7f3eb;
-  --color-studio-wall-warm: #efe9dc;
+  --color-studio-wall-warm: #eae3d5;
   --color-paper-note: #fdfbf7;
   --color-paper-ruled-line: #dce3ec;
   --color-denim-indigo-deep: #102846;
   --color-chalkboard-green: #1e3a2f;
   --color-midnight-studio: #0d2045;
-  --color-cork-inset-base: #b98856;
-  --color-cork-frame-wood: #7e5634;
-  --color-wood-ledge: #a8743e;
+  --color-cork-inset-base: #1e3a2f;
+  --color-cork-frame-wood: #1e3a2f;
+  --color-wood-ledge: #7e5634;
   --color-sticky-yellow: #f6df87;
   --color-tape-blue: #3b6fa0;
-  --color-thread-red: #c93e2f;
+  --color-thread-red: #9f352e;
   --color-ink-primary: #17202a;
   --color-ink-secondary: #475464;
   --color-ink-on-dark: #f8f5ee;
   --color-ink-chalk-gold: #f2c76e;
-  --color-cta-barn: #a63429;
+  --color-cta-barn: #9f352e;
   --color-cast-old-macdonald: #b87a4a;
   --color-cast-miss-puddles: #f6af32;
   --color-cast-mr-rusty: #3589c4;
@@ -102,16 +99,16 @@
   --popover-foreground: #17202a;
   --primary: #183b63;
   --primary-foreground: #f8f5ee;
-  --secondary: #23593f;
+  --secondary: #1e3a2f;
   --secondary-foreground: #f8f5ee;
-  --muted: #efe9dc;
+  --muted: #eae3d5;
   --muted-foreground: #475464;
   --accent: #f2c76e;
   --accent-foreground: #17202a;
-  --destructive: #a63429;
+  --destructive: #9f352e;
   --destructive-foreground: #f8f5ee;
-  --border: #d5c7b0;
-  --input: #b98856;
+  --border: #d7cbb8;
+  --input: #1e3a2f;
   --ring: #183b63;
 
   --brand-navy: #102846;
@@ -289,29 +286,58 @@
     color: #f8f5ee;
   }
 
+  .surface-pine-board,
   .surface-oak-cork {
     position: relative;
-    border: 8px solid #7e5634;
+    border: 3px dashed rgba(248, 245, 238, 0.24);
+    outline: 6px solid #1e3a2f;
     border-radius: 18px;
-    background-color: #b98856;
-    background-image: var(--v3-natural-cork);
+    background-color: #1e3a2f;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+      var(--v3-wool-felt);
     background-repeat: repeat;
-    background-size: 360px;
-    color: #17202a;
+    background-size: 14px 14px, 280px;
+    background-blend-mode: overlay, soft-light;
+    color: #f8f5ee;
     box-shadow:
-      inset 0 3px 10px rgba(34, 20, 8, 0.34),
-      0 12px 28px -8px rgba(16, 28, 44, 0.26);
+      inset 0 2px 10px rgba(8, 18, 14, 0.4),
+      0 14px 32px -8px rgba(16, 28, 44, 0.24);
+  }
+
+  .surface-oatmeal-felt {
+    background-color: #eae3d5;
+    background-image:
+      linear-gradient(180deg, rgba(247, 243, 235, 0.42) 0%, rgba(234, 227, 213, 0.25) 100%),
+      var(--v3-wool-felt);
+    background-repeat: repeat;
+    background-size: auto, 280px;
+    background-blend-mode: normal, soft-light;
+    color: #17202a;
+  }
+
+  .notebook-lined-sheet {
+    position: relative;
+    background-color: #fdfbf7;
+    background-image: linear-gradient(to bottom, transparent 31px, #cbd6e4 32px);
+    background-size: 100% 32px;
+    color: #17202a;
+    border: 1px solid #d7cbb8;
+    border-radius: 14px;
+    box-shadow:
+      0 12px 26px -8px rgba(16, 32, 54, 0.14),
+      0 3px 8px -2px rgba(16, 32, 54, 0.08);
   }
 
   .note-cotton {
     position: relative;
     background-color: #fdfbf7;
     color: #17202a;
-    border: 1px solid rgba(126, 86, 52, 0.16);
-    border-radius: 10px 10px 18px 10px;
+    border: 1px solid rgba(24, 59, 99, 0.14);
+    border-radius: 12px 12px 16px 12px;
     box-shadow:
-      0 10px 24px -6px rgba(16, 32, 54, 0.18),
-      0 3px 7px -2px rgba(16, 32, 54, 0.1);
+      0 10px 24px -6px rgba(16, 32, 54, 0.14),
+      0 3px 7px -2px rgba(16, 32, 54, 0.08);
   }
 
   .note-cotton-curl::after {
@@ -334,7 +360,7 @@
     background-size: 260px;
     background-blend-mode: soft-light;
     box-shadow:
-      0 8px 20px -6px rgba(13, 28, 48, 0.32),
+      0 8px 20px -6px rgba(13, 28, 48, 0.28),
       inset 0 1px 0 rgba(255, 255, 255, 0.28);
   }
 
@@ -344,6 +370,41 @@
     inset: 6px;
     border: 1.5px dashed rgba(253, 251, 247, 0.65);
     border-radius: inherit;
+  }
+
+  .felt-stitch-inner-dark {
+    pointer-events: none;
+    position: absolute;
+    inset: 4px;
+    border: 1.5px dashed rgba(11, 17, 23, 0.34);
+    border-radius: inherit;
+  }
+
+  /* Varied authentic paper stocks for Subject pinboard notes (all >= 12:1 contrast with #17202A) */
+  .note-paper-lined {
+    background-color: #fdfbf7;
+    background-image: linear-gradient(to bottom, transparent 27px, #dce4ef 28px);
+    background-size: 100% 28px;
+  }
+
+  .note-paper-grid {
+    background-color: #f9fcfe;
+    background-image:
+      linear-gradient(to right, rgba(164, 189, 214, 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(164, 189, 214, 0.28) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .note-paper-sage {
+    background-color: #f3f8f4;
+  }
+
+  .note-paper-rose {
+    background-color: #fdf5f7;
+  }
+
+  .note-paper-warm {
+    background-color: #fbf5e8;
   }
 
   .chalkboard-rail {
@@ -365,31 +426,31 @@
     border-radius: 16px;
   }
 
-  /* Grade routing tokens */
+  /* Grade routing tokens (Unified #0B1117 ink directly over dyed Register 02 felt: >= 4.60:1 WCAG AA) */
   [data-grade="daycare"] {
     --grade-color: #f6af32;
     --grade-edge: #c98a18;
-    --grade-ink: #17202a;
+    --grade-ink: #0b1117;
   }
   [data-grade="pre-school"] {
     --grade-color: #6b9a7a;
     --grade-edge: #4b7458;
-    --grade-ink: #17202a;
+    --grade-ink: #0b1117;
   }
   [data-grade="kindergarten"] {
     --grade-color: #b87a4a;
     --grade-edge: #8e5930;
-    --grade-ink: #fdfbf7;
+    --grade-ink: #0b1117;
   }
   [data-grade="grade-one"] {
     --grade-color: #d95c86;
     --grade-edge: #ad3f65;
-    --grade-ink: #fdfbf7;
+    --grade-ink: #0b1117;
   }
   [data-grade="grade-two"] {
     --grade-color: #c45d62;
     --grade-edge: #9b4045;
-    --grade-ink: #fdfbf7;
+    --grade-ink: #0b1117;
   }
 
   /* Backward-compatible aliases mapped cleanly onto Stitch v4 studio materials */

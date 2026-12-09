@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Merriweather, Nunito_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { WEB_ASSETS } from "@/lib/assets";
 import { SiteFooter } from "../components/SiteFooter";
@@ -7,16 +7,14 @@ import { SiteHeader } from "../components/SiteHeader";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
-const bodyFont = Nunito({
+const bodyFont = Nunito_Sans({
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
   variable: "--font-farm-body",
   display: "swap",
 });
 
-const displayFont = Fraunces({
+const displayFont = Merriweather({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
   variable: "--font-farm-display",
   display: "swap",
 });

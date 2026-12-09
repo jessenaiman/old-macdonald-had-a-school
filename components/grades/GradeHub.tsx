@@ -5,7 +5,7 @@ import { CAST_ASSETS } from "@/lib/assets";
 import { getAllLessons } from "@/lib/content";
 import { gradeKeysForLabel, lessonHref, type GradeKey } from "@/lib/grade-routes";
 import {
-  BookEdgeGradeTabs,
+  CharacterFacePatch,
   CharacterMedallion,
   InsetCorkPanel,
   PinnedCottonNote,
@@ -48,10 +48,25 @@ export async function GradeHub({
 
   return (
     <div className="surface-studio-linen flex flex-1 flex-col" data-grade={grade}>
-      <BookEdgeGradeTabs
-        activeGrade={grade}
-        roomLabel={`${config.roomCode} · ${config.teacherName} · ${config.academicLead}`}
-      />
+      <div className="border-b border-border bg-paper-note/80 py-2.5">
+        <div className="mx-auto flex w-full max-w-[1360px] flex-wrap items-center justify-between gap-2 px-4 text-xs font-semibold text-ink-secondary sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <span
+              className="size-2.5 rounded-full"
+              style={{ backgroundColor: config.hex }}
+              aria-hidden
+            />
+            <strong className="font-heading text-sm text-ink-primary">
+              {config.roomCode} · {config.gradeLabel} Room
+            </strong>
+          </div>
+          <span className="inline-flex items-center gap-2">
+            <CharacterFacePatch character={config.teacherKey} shape="circle" size={22} className="size-5.5" />
+            <CharacterFacePatch character={config.learnerKey} shape="circle" size={22} className="size-5.5" />
+            <span>{config.academicLead}</span>
+          </span>
+        </div>
+      </div>
 
       <div className="mx-auto flex w-full max-w-[1360px] flex-col items-start gap-8 px-4 py-8 sm:px-6 lg:flex-row lg:px-8">
         {/* LEFT CHALKBOARD PINE VERTICAL RAIL */}
@@ -70,8 +85,8 @@ export async function GradeHub({
                 <CharacterMedallion character={config.teacherKey} size={80} className="size-20" />
               </div>
               <h2 className="font-heading text-xl font-bold text-ink-on-dark">{config.gradeLabel}</h2>
-              <p className="mt-0.5 text-xs font-semibold text-ink-on-dark/80">
-                {config.teacherName}
+              <p className="mt-0.5 text-xs font-semibold text-ink-on-dark/85">
+                {config.roomCode}
                 {config.ageBadge ? ` · ${config.ageBadge}` : ""}
               </p>
               <span className="mt-2 rounded-full bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-ink-chalk-gold">
@@ -79,8 +94,8 @@ export async function GradeHub({
               </span>
             </div>
 
-            <p className="mt-4 px-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-on-dark/60">
-              {config.gradeLabel} Wall
+            <p className="mt-4 px-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-on-dark/80">
+              {config.gradeLabel} Room
             </p>
             <nav className="mt-2 flex flex-col gap-1" aria-label={`${config.gradeLabel} sections`}>
               {[
@@ -133,7 +148,7 @@ export async function GradeHub({
               <div className="flex flex-col items-start gap-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-studio-wall-warm px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-primary">
-                    Classroom Working Wall
+                    Morning Circle Overview
                   </span>
                   {config.ageBadge && (
                     <span className="rounded-md border border-border bg-paper-note px-2.5 py-1 text-[11px] font-bold text-ink-secondary">
@@ -159,7 +174,7 @@ export async function GradeHub({
                   </Link>
                   <a
                     href="#learning-paths"
-                    className="inline-flex min-h-11 items-center rounded-xl border border-cork-frame-wood/30 bg-studio-wall px-5 py-2.5 text-sm font-bold text-ink-primary transition-colors hover:bg-studio-wall-warm"
+                    className="inline-flex min-h-11 items-center rounded-xl border border-border bg-studio-wall px-5 py-2.5 text-sm font-bold text-ink-primary transition-colors hover:bg-studio-wall-warm"
                   >
                     Browse Learning Paths
                   </a>
@@ -171,8 +186,8 @@ export async function GradeHub({
                     Kathy Reid-Naiman Audio
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-cork-frame-wood" aria-hidden />
-                    Co-Learner: {config.learnerName}
+                    <Sparkles className="size-3.5 text-primary" aria-hidden />
+                    {config.academicLead}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <BookOpen className="size-3.5 text-primary" aria-hidden />
@@ -181,11 +196,11 @@ export async function GradeHub({
                 </div>
               </div>
 
-              {/* Lead Teacher Full-Body Studio Cutout */}
+              {/* Grade Host Full-Body Cutout */}
               <div className="relative mx-auto flex size-52 items-center justify-center rounded-full bg-studio-wall-warm/85 p-4 shadow-inner sm:size-60">
                 <Image
                   src={CAST_ASSETS[config.teacherKey].fullBody}
-                  alt={`${config.teacherName} welcoming teachers to ${config.gradeLabel}`}
+                  alt={`${config.gradeLabel} illustrated character`}
                   width={240}
                   height={240}
                   className="max-h-52 w-auto object-contain drop-shadow-md"
@@ -315,7 +330,10 @@ export async function GradeHub({
 
           {/* BOTTOM RECESSED OAK-FRAMED SEAMLESS CORK TEACHER'S DAILY BOARD */}
           <div id="daily-board">
-            <InsetCorkPanel title={`• ${config.gradeLabel.toUpperCase()} TEACHER'S DAILY BOARD •`}>
+            <InsetCorkPanel
+              title={`${config.gradeLabel} Teacher's Daily Board`}
+              subtitle="Song audio, circle prep, and a note from your room lead"
+            >
               <div className="grid gap-5 md:grid-cols-3">
                 {/* Note 1: This Week's Song */}
                 <PinnedCottonNote fastener="pushpin-blue" className="flex flex-col justify-between">
@@ -356,7 +374,7 @@ export async function GradeHub({
                 {/* Note 2: Before Circle Checklist */}
                 <PinnedCottonNote fastener="pushpin-green" className="flex flex-col justify-between">
                   <div>
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-cork-frame-wood">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-secondary">
                       Before Morning Circle
                     </p>
                     <h3 className="mt-2 font-heading text-xl font-bold text-ink-primary">
@@ -376,20 +394,28 @@ export async function GradeHub({
                   </p>
                 </PinnedCottonNote>
 
-                {/* Note 3: From the Teacher */}
+                {/* Note 3: Circle Teaching Tip */}
                 <PinnedCottonNote fastener="pushpin-red" className="flex flex-col justify-between">
                   <div>
-                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary">
-                      A Note From {config.teacherName}
-                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary">
+                        Circle Teaching Tip
+                      </p>
+                      <CharacterFacePatch
+                        character={config.teacherKey}
+                        shape="circle"
+                        size={28}
+                        className="size-7"
+                      />
+                    </div>
                     <blockquote className="mt-4 text-center font-heading text-lg italic leading-relaxed text-ink-primary">
                       &ldquo;{config.teacherNoteQuote}&rdquo;
                     </blockquote>
                   </div>
                   <div className="mt-4 border-t border-border pt-2.5 text-right">
-                    <p className="text-xs font-extrabold text-secondary">{config.teacherName}</p>
+                    <p className="text-xs font-extrabold text-secondary">{config.gradeLabel} Guide</p>
                     <p className="text-[11px] text-ink-secondary">
-                      {config.gradeLabel} Room · Old MacDonald&apos;s Farm School
+                      {config.roomCode} · Morning Circle Practice
                     </p>
                   </div>
                 </PinnedCottonNote>

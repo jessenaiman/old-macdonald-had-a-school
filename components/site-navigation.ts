@@ -28,7 +28,7 @@ export interface TeacherGradeItem {
  * - Daycare: Miss Puddles (#F6AF32) + Penny (#F9CB7A) — no conflicting age range
  * - Preschool: Miss Maisy (#6B9A7A) + Scout (#8DCAA8)
  * - Kindergarten: Old MacDonald (#B87A4A) + Maisy (#E8C8A0) (Mr Rusty co-leading K Music)
- * - Grade 1: Miss Hayley (#D95C86) + Puddles (#8F9CCF)
+ * - Grade 1: Miss Hayley (#D95C86) + Whiskers (#E695B0)
  * - Grade 2: Mr Maisy (#C45D62) + Hopper (#E66C71)
  */
 export const TEACHER_GRADE_ITEMS: readonly TeacherGradeItem[] = [
@@ -74,8 +74,8 @@ export const TEACHER_GRADE_ITEMS: readonly TeacherGradeItem[] = [
     href: "/grade/grade-one",
     teacherKey: "miss-hayley",
     teacherName: "Miss Hayley",
-    learnerKey: "puddles",
-    learnerName: "Puddles",
+    learnerKey: "whiskers",
+    learnerName: "Whiskers",
     hex: "#D95C86",
     darkInk: false,
     focusSummary: "Literacy, story voice, music & expressive movement",

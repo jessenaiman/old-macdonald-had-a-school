@@ -62,7 +62,7 @@ const GRADE_MAP: Record<
     gradeKey: "grade-one",
     gradeLabel: "Grade 1",
     teacherKey: "miss-hayley",
-    learnerKey: "puddles",
+    learnerKey: "whiskers",
     hex: "#D95C86",
     darkInk: false,
   },
@@ -107,7 +107,7 @@ const SONG_ENRICHMENT: Record<
   "The Truck Song": {
     album: "Zoom, Zoom Cuddle and Croon",
     durationLabel: "12 min",
-    cueSummary: "Big steering-wheel turns, joyful horn cues, and steady coordination with Miss Puddles.",
+    cueSummary: "Big steering-wheel turns, joyful horn cues, and steady shared movement.",
     lessonHref: "/grade/daycare/september-caregiver-road-routine",
   },
   "Hand Washing Song": {
@@ -252,8 +252,8 @@ export const SONGBOOK_SHELF_FOLDERS: readonly StandingShelfFolder[] = [
     gradeKey: "grade-one",
     gradeLabel: "Grade 1",
     teacherKey: "miss-hayley",
-    learnerKey: "puddles",
-    learnerName: "Puddles",
+    learnerKey: "whiskers",
+    learnerName: "Whiskers",
     hex: "#D95C86",
     album: "Tickles and Tunes",
     durationLabel: "10 min",

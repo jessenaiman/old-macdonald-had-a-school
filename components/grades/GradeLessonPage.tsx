@@ -9,10 +9,7 @@ import {
 } from "@/lib/data";
 import { gradeKeysForLabel, type GradeKey } from "../../lib/grade-routes";
 import { LessonDocument } from "../LessonDocument";
-import {
-  BookEdgeGradeTabs,
-  CharacterMedallion,
-} from "../working-wall/TactileClassroomPrimitives";
+import { CharacterMedallion } from "../working-wall/TactileClassroomPrimitives";
 import { DatabaseLessonDocument } from "./DatabaseLessonDocument";
 import { GRADE_WORKSPACE_CONFIGS } from "./grade-config";
 
@@ -46,17 +43,10 @@ export async function GradeLessonPage({
 
   return (
     <div className="surface-studio-linen flex flex-1 flex-col" data-grade={grade}>
-      <div className="print:hidden">
-        <BookEdgeGradeTabs
-          activeGrade={grade}
-          roomLabel={`${config.roomCode} · ${config.teacherName} · ${config.academicLead}`}
-        />
-      </div>
-
       <div className="mx-auto w-full max-w-[1360px] px-4 pt-5 sm:px-6 lg:px-8 print:hidden">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-secondary">
           <Link href={`/grade/${grade}`} className="hover:text-primary hover:underline">
-            {config.gradeLabel}
+            {config.gradeLabel} ({config.roomCode})
           </Link>
           <span aria-hidden>›</span>
           <span>{subject}</span>
@@ -84,12 +74,12 @@ export async function GradeLessonPage({
               />
               <div className="min-w-0">
                 <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-chalk-gold">
-                  {config.gradeLabel}
+                  {config.roomCode}
                 </p>
                 <p className="truncate font-heading text-base font-bold text-ink-on-dark">
-                  {config.teacherName}
+                  {config.gradeLabel}
                 </p>
-                <p className="truncate text-[11px] text-ink-on-dark/75">{config.academicLead}</p>
+                <p className="truncate text-[11px] text-ink-on-dark/80">{config.academicLead}</p>
               </div>
             </div>
 
@@ -99,7 +89,7 @@ export async function GradeLessonPage({
                 className="flex items-center justify-between rounded-xl bg-white/15 px-3 py-2.5 text-xs font-bold text-ink-on-dark"
               >
                 <span>01 Classroom Flow</span>
-                <span className="rounded bg-cast-miss-maisy px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
+                <span className="rounded bg-cast-miss-maisy px-1.5 py-0.5 text-[9px] font-black uppercase text-[#0b1117]">
                   Active
                 </span>
               </a>

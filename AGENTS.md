@@ -7,7 +7,7 @@ This repository is the **Old MacDonald Had a School** teacher-resource website (
 ## Workflow
 
 - Feature and spec work happens on short-lived PR branches into `main`, reviewed by the coordinator.
-- Specs, decisions, and board state live in **Spill** (`.spill.json`, gitignored).
+- Task tracking, specs, decisions, and live board live exclusively in **Beads (`bd`)** + **Bead Me Up, Scotty** (`scotty --port 34111` -> `http://localhost:34111/p/old-macdonald-had-a-school`). Read [`.agents/skills/beads/SKILL.md`](.agents/skills/beads/SKILL.md) first. Ignore `.spill-archive/` and never use Spill.
 
 ## Visual Source of Truth
 

@@ -35,9 +35,7 @@ export function LessonDocument({
 }) {
   const gradeConfig = GRADE_WORKSPACE_CONFIGS[grade];
   const specialistKey = resolveCastKey(metadata.lead, gradeConfig.teacherKey);
-  const specialistName = metadata.lead || gradeConfig.teacherName;
   const learnerKey = resolveCastKey(metadata.studentCharacter, gradeConfig.learnerKey);
-  const learnerName = metadata.studentCharacter || gradeConfig.learnerName;
 
   const youtubeUrl =
     metadata.sourceMarkedVideoUrl ||
@@ -66,15 +64,17 @@ export function LessonDocument({
 
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_180px]">
           <div className="flex min-w-0 flex-col gap-4">
-            {/* Co-Learning Mentor + Companion Pills (Show, Don't Tell — D-51) */}
+            {/* Visual Subject Host + Grade Pair (No Written Internal Names) */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#bfe0e0] bg-[#eaf6f6] py-1 pl-1.5 pr-3 text-xs font-bold text-ink-primary">
-                <CharacterFacePatch character={specialistKey} shape="circle" size={24} className="size-6" />
-                <span>Lead: {specialistName}</span>
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#cce5d5] bg-[#eef8f1] py-1 pl-1.5 pr-3 text-xs font-bold text-ink-primary">
-                <CharacterFacePatch character={learnerKey} shape="circle" size={24} className="size-6" />
-                <span>Companion: {learnerName}</span>
+              <div className="inline-flex items-center -space-x-2">
+                <CharacterFacePatch character={specialistKey} shape="circle" size={32} className="size-8" />
+                <CharacterFacePatch character={learnerKey} shape="circle" size={32} className="size-8" />
+              </div>
+              <span
+                style={{ backgroundColor: gradeConfig.hex }}
+                className="rounded-full border border-[#0b1117]/15 px-3 py-1 text-xs font-extrabold text-[#0b1117]"
+              >
+                {gradeConfig.gradeLabel} · {metadata.subject}
               </span>
             </div>
 
@@ -90,7 +90,7 @@ export function LessonDocument({
             {/* Quick Metadata Pills */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-primary">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-studio-wall-warm px-3 py-1">
-                <Clock className="size-3.5 text-cork-frame-wood" aria-hidden />
+                <Clock className="size-3.5 text-primary" aria-hidden />
                 {metadata.timeEstimate || "15–20 min"}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-studio-wall-warm px-3 py-1">
@@ -106,11 +106,11 @@ export function LessonDocument({
             {/* Stitched Song Ribbon with Verified Outbound Links (Zero Embedded Players) */}
             <div className="mt-1 flex flex-col justify-between gap-3 rounded-xl border border-[#e5d8c3] bg-[#faf3e6] p-3.5 sm:flex-row sm:items-center print:hidden">
               <div className="flex items-center gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-cork-frame-wood text-ink-on-dark shadow-xs">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-ink-on-dark shadow-xs">
                   <Music className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-cork-frame-wood">
+                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-primary">
                     Classroom Track
                   </p>
                   <p className="truncate font-heading text-sm font-bold text-ink-primary">
@@ -141,18 +141,15 @@ export function LessonDocument({
             </div>
           </div>
 
-          {/* Right Specialist Full-Body Cutout */}
-          <div className="mx-auto flex flex-col items-center gap-2">
+          {/* Right Visual Character Cutout (Purely Visual — Zero Written Character Name Badge) */}
+          <div className="mx-auto flex flex-col items-center">
             <Image
               src={CAST_ASSETS[specialistKey].fullBody}
-              alt={specialistName}
+              alt={`${gradeConfig.gradeLabel} illustrated character`}
               width={160}
               height={190}
               className="max-h-44 w-auto object-contain drop-shadow-md"
             />
-            <span className="rounded-full border border-[#bfe0e0] bg-[#eaf6f6] px-3 py-1 text-[11px] font-extrabold text-ink-primary">
-              {specialistName}
-            </span>
           </div>
         </div>
       </PinnedCottonNote>
@@ -164,7 +161,7 @@ export function LessonDocument({
           <div className="flex items-center gap-3">
             <h2 className="font-heading text-2xl font-bold text-ink-primary">Classroom Flow</h2>
             <span className="rounded-full bg-studio-wall-warm px-3 py-0.5 text-xs font-bold text-ink-secondary">
-              Browser-native circle guide
+              Step-by-step circle guide
             </span>
           </div>
 
@@ -197,14 +194,14 @@ export function LessonDocument({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: OAK-FRAMED SEAMLESS CORK TEACHER WORKING WALL */}
+        {/* RIGHT COLUMN: DARK PINE CHALKBOARD FELT TEACHER WORKING WALL */}
         <aside
           aria-label="Teacher working wall"
-          className="surface-oak-cork flex flex-col gap-5 p-5 print:break-inside-avoid"
+          className="surface-pine-board flex flex-col gap-5 p-5 print:break-inside-avoid"
         >
           <div className="flex justify-center">
-            <span className="rounded-md bg-[#5c3a1d] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-on-dark shadow-sm">
-              Teacher Working Wall
+            <span className="rounded-full bg-paper-note/15 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-on-dark ring-1 ring-paper-note/25">
+              Circle Prep &amp; Notes
             </span>
           </div>
 
@@ -278,7 +275,7 @@ export function LessonDocument({
         <div className="flex flex-wrap items-center gap-3">
           <LessonPrintActions />
           <span className="text-xs font-semibold text-ink-secondary">
-            Clean one-page browser print layout
+            Formats cleanly for classroom printing
           </span>
         </div>
 

@@ -31,60 +31,41 @@ export function BookEdgeGradeTabs({
                 aria-current={isActive ? "page" : undefined}
                 style={{ backgroundColor: grade.hex }}
                 className={cn(
-                  "felt-stitch-card group relative flex items-center gap-2 rounded-t-[14px] border-x-2 border-t-2 transition-transform",
+                  "felt-stitch-card group relative flex items-center gap-2 rounded-t-[14px] border-x-2 border-t-2 text-[#0b1117] transition-transform",
                   isActive
-                    ? "z-20 -mb-[2px] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_-4px_14px_rgba(23,32,42,0.16)]"
-                    : "px-3.5 py-2 sm:px-4 sm:py-2.5 opacity-95 hover:-translate-y-0.5",
-                  grade.darkInk
-                    ? "border-black/15 text-ink-primary"
-                    : "border-black/20 text-paper-note",
+                    ? "z-20 -mb-[2px] border-[#102846] px-4 py-3 sm:px-5 sm:py-3.5 shadow-[0_-4px_14px_rgba(23,32,42,0.16)]"
+                    : "border-[#0b1117]/20 px-3.5 py-2 sm:px-4 sm:py-2.5 opacity-95 hover:-translate-y-0.5",
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "pointer-events-none absolute inset-1 rounded-t-[10px] border border-dashed",
-                    grade.darkInk ? "border-ink-primary/30" : "border-paper-note/65",
-                  )}
-                />
+                <span aria-hidden className="felt-stitch-inner-dark rounded-t-[10px]" />
                 <Image
                   src={CAST_ASSETS[grade.teacherKey].clothBadge}
                   alt=""
                   width={26}
                   height={26}
-                  className="relative z-10 size-6 shrink-0 rounded-full bg-paper-note p-0.5 object-contain shadow-xs"
+                  className="relative z-10 size-6 shrink-0 rounded-full bg-paper-note/95 p-0.5 object-contain shadow-xs ring-1 ring-[#0b1117]/20"
                 />
                 <span
                   className={cn(
-                    "relative z-10 text-xs font-extrabold uppercase tracking-wider sm:text-[13px]",
-                    isActive && "font-heading",
+                    "relative z-10 text-xs font-extrabold uppercase tracking-wider text-[#0b1117] sm:text-[13px]",
+                    isActive && "font-heading underline decoration-[#102846] decoration-2 underline-offset-4",
                   )}
                 >
                   {grade.label}
                 </span>
-                {isActive && (
-                  <span className="relative z-10 ml-1 -rotate-1 rounded-md border border-black/10 bg-paper-note px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-ink-primary shadow-xs">
-                    You Are Here
-                  </span>
-                )}
               </Link>
             );
           })}
         </nav>
 
         <div className="hidden items-center gap-2 pb-2.5 text-xs font-semibold text-ink-secondary xl:flex">
-          <span
-            className="size-2.5 rounded-full"
-            style={{ backgroundColor: activeConfig.hex }}
-            aria-hidden
-          />
+          <CharacterFacePatch character={activeConfig.teacherKey} shape="circle" size={24} className="size-6" />
+          <CharacterFacePatch character={activeConfig.learnerKey} shape="circle" size={24} className="size-6" />
           <strong className="font-heading text-sm text-ink-primary">
             {roomLabel ?? `${activeConfig.label} Room`}
           </strong>
           <span aria-hidden>·</span>
-          <span>
-            {activeConfig.teacherName} &amp; {activeConfig.learnerName}
-          </span>
+          <span>{activeConfig.focusSummary}</span>
         </div>
       </div>
     </div>
@@ -92,45 +73,49 @@ export function BookEdgeGradeTabs({
 }
 
 /**
- * Recessed warm-oak framed seamless natural cork board (D-10: framed sections only).
+ * Framed Dark Pine Chalkboard Felt pinboard section (#1E3A2F — zero yellowish cork).
  */
-export function InsetCorkPanel({
+export function InsetPinboardPanel({
   title,
   subtitle,
+  badgeText,
   children,
   className,
 }: {
   title?: string;
   subtitle?: string;
+  badgeText?: string;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={cn("surface-oak-cork p-5 sm:p-7", className)}>
-      {title && (
-        <div className="mb-6 flex justify-center">
-          <div className="note-cotton relative inline-flex flex-col items-center rounded-xl px-6 py-2.5 text-center shadow-md">
-            <span
-              aria-hidden
-              className="absolute -top-2.5 left-4 size-3.5 rounded-full bg-[#3b6fa0] shadow-sm ring-1 ring-black/20"
-            />
-            <span
-              aria-hidden
-              className="absolute -top-2.5 right-4 size-3.5 rounded-full bg-[#c93e2f] shadow-sm ring-1 ring-black/20"
-            />
-            <h2 className="font-heading text-base font-bold tracking-tight text-ink-primary sm:text-lg">
-              {title}
-            </h2>
+    <section className={cn("surface-pine-board p-5 sm:p-8", className)}>
+      {(title || subtitle || badgeText) && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            {title && (
+              <h2 className="font-heading text-2xl font-bold tracking-tight text-ink-on-dark sm:text-[26px]">
+                {title}
+              </h2>
+            )}
             {subtitle && (
-              <p className="font-hand text-base text-ink-secondary">{subtitle}</p>
+              <p className="mt-1 text-sm font-medium text-[#caeada]">{subtitle}</p>
             )}
           </div>
+          {badgeText && (
+            <span className="rounded-full bg-paper-note/15 px-3.5 py-1 text-xs font-bold text-ink-on-dark ring-1 ring-paper-note/25">
+              {badgeText}
+            </span>
+          )}
         </div>
       )}
       {children}
     </section>
   );
 }
+
+/** Backward-compatible export pointing directly to the Dark Pine Chalkboard Felt pinboard. */
+export const InsetCorkPanel = InsetPinboardPanel;
 
 export type FastenerKind = "pushpin-red" | "pushpin-blue" | "pushpin-green" | "tape" | "paperclip" | "none";
 
@@ -154,10 +139,11 @@ export function PinnedCottonNote({
         <Image
           src="/assets/04-materials/v3/push-pin-red.png"
           alt=""
-          width={28}
-          height={28}
+          width={32}
+          height={32}
+          loading="eager"
           aria-hidden
-          className="pointer-events-none absolute -top-3 left-1/2 z-20 size-7 -translate-x-1/2 object-contain drop-shadow-md"
+          className="pointer-events-none absolute -top-3.5 left-1/2 z-20 size-8 -translate-x-1/2 object-contain drop-shadow-md"
         />
       )}
       {fastener === "pushpin-blue" && (
@@ -178,8 +164,10 @@ export function PinnedCottonNote({
           alt=""
           width={84}
           height={28}
+          loading="eager"
+          style={{ width: "80px", height: "auto" }}
           aria-hidden
-          className="pointer-events-none absolute -top-3 right-6 z-20 h-7 w-20 -rotate-2 object-contain opacity-95 drop-shadow-xs"
+          className="pointer-events-none absolute -top-3 right-6 z-20 -rotate-2 object-contain opacity-95 drop-shadow-xs"
         />
       )}
       {fastener === "paperclip" && (
@@ -188,8 +176,9 @@ export function PinnedCottonNote({
           alt=""
           width={28}
           height={44}
+          loading="eager"
           aria-hidden
-          className="pointer-events-none absolute -top-4 left-6 z-20 h-10 w-6 object-contain drop-shadow-xs"
+          className="pointer-events-none absolute -top-5 left-6 z-20 h-11 w-7 object-contain drop-shadow-xs"
         />
       )}
       {children}
@@ -213,9 +202,11 @@ export function CharacterMedallion({
   return (
     <Image
       src={asset.clothBadge}
-      alt={`${character.replace(/-/g, " ")} embroidered cloth medallion`}
+      alt=""
       width={size}
       height={size}
+      loading="eager"
+      aria-hidden
       className={cn("shrink-0 rounded-full object-contain drop-shadow-md", className)}
     />
   );
@@ -252,6 +243,7 @@ export function CharacterFacePatch({
         alt=""
         width={size}
         height={size}
+        loading="eager"
         className="size-full object-contain p-0.5"
       />
     </span>

@@ -47,11 +47,11 @@ export function MobileNavigation({
       </SheetTrigger>
 
       <SheetContent
-        className="surface-studio-linen overflow-y-auto border-l-2 border-cork-frame-wood/30 p-5"
+        className="surface-studio-linen overflow-y-auto border-l-2 border-border p-5"
         side="right"
         showCloseButton={false}
       >
-        <SheetHeader className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-cork-frame-wood/20 pb-4">
+        <SheetHeader className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border pb-4">
           <Image
             src={WEB_ASSETS["brand-emblem-nav-48"].publicPath}
             alt=""
@@ -104,34 +104,24 @@ export function MobileNavigation({
                 onClick={() => setOpen(false)}
                 style={{ backgroundColor: grade.hex }}
                 className={cn(
-                  "felt-stitch-card relative flex min-h-12 items-center gap-3 rounded-xl px-3.5 py-2.5 font-bold shadow-sm transition-transform active:scale-[0.99]",
-                  grade.darkInk ? "text-ink-primary" : "text-paper-note",
-                  active === grade.key && "ring-2 ring-ink-primary ring-offset-2",
+                  "felt-stitch-card relative flex min-h-12 items-center gap-3 rounded-xl border border-[#0b1117]/20 px-3.5 py-2.5 text-[#0b1117] font-bold shadow-sm transition-transform active:scale-[0.99]",
+                  active === grade.key && "ring-2 ring-[#102846] ring-offset-2",
                 )}
               >
-                <span className="felt-stitch-inner" aria-hidden />
+                <span className="felt-stitch-inner-dark" aria-hidden />
                 <Image
                   src={CAST_ASSETS[grade.teacherKey].clothBadge}
                   alt=""
                   width={34}
                   height={34}
-                  className="relative z-10 size-8 rounded-full bg-paper-note p-0.5 object-contain shadow-sm"
+                  className="relative z-10 size-8 rounded-full bg-paper-note/95 p-0.5 object-contain shadow-sm ring-1 ring-[#0b1117]/20"
                 />
-                <span className="relative z-10 flex flex-col leading-tight">
-                  <span className="text-sm font-extrabold">{grade.label}</span>
-                  <span className="text-xs opacity-90">{grade.teacherName}</span>
+                <span className="relative z-10 font-heading text-sm font-extrabold text-[#0b1117]">
+                  {grade.label}
                 </span>
               </Link>
             ))}
           </div>
-
-          <Link
-            href="/about#work-with-jesse"
-            onClick={() => setOpen(false)}
-            className="mt-4 flex min-h-11 items-center justify-center rounded-full bg-midnight-studio px-4 py-2.5 text-xs font-extrabold tracking-wide text-ink-on-dark shadow-md"
-          >
-            Work With Jesse →
-          </Link>
         </nav>
       </SheetContent>
     </Sheet>
