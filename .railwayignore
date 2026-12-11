@@ -1,0 +1,41 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+build/
+.cache/
+
+# Secrets, local tooling, and git metadata
+.env*
+.mcp.json
+.agents/
+.beads/
+.beads.gate.lock
+.git/
+.husky/
+.vercel/
+.vscode/
+.spill*
+
+# Reference/design archives & non-runtime files
+.stitch/
+docs/
+qa/
+archive/
+test-results/
+playwright-report/
+data/search-vectors.db
+data/*.db-shm
+data/*.db-wal
+data/*.xlsx
+data/*.md
+
+# Logs and local incremental artifacts
+*.tsbuildinfo
+next-env.d.ts
+*.log
+*-debug.log*
+__pycache__/
+*.py[cod]
+.tmp-*
